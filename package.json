@@ -20,8 +20,38 @@
   },
   "main": "desktop/main.cjs",
   "description": "Free and open-source street shade analysis for outdoor activity",
+  "keywords": [
+    "urban design",
+    "urban morphology",
+    "urban planning",
+    "shade analysis",
+    "shadow analysis",
+    "solar analysis",
+    "sun path",
+    "street canyon",
+    "height-to-width ratio",
+    "sidewalk shade",
+    "pedestrian",
+    "walkability",
+    "microclimate",
+    "urban heat",
+    "climate adaptation",
+    "OpenStreetMap",
+    "GIS",
+    "Dubai",
+    "Gulf cities",
+    "hot climate"
+  ],
   "license": "MIT",
-  "author": "Urban Morphos",
+  "author": "Hadithya.C",
+  "homepage": "https://github.com/CosmicHadi/Urban-Morphos",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/CosmicHadi/Urban-Morphos.git"
+  },
+  "engines": {
+    "node": ">=22"
+  },
   "allowScripts": {
     "workerd@1.20261208.1": true
   }
