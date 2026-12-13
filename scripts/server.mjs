@@ -24,6 +24,8 @@ const publicFiles = new Set([
   '/reference-fidelity.css',
   '/design-system.css',
   '/urban-backdrop.svg',
+  '/feedback.js',
+  '/feedback.css',
   '/vendor/Geist-Variable.ttf',
   '/vendor/OFL-Geist.txt',
   '/vendor/SUIT-Variable.woff2',
@@ -72,6 +74,42 @@ export function createServer(config = process.env) {
         res.setHeader('Content-Type', 'application/json');
         if (!access.sameOrigin(req)) {
           res.writeHead(403).end(JSON.stringify({ error: 'Same-origin requests only.' }));
+          return;
+        }
+        if (path === '/api/feedback') {
+          // The desktop app and local copies pass feedback on to the public website's store.
+          if (req.method !== 'POST') {
+            res.writeHead(405).end(JSON.stringify({ error: 'Use POST.' }));
+            return;
+          }
+          const chunks = [];
+          let size = 0;
+          for await (const chunk of req) {
+            size += chunk.length;
+            if (size > 12000) {
+              res.writeHead(413).end(JSON.stringify({ error: 'That message is too long.' }));
+              return;
+            }
+            chunks.push(chunk);
+          }
+          try {
+            const site = config.URBAN_FEEDBACK_URL || 'https://urban-morphos.pages.dev';
+            const r = await fetch(site + '/api/feedback', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json', Origin: new URL(site).origin },
+              body: Buffer.concat(chunks),
+              signal: AbortSignal.timeout(15000),
+            });
+            res.writeHead(r.status).end(await r.text());
+          } catch {
+            res
+              .writeHead(503)
+              .end(
+                JSON.stringify({
+                  error: "You're offline. Connect to the internet to send feedback.",
+                }),
+              );
+          }
           return;
         }
         if (

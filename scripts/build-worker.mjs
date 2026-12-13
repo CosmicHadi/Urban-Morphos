@@ -54,6 +54,7 @@ const adapters = [
   ['{publicAccess,publicShell}', ['backend/public-access.js']],
   ['buildingDataResponse', ['backend/building-data.js']],
   ['publicDataResponse', ['backend/public-data.js']],
+  ['feedbackResponse', ['backend/feedback.js']],
   ['dayWindResponse', ['web/site-policy.js', 'web/daily-wind.js', 'backend/day-wind.js']],
   ['projectsResponse', ['web/site-policy.js', 'backend/projects.js']],
   ['researchRecordsResponse', ['web/site-policy.js', 'backend/research-records.js']],

@@ -4,6 +4,7 @@ import { publicAccess, publicShell } from '../backend/public-access.js';
 import { dayWindResponse } from '../backend/day-wind.js';
 import { buildingDataResponse } from '../backend/building-data.js';
 import { publicDataResponse } from '../backend/public-data.js';
+import { feedbackResponse } from '../backend/feedback.js';
 // Cloudflare Worker adapter for the hosted website.
 const publicPaths = new Set([
   '/',
@@ -15,6 +16,8 @@ const publicPaths = new Set([
   '/reference-fidelity.css',
   '/design-system.css',
   '/urban-backdrop.svg',
+  '/feedback.js',
+  '/feedback.css',
   '/vendor/Geist-Variable.ttf',
   '/vendor/OFL-Geist.txt',
   '/vendor/SUIT-Variable.woff2',
@@ -112,7 +115,7 @@ async function authenticated(req, env, requirePassword = false) {
     await env.BUCKET.delete(key);
     return false;
   }
-  return s.owner === ('owner');
+  return s.owner === 'owner';
 }
 async function verify(password, env) {
   if (!env.URBAN_PASSWORD_HASH || !env.URBAN_PASSWORD_SALT) throw { status: 503 };
@@ -191,9 +194,16 @@ async function route(req, env, assets) {
       },
     );
   }
+  if (path === '/api/feedback') {
+    if (!sameOrigin(req)) return json(403, { error: 'Same-origin requests only.' });
+    return feedbackResponse(req, env.FEEDBACK_DB, {
+      ip: req.headers.get('cf-connecting-ip') || '',
+    });
+  }
   if (path === '/api/projects/project-1') {
     // Reading the example project is open; saving changes still needs the password session.
-    if (!(await authenticated(req, env, req.method !== 'GET'))) return json(401, { error: 'Please sign in.' });
+    if (!(await authenticated(req, env, req.method !== 'GET')))
+      return json(401, { error: 'Please sign in.' });
     if (!sameOrigin(req)) return json(403, { error: 'Same-origin requests only.' });
     return projectsResponse(req, env.BUCKET);
   }
@@ -287,7 +297,8 @@ export function createHandler(assets) {
         'Referrer-Policy': 'same-origin',
         'X-Frame-Options': 'DENY',
         'Strict-Transport-Security': 'max-age=31536000; includeSubDomains',
-        'Content-Security-Policy': "frame-ancestors 'none'; base-uri 'self'; object-src 'none'; form-action 'self'",
+        'Content-Security-Policy':
+          "frame-ancestors 'none'; base-uri 'self'; object-src 'none'; form-action 'self'",
         'Permissions-Policy': 'camera=(), microphone=(), payment=(), usb=()',
         'Cross-Origin-Opener-Policy': 'same-origin',
       }))

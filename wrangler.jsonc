@@ -3,5 +3,13 @@
 {
   "name": "urban-morphos",
   "pages_build_output_dir": "./dist/pages",
-  "compatibility_date": "2026-12-01"
+  "compatibility_date": "2026-12-01",
+  // Private store for messages sent through the feedback form.
+  "d1_databases": [
+    {
+      "binding": "FEEDBACK_DB",
+      "database_name": "urban-morphos-feedback",
+      "database_id": "9bd4094d-c0f4-4026-a6f4-0dab5bd863d4"
+    }
+  ]
 }

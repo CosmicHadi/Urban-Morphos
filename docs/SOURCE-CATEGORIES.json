@@ -67,6 +67,10 @@
       "category": "server"
     },
     {
+      "path": "backend/feedback.js",
+      "category": "server"
+    },
+    {
       "path": "backend/projects.js",
       "category": "server"
     },
@@ -308,6 +312,10 @@
     },
     {
       "path": "tests/epw-export.test.js",
+      "category": "test"
+    },
+    {
+      "path": "tests/feedback.test.js",
       "category": "test"
     },
     {
@@ -877,6 +885,14 @@
     {
       "path": "web/export-apparatus.js",
       "category": "export"
+    },
+    {
+      "path": "web/feedback.css",
+      "category": "render"
+    },
+    {
+      "path": "web/feedback.js",
+      "category": "render"
     },
     {
       "path": "web/geocode.js",
