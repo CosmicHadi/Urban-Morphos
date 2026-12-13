@@ -5,6 +5,6 @@ type: software
 authors:
   - name: "Hadithya.C"
 year: 2026
-repository-code: "https://github.com/CosmicHadi/urban-morphos"
+repository-code: "https://github.com/CosmicHadi/Urban-Morphos"
 license: MIT
 abstract: "Free and open-source tool that calculates building shade on both sidewalks of street segments at fixed dates and hours, and compares street direction, height-to-width ratio and building coverage across neighbourhoods."

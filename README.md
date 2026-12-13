@@ -4,6 +4,8 @@ Urban Morphos is a free and open-source tool that shows when and where buildings
 
 It was developed for research on street shade and outdoor activity in hot Gulf cities, and it can be used by students, researchers and designers who want to compare existing street layouts or test new ones.
 
+![Urban Morphos start page](docs/images/entry.jpg)
+
 ## What it does
 
 - **Shade maps:** hourly shade from 08:00 to 15:00 on the four key dates of the year (21 March, 21 June, 23 September and 21 December), in plan and in 3D.
@@ -14,6 +16,24 @@ It was developed for research on street shade and outdoor activity in hot Gulf c
 
 Supported cities: Dubai, Doha, Riyadh, Muscat and Manama. A study area can be up to 4 km across.
 
+## Screenshots
+
+**Shade maps.** Hourly building shadows (left) and the combined shade duration over the day (right), shown in 3D with north at the top-left.
+
+![Animated and combined shade maps for Dubai Marina](docs/images/shade-maps.jpg)
+
+**Shade through the year.** The same Al Jaddaf streets on the four key dates, from 08:00 to 15:00.
+
+![Shade on the four key dates in Al Jaddaf](docs/images/shade-four-dates.gif)
+
+**Street measures.** H/W ratio and number of segments for each street direction, with the values in a table below.
+
+![Street measures by street direction](docs/images/street-measures.jpg)
+
+**Comparing areas.** One dot per street segment for five Dubai neighbourhoods, with a trend line for each.
+
+![Comparison of five Dubai neighbourhoods](docs/images/compare-areas.jpg)
+
 ## How to use it
 
 1. Open the app and choose a city. To see a finished example, press **Or try the Dubai example (Project 1)**, which opens a prepared project with five Dubai neighbourhoods and Al Jaddaf.
@@ -21,6 +41,8 @@ Supported cities: Dubai, Doha, Riyadh, Muscat and Manama. A study area can be up
 3. Press **Load info** to load open map data for the area.
 4. Work through the numbered steps: Urban Form, Access & Activity, Environment and Compare.
 5. Use **Download SVG** or **Download PNG** above any chart to save it. **Copy share link** creates a link that reopens the same city and study area.
+
+![Using Urban Morphos, step by step](docs/images/workflow.gif)
 
 ## Run it on your own computer
 
@@ -64,7 +86,7 @@ The website can be hosted on Cloudflare Workers; the settings are in `wrangler.j
 
 If you use Urban Morphos in research or practice, please cite:
 
-> Hadithya.C (2026). *Urban Morphos: street-segment shade analysis for outdoor activity* [Computer software]. https://github.com/CosmicHadi/urban-morphos
+> Hadithya.C (2026). *Urban Morphos: street-segment shade analysis for outdoor activity* [Computer software]. https://github.com/CosmicHadi/Urban-Morphos
 
 The method is described in the master's thesis *Urban Morphology and Time-Specific Shade for Outdoor Activity in Al Jaddaf, Dubai* (Master of Urban Design and Digital Environments, American University in Dubai, 2026).
 

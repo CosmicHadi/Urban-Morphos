@@ -116,7 +116,7 @@ export async function publicDataResponse(request, { fetcher = fetch } = {}) {
           () =>
             direct('https://nominatim.openstreetmap.org/search?q=Dubai&format=json&limit=1', {
               headers: {
-                'User-Agent': 'UrbanMorphos/1.0 (+https://github.com/CosmicHadi/urban-morphos)',
+                'User-Agent': 'UrbanMorphos/1.0 (+https://github.com/CosmicHadi/Urban-Morphos)',
               },
             }),
         ],
@@ -198,7 +198,7 @@ export async function publicDataResponse(request, { fetcher = fetch } = {}) {
           signal,
           redirect: 'follow',
           headers: {
-            'User-Agent': 'UrbanMorphos/1.0 (+https://github.com/CosmicHadi/urban-morphos)',
+            'User-Agent': 'UrbanMorphos/1.0 (+https://github.com/CosmicHadi/Urban-Morphos)',
             Accept: metadata ? 'application/json' : '*/*',
           },
         },
