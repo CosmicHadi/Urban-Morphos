@@ -74,10 +74,6 @@ await writeFile(
     JSON.stringify(assets) +
     ';\nexport default createHandler(assets);\n',
 );
-// Cloudflare Workers: the same server code, with web files served by the assets binding
-// (see wrangler.jsonc), so the script stays inside the Workers size limit.
-await mkdir('dist/cloudflare', { recursive: true });
-await writeFile('dist/cloudflare/index.js', handler + '\nexport default createHandler({});\n');
 // Cloudflare Pages: the web files plus the same server code as _worker.js.
 await rm('dist/pages', { recursive: true, force: true });
 await cp('web', 'dist/pages', { recursive: true });
