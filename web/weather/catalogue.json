@@ -1,0 +1,34 @@
+[
+  {
+    "city": "dubai",
+    "file": "dubai.epw",
+    "sourceURL": "https://climate.onebuilding.org/WMO_Region_2_Asia/ARE_United_Arab_Emirates/ARE_DU_Dubai.Intl.AP.411940_TMYx.2011-2025.zip",
+    "station": "Dubai.Intl.AP",
+    "period": "TMYx 2011\u20132025",
+    "credit": "Lawrie & Crawley / Climate.OneBuilding / NOAA ISD + ERA5 solar"
+  },
+  {
+    "city": "abu-dhabi",
+    "file": "abu-dhabi.epw",
+    "sourceURL": "https://climate.onebuilding.org/WMO_Region_2_Asia/ARE_United_Arab_Emirates/ARE_AZ_Abu.Dhabi.Intl.AP.412170_TMYx.2011-2025.zip",
+    "station": "Abu.Dhabi.Intl.AP",
+    "period": "TMYx 2011\u20132025",
+    "credit": "Lawrie & Crawley / Climate.OneBuilding / NOAA ISD + ERA5 solar"
+  },
+  {
+    "city": "doha",
+    "file": "doha.epw",
+    "sourceURL": "https://climate.onebuilding.org/WMO_Region_2_Asia/QAT_Qatar/QAT_DA_Doha.Intl.AP.411700_TMYx.2011-2025.zip",
+    "station": "Doha.Intl.AP",
+    "period": "TMYx 2011\u20132025",
+    "credit": "Lawrie & Crawley / Climate.OneBuilding / NOAA ISD + ERA5 solar"
+  },
+  {
+    "city": "riyadh",
+    "file": "riyadh.epw",
+    "sourceURL": "https://climate.onebuilding.org/WMO_Region_2_Asia/SAU_Saudi_Arabia/RI_Riyadh/SAU_RI_Riyadh-Khalid.Intl.AP.404370_TMYx.2011-2025.zip",
+    "station": "Riyadh-Khalid.Intl.AP",
+    "period": "TMYx 2011\u20132025",
+    "credit": "Lawrie & Crawley / Climate.OneBuilding / NOAA ISD + ERA5 solar"
+  }
+]

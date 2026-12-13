@@ -1,0 +1,678 @@
+/* Sole shell geometry contract. Legacy fixed geometry is intentionally superseded here. */
+body.platform-ui #workspace {
+  --left: var(--ui-left-width, 0px);
+  --right: var(--ui-right-width, 360px);
+}
+body.platform-ui #workspace #map-stage {
+  position: absolute;
+  inset: var(--header) 0 0;
+  min-height: 0;
+}
+body.platform-ui #workspace .platform-context {
+  position: absolute;
+  top: calc(var(--ui-header-height) + var(--ui-tabs-height));
+  left: 0;
+  right: 0;
+  height: var(--ui-context-height);
+  z-index: 24;
+}
+body.platform-ui #workspace .platform-site {
+  font-size: 13px;
+  color: var(--ui-muted);
+  white-space: nowrap;
+  margin-left: auto;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+body.platform-ui #workspace .platform-announcement {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+body.platform-ui #workspace .research-progress {
+  top: var(--header);
+  z-index: 30;
+}
+body.platform-ui #workspace .case-passport {
+  display: none;
+}
+body.platform-ui #workspace #info-panel {
+  top: var(--header);
+  bottom: 0;
+  width: var(--ui-right-width);
+  height: auto;
+  max-height: none;
+  box-sizing: border-box;
+  padding: 24px !important;
+}
+body.platform-ui #workspace #right-toggle {
+  top: calc(var(--header) + 16px);
+  right: var(--ui-right-width);
+}
+body.platform-ui #workspace .site-console {
+  top: 0;
+  bottom: 0;
+  width: var(--ui-left-width) !important;
+  max-height: none;
+  box-sizing: border-box;
+}
+body.platform-ui #workspace .setup-layers {
+  width: var(--ui-right-width);
+  top: 0;
+  bottom: 0;
+  max-height: none;
+  box-sizing: border-box;
+  padding: 24px;
+}
+body.platform-ui #workspace #context-workspace {
+  inset: var(--header) 0 0;
+}
+body.platform-ui #workspace #context-workspace .context-tools {
+  width: var(--ui-left-width);
+  box-sizing: border-box;
+}
+body.platform-ui #workspace #context-workspace .context-result {
+  width: var(--ui-right-width);
+  box-sizing: border-box;
+}
+body.platform-ui #workspace #context-workspace .context-map-header {
+  left: calc(var(--ui-left-width) + 16px) !important;
+  right: calc(var(--ui-right-width) + 16px) !important;
+  top: 16px;
+}
+body.platform-ui #workspace .context-single-tool .context-map-header {
+  left: 16px !important;
+}
+body.platform-ui #workspace .context-on-map {
+  left: calc(var(--ui-left-width) + 16px) !important;
+}
+body.platform-ui #workspace .context-single-tool .context-on-map {
+  left: 16px !important;
+}
+body.platform-ui #workspace #shade-workspace {
+  inset: var(--header) 0 0;
+  grid-template-columns: var(--ui-left-width) minmax(0, 1fr);
+}
+body.platform-ui #workspace #street-section-workspace {
+  inset: var(--header) 0 0;
+}
+body.platform-ui #workspace #map-stack-stage {
+  right: var(--ui-right-width) !important;
+}
+body.platform-ui #workspace #map-stack-stage > svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+/* The exploded sidebar has one scroll owner; its controls never leave the dock. */
+body.platform-ui #workspace #info-panel:has(.stack-panel) {
+  height: calc(100svh - var(--header));
+  overflow: hidden;
+  padding: 0 !important;
+}
+body.platform-ui #workspace #info-content:has(> .stack-panel) {
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+}
+body.platform-ui #workspace .stack-panel {
+  height: 100%;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+body.platform-ui #workspace .stack-panel-header,
+body.platform-ui #workspace .stack-controls {
+  flex: 0 0 auto;
+}
+body.platform-ui #workspace .stack-layer-list {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  padding: 8px 12px;
+}
+@media (max-width: 820px) {
+  body.platform-ui #workspace #info-panel:has(.stack-panel) {
+    height: min(58svh, calc(100svh - var(--header) - 58px));
+    max-height: none;
+  }
+}
+body.platform-ui #workspace .terrain-section-dock {
+  right: calc(var(--ui-right-width) + 16px);
+}
+body.platform-ui #workspace .editorial-drawer {
+  top: var(--header);
+}
+body.platform-ui #workspace .platform-resize-handle {
+  bottom: 0;
+  min-height: 0;
+}
+body.platform-ui #workspace .research-section-nav button {
+  order: 0 !important;
+}
+body.platform-ui #workspace #research-tool-nav > div {
+  justify-content: center;
+  overflow: auto;
+  min-width: 0;
+  max-width: 100%;
+}
+body.platform-ui #workspace .research-section-nav {
+  max-width: none !important;
+}
+body.platform-ui #workspace .map-topbar {
+  overflow: visible;
+}
+@media (min-width: 821px) and (max-width: 1180px) {
+  body.platform-ui {
+    --ui-header-height: 96px;
+    --ui-tabs-height: 44px;
+    --ui-context-height: 40px;
+  }
+  body.platform-ui #workspace .map-topbar {
+    height: 96px;
+    flex-wrap: wrap;
+  }
+  body.platform-ui #workspace .map-brand,
+  body.platform-ui #workspace .top-right {
+    height: 48px;
+  }
+  body.platform-ui #workspace .research-section-nav {
+    order: 3;
+    flex: 0 0 100%;
+    width: 100%;
+    height: 48px;
+    justify-content: center;
+  }
+  body.platform-ui #workspace .research-section-nav button {
+    height: 48px;
+    min-height: 48px;
+  }
+  body.platform-ui #workspace #research-tool-nav {
+    top: 96px;
+    height: 44px;
+  }
+}
+@media (max-width: 820px) {
+  body.platform-ui #workspace .platform-site {
+    max-width: 32%;
+    font-size: 12.5px;
+  }
+  body.platform-ui #workspace .platform-next {
+    display: none;
+  }
+  body.platform-ui #workspace #research-tool-nav > div {
+    justify-content: flex-start;
+  }
+  body.platform-ui #workspace .platform-breadcrumb {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  body.platform-ui #workspace .platform-status {
+    font-size: 12.5px;
+    white-space: nowrap;
+  }
+  body.platform-ui #workspace .site-console {
+    top: auto;
+    left: 8px !important;
+    bottom: 58px;
+    max-height: 48%;
+    width: min(300px, calc(100% - 16px)) !important;
+    border: 1px solid var(--ui-border);
+    padding: 16px !important;
+  }
+  body.platform-ui #workspace .setup-layers {
+    width: 220px;
+    max-height: 34%;
+    padding: 16px;
+    top: 0;
+    bottom: auto;
+  }
+  body.platform-ui #workspace #info-panel {
+    top: auto;
+    bottom: 58px;
+    width: 100%;
+    max-height: 58svh;
+    padding: 20px !important;
+  }
+  body.platform-ui #workspace #context-workspace .context-tools,
+  body.platform-ui #workspace #context-workspace .context-result {
+    width: min(360px, 100%);
+    max-width: 100%;
+    padding: 20px;
+  }
+  body.platform-ui #workspace #context-workspace .context-map-header {
+    left: 12px !important;
+    right: 12px !important;
+    top: 12px;
+  }
+  body.platform-ui #workspace #shade-workspace {
+    display: block;
+  }
+  body.platform-ui #workspace .shade-settings {
+    max-height: none;
+  }
+  body.platform-ui #workspace #map-stack-stage {
+    right: 0 !important;
+  }
+  body.platform-ui #workspace .terrain-section-dock {
+    right: 8px;
+    left: 8px;
+  }
+  body.platform-ui #workspace .platform-resize-handle {
+    display: none;
+  }
+  body.platform-ui #workspace .context-on-map {
+    left: 12px !important;
+  }
+  body.platform-ui #workspace .context-single-tool {
+    display: block !important;
+  }
+}
+@media (max-width: 480px) {
+  body.platform-ui #workspace .platform-site {
+    display: none;
+  }
+  body.platform-ui #workspace .platform-breadcrumb strong {
+    font-size: 12.5px;
+  }
+  body.platform-ui #workspace .platform-breadcrumb > span:last-child {
+    font-size: 12.5px;
+  }
+  body.platform-ui #workspace .platform-context {
+    gap: 8px;
+    padding: 0 12px;
+  }
+}
+/* A single progress surface; module statuses retain detailed recovery messages. */
+body.platform-ui #workspace .research-progress {
+  display: none;
+}
+body.platform-ui #workspace #shade-workspace .shade-content-head {
+  align-items: flex-start;
+  flex-wrap: wrap;
+}
+body.platform-ui #workspace #shade-workspace .shade-export {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+}
+body.platform-ui #workspace #shade-workspace .shade-export select {
+  width: auto;
+  min-width: 150px;
+  max-width: 200px;
+}
+body.platform-ui #workspace .shade-source-comparison > summary {
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 8px 0;
+}
+body.platform-ui #workspace .platform-skip {
+  position: fixed;
+  left: 16px;
+  top: -100px;
+  z-index: 100;
+  background: var(--ui-panel);
+  color: var(--ui-text);
+  border: 2px solid #ff5a5a;
+  padding: 12px;
+}
+body.platform-ui #workspace .platform-skip:focus {
+  top: 8px;
+}
+body.platform-ui #workspace #context-workspace[hidden],
+body.platform-ui #workspace #shade-workspace[hidden],
+body.platform-ui #workspace #street-section-workspace[hidden] {
+  display: none !important;
+}
+.platform-mobile-views {
+  display: none;
+}
+.platform-mobile-views[hidden] {
+  display: none !important;
+}
+@media (max-width: 820px) {
+  body.platform-ui #workspace .top-right .theme-switch {
+    display: flex !important;
+  }
+  body.platform-ui #workspace .top-right .top-upload {
+    display: inline-flex;
+  }
+  body.platform-ui #workspace .platform-mobile-views {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 48px;
+    display: flex;
+    z-index: 40;
+    background: var(--ui-panel);
+    border-top: 1px solid var(--ui-border);
+    padding: 4px;
+    gap: 4px;
+  }
+  body.platform-ui #workspace .platform-mobile-views button {
+    flex: 1;
+    border: 0;
+    border-radius: 4px;
+    font-weight: 600;
+  }
+  body.platform-ui #workspace .platform-mobile-views button[aria-pressed='true'] {
+    box-shadow: inset 0 -2px #ff5a5a;
+  }
+  body.platform-ui #workspace #shade-workspace,
+  body.platform-ui #workspace #street-section-workspace {
+    bottom: 48px;
+  }
+  body.platform-ui #workspace .context-mobile {
+    height: 48px;
+    background: var(--ui-panel);
+  }
+}
+
+body.platform-ui.terrain-section-mode #workspace #map {
+  bottom: 275px;
+}
+body.platform-ui.terrain-section-mode #workspace #map-labels {
+  height: calc(100% - 275px);
+}
+body.platform-ui #workspace .stack-plate-row {
+  display: grid;
+  grid-template-columns: 28px 20px minmax(0, 1fr);
+}
+body.platform-ui #workspace .stack-drag-handle:active {
+  cursor: grabbing;
+}
+@media (max-width: 820px) {
+  body.platform-ui.terrain-section-mode #workspace #map {
+    bottom: 230px;
+  }
+  body.platform-ui.terrain-section-mode #workspace .terrain-section-dock {
+    height: 220px;
+  }
+}
+
+body.platform-ui #workspace #street-section-workspace .street-simulation-stack {
+  display: grid;
+  grid-template-rows: auto auto;
+  gap: 16px;
+  height: auto;
+  min-height: 0;
+}
+body.platform-ui #workspace #street-section-workspace .street-analysis-card {
+  display: block;
+}
+body.platform-ui #workspace #street-section-workspace .street-analysis-card .street-figure > svg {
+  height: 310px;
+  max-height: 310px;
+  width: 100%;
+}
+body.platform-ui #workspace #street-section-workspace .street-site-plan svg {
+  width: 100%;
+  height: auto;
+  max-height: 540px;
+  cursor: zoom-in;
+}
+body.platform-ui #workspace #street-section-workspace .street-timeline {
+  position: sticky;
+  bottom: 0;
+  z-index: 12;
+  background: var(--ui-panel);
+}
+.shade-primary-controls .shade-field {
+  margin: 0 !important;
+  padding: 0 !important;
+  gap: 6px;
+}
+
+@media (min-width: 1001px) {
+  body.platform-ui #workspace #street-section-workspace .street-analysis-card .street-figure > svg {
+    height: clamp(160px, calc((100dvh - 570px) / 2), 280px);
+    max-height: none;
+  }
+  body.platform-ui #workspace #street-section-workspace .street-site-plan svg {
+    max-height: clamp(280px, calc(100dvh - 560px), 520px);
+  }
+}
+.chart-detail-viewport,
+.route-graph {
+  overflow: hidden;
+}
+
+body.platform-ui #workspace #street-section-workspace .street-analysis-card .street-figure {
+  width: 100%;
+  height: 100%;
+}
+body.platform-ui #workspace #street-section-workspace .street-analysis-card .street-figure > svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-height: none;
+  object-fit: contain;
+}
+@media (min-width: 1001px) {
+  body.platform-ui #workspace #street-section-workspace .street-figure-viewport {
+    height: auto;
+  }
+}
+
+body.platform-ui #workspace #street-section-workspace .street-analysis-card > p {
+  display: block;
+}
+body.platform-ui #workspace #street-section-workspace .street-analysis-card > [data-flow-status] {
+  display: none;
+}
+body.platform-ui
+  #workspace
+  #street-section-workspace
+  .street-analysis-card
+  > .street-direction-key {
+  display: flex;
+}
+@media (min-width: 1001px) {
+  body.platform-ui #workspace #street-section-workspace .street-figure-viewport {
+    height: auto;
+  }
+}
+/* Shared compact map controls and gallery, November 2026. */
+body.platform-ui #workspace .platform-site,
+body.platform-ui #workspace .platform-status {
+  display: none !important;
+}
+body.platform-ui #workspace .platform-next {
+  margin-left: auto;
+  min-height: 36px;
+  padding: 8px 13px;
+  border: 1px solid #ff5a5a;
+  background: #ff5a5a;
+  color: #17201b;
+  border-radius: 6px;
+  font-weight: 700;
+}
+body.platform-ui #workspace .diagram-point-options {
+  position: absolute;
+  z-index: 12;
+  top: 16px;
+  right: calc(var(--ui-right-width) + 52px);
+  display: flex;
+  gap: 14px;
+  padding: 7px 10px;
+  background: var(--ui-panel);
+  border-radius: 5px;
+}
+body.platform-ui #workspace .diagram-gallery .diagram-map-card {
+  padding: 0;
+  margin: 0 0 16px;
+  background: transparent !important;
+  border: 0 !important;
+}
+body.platform-ui #workspace .diagram-preview-image {
+  display: block;
+  height: auto;
+  aspect-ratio: 1.65;
+  background: transparent !important;
+  padding: 0 !important;
+}
+body.platform-ui #workspace .diagram-preview-image svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: none;
+  aspect-ratio: inherit;
+  background: transparent !important;
+}
+body.platform-ui #workspace .diagram-map-preview strong {
+  padding: 4px 0 8px;
+}
+body.platform-ui #workspace .legend-box {
+  padding: 8px 10px;
+  max-width: 210px;
+  max-height: 42vh;
+  overflow-y: auto;
+  font-size: 12.5px;
+  line-height: 1.25;
+  box-shadow: none;
+}
+body.platform-ui #workspace .legend-box > div {
+  gap: 6px;
+  padding: 2px 0;
+}
+body.platform-ui #workspace .legend-box i {
+  flex: 0 0 9px;
+  width: 9px;
+  height: 9px;
+}
+body.platform-ui #workspace .legend-box h4 {
+  margin-bottom: 5px;
+  font-size: 12.5px;
+}
+body.platform-ui.terrain-section-mode #workspace #map {
+  right: var(--ui-right-width);
+  bottom: 310px;
+}
+body.platform-ui.terrain-section-mode #workspace #map-labels {
+  width: calc(100% - var(--ui-right-width));
+  height: calc(100% - 310px);
+}
+body.platform-ui #workspace .terrain-section-dock {
+  height: 300px;
+  border: 0;
+  box-shadow: none;
+}
+.export-map-choices {
+  border: 0;
+  padding: 0;
+  margin: 0 0 16px;
+  display: grid;
+  gap: 6px;
+}
+.export-map-choices[hidden] {
+  display: none;
+}
+.export-map-choices legend {
+  font-weight: 650;
+  margin-bottom: 8px;
+}
+.export-map-choices label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+@media (max-width: 820px) {
+  body.platform-ui #workspace .platform-next {
+    display: inline-flex;
+    font-size: 12.5px;
+    padding: 5px 8px;
+    min-height: 30px;
+  }
+  body.platform-ui #workspace .diagram-point-options {
+    right: 12px;
+    top: 12px;
+  }
+  body.platform-ui.terrain-section-mode #workspace #map {
+    right: 0;
+    bottom: 230px;
+  }
+}
+body.platform-ui #workspace .diagram-gallery-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+body.platform-ui #workspace .diagram-gallery-toolbar h2 {
+  margin: 0;
+}
+body.platform-ui #workspace .diagram-map-preview strong {
+  border: 0 !important;
+}
+body.platform-ui #workspace .layer-row.leaf {
+  grid-template-columns: 16px 12px 18px minmax(0, 1fr) 26px 28px;
+}
+
+/* Reference basemap is deliberately free of place names and direction symbols. */
+body.platform-ui #workspace #compass,
+body.platform-ui #workspace #map-labels {
+  display: none !important;
+}
+body.platform-ui #workspace label:has([data-context-overlay='labels']) {
+  display: none;
+}
+/* The map is the visual focus; no grey matte around the exploded scene. */
+html[data-theme='light'] body.platform-ui #workspace #map-stack-stage {
+  background: #ffffff;
+}
+
+/* Section space follows the actual equal-scale building profile, not a fixed half-page panel. */
+body.platform-ui.terrain-section-mode #workspace #map {
+  bottom: var(--section-dock-height, 160px);
+}
+body.platform-ui.terrain-section-mode #workspace #map-labels {
+  height: calc(100% - var(--section-dock-height, 160px));
+}
+body.platform-ui.terrain-section-mode #workspace .terrain-section-dock {
+  height: calc(var(--section-dock-height, 160px) - 8px);
+  background: transparent !important;
+}
+body.platform-ui.terrain-section-mode #workspace .terrain-section-dock svg {
+  height: calc(100% - 20px);
+  background: transparent !important;
+}
+.ab-route-summary {
+  margin: 8px 0;
+  padding: 10px 12px;
+  border: 1px solid var(--ui-border);
+  border-radius: 5px;
+  font-size: 14px;
+  line-height: 1.5;
+}
+.ab-route-summary h3 {
+  font-size: 15px;
+  margin: 0 0 6px;
+}
+.ab-route-summary p {
+  margin: 4px 0;
+}
+.ab-route-endpoint {
+  width: 30px;
+  height: 30px;
+}
+
+.street-analysis-card[hidden] {
+  display: none !important;
+}

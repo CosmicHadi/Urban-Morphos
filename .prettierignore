@@ -1,0 +1,8 @@
+web/vendor/
+web/weather/
+web/countries.geojson
+data/
+dist/
+recon/
+node_modules/
+package-lock.json

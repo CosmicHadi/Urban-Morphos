@@ -1,0 +1,1656 @@
+/* Urban Morphos platform system.
+ * Owns shared visual tokens and component grammar. Module styles own diagrams,
+ * GIS colours and specialised figure geometry. Loaded after legacy styles.
+ */
+:root {
+  --ui-left-width: 280px;
+  --ui-right-width: 360px;
+  --ui-header-height: 56px;
+  --ui-tabs-height: 48px;
+  --ui-context-height: 44px;
+  --ui-space-1: 4px;
+  --ui-space-2: 8px;
+  --ui-space-3: 12px;
+  --ui-space-4: 16px;
+  --ui-space-5: 20px;
+  --ui-space-6: 24px;
+  --ui-space-8: 32px;
+  --ui-font-xs: 11px;
+  --ui-font-sm: 12px;
+  --ui-font-body: 13px;
+  --ui-font-label: 13px;
+  --ui-font-section: 18px;
+  --ui-font-page: 24px;
+  --ui-radius: 5px;
+  --ui-radius-lg: 8px;
+  --ui-control: 36px;
+  --ui-motion-fast: 140ms;
+  --ui-motion: 220ms;
+  --ui-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --ui-brand: #ff5a5a;
+  --ui-on-brand: #16181b;
+  --ui-success: #247565;
+  --ui-warning: #8a5b17;
+  --ui-danger: #a72f34;
+  --ui-bg: #f4f4f2;
+  --ui-panel: #fafaf8;
+  --ui-raised: #ffffff;
+  --ui-field: #ffffff;
+  --ui-text: #1d2228;
+  --ui-muted: #59616b;
+  --ui-subtle: #737c86;
+  --ui-border: #dcdedc;
+  --ui-border-strong: #b6bcbf;
+  --ui-hover: #eceeeb;
+  --ui-selection: #e7eae6;
+  --ui-shadow: 0 8px 24px #10182014;
+}
+:root[data-theme='dark'] {
+  --ui-bg: #14171b;
+  --ui-panel: #1a1e23;
+  --ui-raised: #20252b;
+  --ui-field: #161a1f;
+  --ui-text: #eef0f2;
+  --ui-muted: #b5bdc6;
+  --ui-subtle: #929da8;
+  --ui-border: #333b44;
+  --ui-border-strong: #65717d;
+  --ui-hover: #282e35;
+  --ui-selection: #30373e;
+  --ui-success: #8ac6b7;
+  --ui-warning: #e0bb7a;
+  --ui-danger: #f2a0a1;
+  --ui-shadow: 0 8px 24px #00000040;
+}
+body.platform-ui {
+  --bg: var(--ui-bg);
+  --panel: var(--ui-panel);
+  --card: var(--ui-raised);
+  --text: var(--ui-text);
+  --muted: var(--ui-muted);
+  --border: var(--ui-border);
+  --accent: var(--ui-brand);
+  --accent-text: var(--ui-text);
+  --on-accent: var(--ui-on-brand);
+  --selected: var(--ui-selection);
+  --hover: var(--ui-hover);
+  --radius: var(--ui-radius);
+  --shadow: var(--ui-shadow);
+  --type-small: var(--ui-font-sm);
+  --type-body: var(--ui-font-body);
+  --header: calc(var(--ui-header-height) + var(--ui-tabs-height) + var(--ui-context-height));
+  color: var(--ui-text);
+}
+:root[data-theme] body.platform-ui #workspace {
+  --bg: var(--ui-bg);
+  --panel: var(--ui-panel);
+  --card: var(--ui-raised);
+  --text: var(--ui-text);
+  --muted: var(--ui-muted);
+  --border: var(--ui-border);
+  --accent: #ff5a5a;
+  --accent-text: var(--ui-text);
+  --selected: var(--ui-selection);
+  --hover: var(--ui-hover);
+  --on-accent: var(--ui-on-brand);
+  --radius: var(--ui-radius);
+  --header: calc(var(--ui-header-height) + var(--ui-tabs-height) + var(--ui-context-height));
+  --left: var(--ui-left-width);
+  --right: var(--ui-right-width);
+  font-size: var(--ui-font-body);
+  line-height: 1.55;
+  background: var(--ui-bg);
+  color: var(--ui-text);
+}
+body.platform-ui #workspace :where(button, input, select, textarea) {
+  font: inherit;
+  font-size: var(--ui-font-sm);
+  color: var(--ui-text);
+  border-radius: var(--ui-radius);
+  box-sizing: border-box;
+}
+body.platform-ui #workspace :where(button, summary, a, input, select, textarea):focus-visible {
+  outline: 2px solid var(--ui-brand);
+  outline-offset: 3px;
+}
+body.platform-ui #workspace :where(button) {
+  min-height: var(--ui-control);
+  padding: 7px 12px;
+  background: var(--ui-raised);
+  border: 1px solid var(--ui-border);
+  font-weight: 500;
+  cursor: pointer;
+  transition:
+    background-color var(--ui-motion-fast),
+    border-color var(--ui-motion-fast),
+    color var(--ui-motion-fast);
+}
+body.platform-ui #workspace :where(button):hover:not(:disabled) {
+  border-color: var(--ui-border-strong);
+  background: var(--ui-hover);
+}
+body.platform-ui #workspace :where(button):active:not(:disabled) {
+  background: var(--ui-selection);
+}
+body.platform-ui #workspace :where(button):disabled {
+  opacity: 0.48;
+  cursor: not-allowed;
+}
+body.platform-ui #workspace :where(button.primary, .primary) {
+  background: #ff5a5a;
+  color: var(--ui-on-brand);
+  border-color: #ff5a5a;
+  font-weight: 650;
+}
+body.platform-ui #workspace :where(button.primary, .primary):hover:not(:disabled) {
+  background: #ff5a5a;
+  border-color: var(--ui-text);
+}
+body.platform-ui
+  #workspace
+  :where(input:not([type='checkbox']):not([type='radio']):not([type='range']), select, textarea) {
+  min-height: var(--ui-control);
+  padding: 8px 10px;
+  background: var(--ui-field);
+  color: var(--ui-text);
+  border: 1px solid var(--ui-border);
+  max-width: 100%;
+}
+body.platform-ui #workspace input::placeholder,
+body.platform-ui #workspace textarea::placeholder {
+  color: var(--ui-subtle);
+}
+body.platform-ui #workspace :where(input[type='checkbox'], input[type='radio']) {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--ui-text);
+  flex-shrink: 0;
+}
+body.platform-ui #workspace :where(input[type='range']) {
+  accent-color: var(--ui-text);
+  min-height: 28px;
+  cursor: pointer;
+}
+body.platform-ui #workspace :where(h1, h2, h3, h4) {
+  color: var(--ui-text);
+  line-height: 1.3;
+  letter-spacing: -0.025em;
+}
+body.platform-ui #workspace h1 {
+  font-size: var(--ui-font-page);
+  font-weight: 650;
+}
+body.platform-ui #workspace h2 {
+  font-size: var(--ui-font-section);
+  font-weight: 650;
+}
+body.platform-ui #workspace h3 {
+  font-size: 15px;
+  font-weight: 600;
+}
+body.platform-ui #workspace h4 {
+  font-size: 13px;
+  font-weight: 600;
+}
+body.platform-ui #workspace :where(p) {
+  line-height: 1.65;
+}
+body.platform-ui
+  #workspace
+  :where(
+    .method-note,
+    .shade-note,
+    .context-note,
+    .street-reading,
+    .analysis-copy,
+    .context-legend-description
+  ) {
+  color: var(--ui-muted);
+  font-size: var(--ui-font-sm);
+  line-height: 1.65;
+  max-width: 85ch;
+}
+body.platform-ui
+  #workspace
+  :where(.reference-actions, .comparison-actions, .context-export, .shade-export) {
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+/* Persistent hierarchy: product > section > tool > selected-site context. */
+body.platform-ui #workspace .map-topbar {
+  height: var(--ui-header-height);
+  background: var(--ui-panel);
+  border-bottom: 1px solid var(--ui-border);
+  box-shadow: none;
+  align-items: stretch;
+  gap: 12px;
+  overflow: visible;
+}
+body.platform-ui #workspace .map-brand {
+  padding: 0 20px;
+  gap: 10px;
+  color: var(--ui-text);
+}
+body.platform-ui #workspace .map-brand b {
+  font-size: 14px;
+  font-weight: 650;
+  letter-spacing: -0.35px;
+}
+body.platform-ui #workspace .map-brand svg {
+  width: 21px;
+  height: 21px;
+  stroke: #ff5a5a;
+}
+body.platform-ui #workspace .version-badge {
+  padding: 3px 5px;
+  border: 1px solid var(--ui-border);
+  font-size: 12px;
+  color: var(--ui-muted);
+  border-radius: 3px;
+}
+body.platform-ui #workspace .research-section-nav {
+  margin: 0;
+  padding: 0;
+  gap: 2px;
+  align-items: stretch;
+  min-width: 0;
+  flex: 1;
+  height: var(--ui-header-height);
+  scrollbar-width: none;
+}
+/* !important only neutralises the old all-red navigation declarations. */
+body.platform-ui #workspace .research-section-nav button {
+  background: transparent !important;
+  color: var(--ui-muted) !important;
+  border: 0 !important;
+  border-bottom: 3px solid transparent !important;
+  box-shadow: none;
+  border-radius: 0;
+  min-height: 0;
+  height: var(--ui-header-height);
+  padding: 0 13px;
+  font-size: 13px;
+  letter-spacing: 0;
+  white-space: nowrap;
+  font-weight: 500 !important;
+}
+body.platform-ui #workspace .research-section-nav button:hover {
+  background: var(--ui-hover) !important;
+  color: var(--ui-text) !important;
+}
+body.platform-ui #workspace .research-section-nav button.on {
+  color: var(--ui-text) !important;
+  background: transparent !important;
+  border-bottom-color: #ff5a5a !important;
+  font-weight: 650 !important;
+  box-shadow: none;
+}
+body.platform-ui #workspace .research-section-nav button::after {
+  display: none;
+}
+body.platform-ui #workspace .top-right {
+  padding: 0 16px;
+  gap: 10px;
+  align-items: center;
+  flex-shrink: 0;
+}
+body.platform-ui #workspace .top-right button {
+  background: transparent;
+  border-color: transparent;
+  min-height: 32px;
+}
+body.platform-ui #workspace .top-right .mini-segment {
+  border: 1px solid var(--ui-border);
+  background: var(--ui-field);
+  padding: 2px;
+  border-radius: 20px;
+}
+body.platform-ui #workspace #research-tool-nav {
+  top: var(--ui-header-height);
+  height: var(--ui-tabs-height);
+  background: var(--ui-panel);
+  border-bottom: 1px solid var(--ui-border);
+}
+body.platform-ui #workspace #research-tool-nav > div {
+  height: var(--ui-tabs-height);
+  gap: 4px;
+  align-items: stretch;
+  justify-content: center;
+  scrollbar-width: none;
+}
+body.platform-ui #workspace #research-tool-nav button {
+  border: 0;
+  border-bottom: 2px solid transparent;
+  border-radius: 0;
+  min-height: 0;
+  height: var(--ui-tabs-height);
+  padding: 0 15px;
+  background: transparent;
+  color: var(--ui-muted);
+  font-size: 13px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+body.platform-ui #workspace #research-tool-nav button.on {
+  color: var(--ui-text);
+  border-bottom-color: #ff5a5a;
+  font-weight: 650;
+  background: transparent;
+}
+body.platform-ui .platform-context {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  min-height: var(--ui-context-height);
+  padding: 0 20px;
+  background: var(--ui-panel);
+  color: var(--ui-muted);
+  border-bottom: 1px solid var(--ui-border);
+  font-size: 13px;
+}
+body.platform-ui .platform-breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+body.platform-ui .platform-breadcrumb strong {
+  color: var(--ui-text);
+  font-weight: 600;
+}
+body.platform-ui .platform-status {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  min-width: 0;
+  font-size: 12.5px;
+  color: var(--ui-muted);
+}
+body.platform-ui .platform-status::before {
+  content: '';
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--ui-success);
+  flex-shrink: 0;
+}
+body.platform-ui .platform-next {
+  color: var(--ui-text);
+  font-size: 13px;
+  white-space: nowrap;
+}
+body.platform-ui #workspace .platform-next {
+  min-height: 28px;
+  padding: 3px 9px;
+  background: transparent;
+  border-color: transparent;
+}
+
+/* Same dock treatment across map-led, analysis-led and section-led workspaces. */
+body.platform-ui
+  #workspace
+  :where(
+    .site-console,
+    .setup-layers,
+    .context-tools,
+    .context-result,
+    .shade-settings,
+    .info-panel
+  ) {
+  background: var(--ui-panel);
+  color: var(--ui-text);
+  box-shadow: none;
+  border-color: var(--ui-border);
+  scrollbar-width: thin;
+  scrollbar-color: var(--ui-border-strong) transparent;
+}
+body.platform-ui #workspace .setup-layers {
+  padding: 20px;
+}
+body.platform-ui #workspace .site-console {
+  gap: 20px;
+}
+body.platform-ui #workspace :where(.city-picker, .shade-field, .context-field, .street-field) {
+  font-size: 13px;
+  color: var(--ui-muted);
+  font-weight: 500;
+  letter-spacing: 0;
+  gap: 8px;
+}
+body.platform-ui
+  #workspace
+  :where(.shade-eyebrow, .context-eyebrow, .research-kicker, .street-eyebrow) {
+  color: var(--ui-subtle);
+  font-size: 12px;
+  letter-spacing: 0.09em;
+  font-weight: 600;
+  line-height: 1.5;
+}
+body.platform-ui
+  #workspace
+  :where(.context-map-header, .context-on-map, .context-simulation-controls) {
+  background: var(--ui-panel);
+  border-color: var(--ui-border);
+  box-shadow: none;
+  backdrop-filter: none;
+}
+body.platform-ui #workspace .context-map-header {
+  padding: 12px 16px;
+  border-radius: var(--ui-radius-lg);
+}
+body.platform-ui #workspace .context-map-header h2 {
+  font-size: 18px;
+  font-weight: 650;
+}
+body.platform-ui #workspace .context-map-header .context-eyebrow {
+  font-size: 12px;
+  margin-bottom: 4px;
+}
+body.platform-ui #workspace .context-tools h1,
+body.platform-ui #workspace .shade-settings h1 {
+  font-size: 22px;
+  line-height: 1.25;
+  letter-spacing: -0.6px;
+}
+body.platform-ui #workspace :where(.context-tools, .context-result, .shade-settings, .info-panel) {
+  padding: 20px;
+}
+body.platform-ui
+  #workspace
+  :where(
+    .context-tool-list button,
+    .context-category-heading,
+    .street-case-list button,
+    .shade-seasons button
+  ) {
+  min-height: 38px;
+}
+body.platform-ui #workspace .context-category-group {
+  border-color: var(--ui-border);
+  border-radius: var(--ui-radius);
+  background: var(--ui-panel);
+}
+body.platform-ui #workspace .context-category-body {
+  background: var(--ui-panel);
+}
+body.platform-ui #workspace .context-tool-list {
+  gap: 4px;
+}
+body.platform-ui #workspace .context-tool-list button {
+  border-color: transparent;
+  background: transparent;
+  font-size: 13px;
+  line-height: 1.4;
+  padding: 9px 12px;
+}
+body.platform-ui #workspace .context-tool-list button.on {
+  background: var(--ui-selection);
+  color: var(--ui-text);
+  border-left: 2px solid #ff5a5a;
+  font-weight: 600;
+}
+body.platform-ui #workspace .context-category-heading.on strong {
+  color: var(--ui-text);
+}
+body.platform-ui #workspace .context-options {
+  margin-top: 20px;
+  padding-top: 20px;
+}
+body.platform-ui #workspace .context-badge {
+  font-size: 12px;
+  color: var(--ui-muted);
+  background: var(--ui-selection);
+  border-color: var(--ui-border);
+  padding: 4px 7px;
+}
+body.platform-ui
+  #workspace
+  :where(.context-stats, .reference-metrics, .shade-kpis, .street-metrics) {
+  gap: 16px;
+  font-variant-numeric: tabular-nums;
+}
+body.platform-ui
+  #workspace
+  :where(.context-stats > div, .reference-metric, .shade-kpis > div, .street-metrics > div) {
+  border: 0;
+  border-top: 1px solid var(--ui-border);
+  border-radius: 0;
+  background: transparent;
+  padding: 16px 0 0;
+  min-width: 0;
+}
+body.platform-ui
+  #workspace
+  :where(
+    .context-stats strong,
+    .reference-metric strong,
+    .shade-kpis strong,
+    .street-metrics strong
+  ) {
+  font-size: 24px;
+  line-height: 1.2;
+  font-weight: 550;
+  letter-spacing: -0.6px;
+  color: var(--ui-text);
+}
+body.platform-ui
+  #workspace
+  :where(.context-stats span, .reference-metric span, .shade-kpis span, .street-metrics dt) {
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--ui-muted);
+}
+body.platform-ui
+  #workspace
+  :where(.context-stats small, .reference-metric small, .shade-kpis small) {
+  font-size: 12.5px;
+  font-weight: 400;
+  color: var(--ui-muted);
+}
+body.platform-ui #workspace .legend-box {
+  padding: 12px 14px;
+  background: var(--ui-panel);
+  border: 1px solid var(--ui-border);
+  border-radius: var(--ui-radius);
+  box-shadow: none;
+  font-size: 13px;
+}
+body.platform-ui #workspace .legend-box h4 {
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+body.platform-ui
+  #workspace
+  :where(.context-category-key, .context-range, .context-legend-description) {
+  font-size: 13px;
+  line-height: 1.6;
+}
+body.platform-ui #workspace .context-category-key i {
+  width: 12px;
+  height: 12px;
+  border-radius: 2px;
+}
+body.platform-ui #workspace .context-category-filter {
+  min-height: 36px;
+  border-radius: 0;
+}
+body.platform-ui #workspace .layer-row {
+  min-height: 32px;
+  height: auto;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  gap: 8px;
+  font-size: 13px;
+}
+body.platform-ui #workspace .layer-row.group {
+  font-weight: 600;
+  margin-top: 4px;
+}
+body.platform-ui #workspace .layer-row .fold {
+  min-height: 24px;
+  width: 20px;
+  flex-basis: 20px;
+  padding: 0;
+}
+body.platform-ui #workspace .layer-row input[type='checkbox'] {
+  width: 14px;
+  height: 14px;
+}
+
+/* Analysis narrative and controls keep the same proportions without boxing every result. */
+body.platform-ui #workspace :where(.shade-content, .street-content) {
+  padding: 24px;
+}
+body.platform-ui #workspace .shade-content-head {
+  margin-bottom: 24px;
+}
+body.platform-ui #workspace .shade-content-head h2 {
+  font-size: 24px;
+  font-weight: 600;
+  letter-spacing: -0.7px;
+}
+body.platform-ui #workspace :where(.shade-site, .reference-card, .context-takeaway, .info-section) {
+  background: transparent;
+  border: 1px solid var(--ui-border);
+  border-radius: var(--ui-radius);
+  box-shadow: none;
+}
+body.platform-ui #workspace .shade-views {
+  gap: 16px;
+}
+body.platform-ui #workspace .shade-views > article {
+  border-color: var(--ui-border);
+  border-radius: var(--ui-radius);
+  background: var(--ui-raised);
+  overflow: hidden;
+}
+body.platform-ui #workspace .shade-view-title {
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--ui-border);
+  font-size: 13px;
+}
+body.platform-ui #workspace .shade-view-title b {
+  font-size: 13px;
+  font-weight: 600;
+}
+body.platform-ui #workspace :where(.shade-timeline, .street-timeline) {
+  padding: 12px 16px;
+  background: var(--ui-panel);
+  border: 1px solid var(--ui-border);
+  border-radius: var(--ui-radius);
+  gap: 16px;
+}
+body.platform-ui #workspace :where(.shade-timeline output, .street-timeline output) {
+  font-size: 16px;
+  color: var(--ui-text);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.3px;
+}
+body.platform-ui #workspace :where(.shade-result-tabs, .street-case-strip) {
+  border-color: var(--ui-border);
+  background: transparent;
+}
+body.platform-ui #workspace .shade-result-tabs button {
+  background: transparent;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  border-radius: 0;
+  color: var(--ui-muted);
+  padding: 12px;
+  min-height: 42px;
+}
+body.platform-ui #workspace .shade-result-tabs button.selected {
+  border-bottom-color: #ff5a5a;
+  color: var(--ui-text);
+  font-weight: 600;
+}
+body.platform-ui #workspace .street-study-header {
+  background: var(--ui-panel);
+  padding: 16px 24px;
+  box-shadow: none;
+}
+body.platform-ui #workspace .street-study-header h1 {
+  font-size: 22px;
+  line-height: 1.3;
+}
+body.platform-ui #workspace .street-study-toolbar {
+  padding: 12px 24px;
+  background: var(--ui-panel);
+  gap: 16px;
+  flex-wrap: wrap;
+}
+body.platform-ui #workspace .street-case-strip {
+  padding: 0 24px;
+  gap: 20px;
+}
+body.platform-ui #workspace .street-case-list {
+  gap: 20px;
+}
+body.platform-ui #workspace .street-case-list button {
+  background: transparent;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  border-radius: 0;
+  padding: 12px 0;
+}
+body.platform-ui #workspace .street-case-list button.on {
+  border-bottom-color: #ff5a5a;
+}
+body.platform-ui #workspace .street-case-list button.on b {
+  background: #ff5a5a;
+  color: var(--ui-on-brand);
+}
+body.platform-ui #workspace .street-heading h2 {
+  font-size: 18px;
+}
+body.platform-ui #workspace .street-figure {
+  background: var(--ui-panel);
+  border-radius: var(--ui-radius);
+  box-shadow: none;
+}
+body.platform-ui
+  #workspace
+  :where(.street-method summary, .context-method summary, .shade-details summary) {
+  font-size: 13px;
+  font-weight: 600;
+  min-height: 32px;
+  line-height: 1.6;
+}
+
+/* Dense tables are readable at a consistent scale; figures keep analytical colours. */
+body.platform-ui #workspace :where(table) {
+  font-size: 13px;
+  border-collapse: collapse;
+  width: 100%;
+  font-variant-numeric: tabular-nums;
+}
+body.platform-ui #workspace :where(th, td) {
+  padding: 10px 12px;
+  line-height: 1.5;
+  border-bottom: 1px solid var(--ui-border);
+  text-align: left;
+  vertical-align: top;
+}
+body.platform-ui #workspace :where(th) {
+  font-weight: 600;
+  color: var(--ui-muted);
+  background: var(--ui-panel);
+}
+body.platform-ui #workspace :where(tbody tr):hover {
+  background: var(--ui-hover);
+}
+body.platform-ui #workspace :where(.shade-table-scroll, .comparison-table-scroll) {
+  overflow: auto;
+  scrollbar-width: thin;
+}
+body.platform-ui #workspace :where(.reference-ratio, .context-results-table, .comparison-results) {
+  font-size: 13px;
+}
+body.platform-ui #workspace :where(.reference-ratio .ratio-row-heading) {
+  gap: 8px;
+}
+body.platform-ui #workspace :where(.reference-ratio .ratio-track) {
+  height: 6px;
+  border-radius: 2px;
+}
+body.platform-ui #workspace :where(.reference-total) {
+  font-size: 13px;
+  line-height: 1.6;
+}
+body.platform-ui #workspace :where(.diagram-map-card, .comparison-card) {
+  border-color: var(--ui-border);
+  border-radius: var(--ui-radius);
+  background: var(--ui-panel);
+  box-shadow: none;
+}
+body.platform-ui #workspace .diagram-map-card strong {
+  font-size: 13px;
+  font-weight: 600;
+}
+body.platform-ui #workspace .diagram-preview-image {
+  background: var(--ui-raised);
+  padding: 8px;
+}
+body.platform-ui #workspace :where(.diagram-map-card.on, .diagram-map-card.selected) {
+  border-color: #ff5a5a;
+}
+body.platform-ui
+  #workspace
+  :where(.no-data, .inline-notice, .context-empty, .shade-empty, .street-empty) {
+  color: var(--ui-muted);
+  font-size: 13px;
+  line-height: 1.65;
+}
+body.platform-ui #workspace :where(.context-empty h2, .shade-empty h1, .street-empty h2) {
+  font-size: 24px;
+  font-weight: 600;
+  color: var(--ui-text);
+}
+body.platform-ui #workspace :where([role='status']) {
+  font-size: 13px;
+  line-height: 1.6;
+}
+body.platform-ui #workspace :where([role='alert']) {
+  color: var(--ui-danger);
+  border-left: 2px solid var(--ui-danger);
+  padding-left: 12px;
+}
+body.platform-ui #workspace :where(.context-status:empty, .street-status:empty) {
+  display: none;
+}
+
+/* Resize affordances are structural, never draggable decorative panels. */
+body.platform-ui .platform-resize-handle {
+  position: absolute;
+  z-index: 35;
+  top: 0;
+  bottom: 0;
+  width: 8px;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  cursor: col-resize;
+  touch-action: none;
+  outline-offset: -2px;
+}
+body.platform-ui .platform-resize-handle::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 3px;
+  width: 2px;
+  background: transparent;
+  transition: background var(--ui-motion-fast);
+}
+body.platform-ui .platform-resize-handle:hover::after,
+body.platform-ui .platform-resize-handle:focus-visible::after,
+body.platform-ui .platform-resize-handle[data-resizing='true']::after {
+  background: #ff5a5a;
+}
+body.platform-ui .platform-resize-handle:focus-visible {
+  outline: 2px solid #ff5a5a;
+  outline-offset: -2px;
+}
+body.platform-ui[data-resizing='true'] {
+  cursor: col-resize;
+  user-select: none;
+}
+body.platform-ui #workspace :where(.context-tools, .context-result, .info-panel, .shade-settings) {
+  overscroll-behavior: contain;
+}
+body.platform-ui #workspace :where(.mini-segment, .switch-field) {
+  font-size: 12.5px;
+  line-height: 1.4;
+}
+body.platform-ui #workspace .switch-field input:checked + i {
+  background: var(--ui-text);
+}
+body.platform-ui #workspace .terrain-section-dock,
+body.platform-ui #workspace .terrain-section-dock svg,
+body.platform-ui #workspace .terrain-section-key {
+  background: #ffffff;
+}
+body.platform-ui #workspace .terrain-section-dock svg > rect {
+  fill: #ffffff;
+}
+
+@media (min-width: 821px) and (max-width: 1180px) {
+  body.platform-ui #workspace .map-brand {
+    padding: 0 12px;
+  }
+  body.platform-ui #workspace .research-section-nav button {
+    padding: 0 9px;
+    font-size: 12.5px;
+  }
+  body.platform-ui #workspace .top-right {
+    padding: 0 10px;
+    gap: 5px;
+  }
+  body.platform-ui #workspace #research-tool-nav button {
+    padding: 0 12px;
+  }
+  body.platform-ui .platform-context {
+    padding: 0 16px;
+    gap: 12px;
+  }
+  body.platform-ui
+    #workspace
+    :where(.context-tools, .context-result, .shade-settings, .info-panel) {
+    padding: 16px;
+  }
+  body.platform-ui #workspace .shade-content {
+    padding: 20px;
+  }
+}
+@media (max-width: 820px) {
+  :root {
+    --ui-header-height: 96px;
+    --ui-tabs-height: 44px;
+    --ui-context-height: 44px;
+    --ui-control: 40px;
+  }
+  body.platform-ui #workspace .map-topbar {
+    height: var(--ui-header-height);
+    gap: 0;
+    flex-wrap: wrap;
+  }
+  body.platform-ui #workspace .map-brand {
+    height: 48px;
+    padding: 0 12px;
+    flex: 1;
+    order: 0;
+  }
+  body.platform-ui #workspace .map-brand b {
+    display: block;
+    font-size: 13px;
+  }
+  body.platform-ui #workspace .map-brand svg {
+    width: 19px;
+    height: 19px;
+  }
+  body.platform-ui #workspace .top-right {
+    height: 48px;
+    order: 1;
+    padding: 0 10px;
+    gap: 4px;
+  }
+  body.platform-ui #workspace .research-section-nav {
+    order: 2;
+    width: 100%;
+    height: 48px;
+    flex-basis: 100%;
+    justify-content: flex-start;
+    overflow-x: auto;
+    overflow-y: hidden;
+  }
+  body.platform-ui #workspace .research-section-nav button {
+    height: 48px;
+    padding: 0 12px;
+    white-space: nowrap;
+    flex: 0 0 auto;
+    font-size: 12.5px;
+    order: 0;
+  }
+  body.platform-ui #workspace #research-tool-nav > div {
+    justify-content: flex-start;
+    overflow-x: auto;
+  }
+  body.platform-ui #workspace #research-tool-nav button {
+    height: 44px;
+    padding: 0 13px;
+    flex-shrink: 0;
+  }
+  body.platform-ui .platform-context {
+    gap: 8px;
+    padding: 0 12px;
+    font-size: 12.5px;
+    min-width: 0;
+  }
+  body.platform-ui .platform-breadcrumb {
+    gap: 6px;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+  body.platform-ui .platform-status {
+    display: none;
+  }
+  body.platform-ui .platform-next {
+    font-size: 12.5px;
+  }
+  body.platform-ui
+    #workspace
+    :where(.context-tools, .context-result, .shade-settings, .info-panel) {
+    padding: 16px;
+  }
+  body.platform-ui #workspace :where(.shade-content, .street-content) {
+    padding: 16px;
+  }
+  body.platform-ui #workspace .shade-content-head {
+    align-items: flex-start;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  body.platform-ui #workspace .shade-content-head h2 {
+    font-size: 22px;
+  }
+  body.platform-ui #workspace .shade-export {
+    width: 100%;
+    gap: 8px;
+  }
+  body.platform-ui #workspace .shade-export button {
+    min-height: 36px;
+  }
+  body.platform-ui #workspace .street-study-header {
+    padding: 12px 16px;
+  }
+  body.platform-ui #workspace .street-study-toolbar {
+    padding: 12px 16px;
+    gap: 12px;
+  }
+  body.platform-ui #workspace .street-study-location {
+    font-size: 13px;
+  }
+  body.platform-ui #workspace .street-case-strip {
+    padding: 0 16px;
+  }
+  body.platform-ui
+    #workspace
+    :where(
+      .context-stats strong,
+      .reference-metric strong,
+      .shade-kpis strong,
+      .street-metrics strong
+    ) {
+    font-size: 21px;
+  }
+  body.platform-ui #workspace :where(th, td) {
+    padding: 9px 8px;
+  }
+  body.platform-ui .platform-resize-handle {
+    display: none;
+  }
+}
+@media (max-width: 480px) {
+  body.platform-ui #workspace .map-brand .version-badge {
+    display: none;
+  }
+  body.platform-ui #workspace .top-right {
+    gap: 2px;
+  }
+  body.platform-ui #workspace .top-right button {
+    padding: 4px 6px;
+    font-size: 12.5px;
+  }
+  body.platform-ui #workspace .research-section-nav button {
+    padding: 0 10px;
+  }
+  body.platform-ui #workspace .shade-timeline {
+    gap: 10px;
+    padding: 12px;
+  }
+  body.platform-ui #workspace .shade-timeline output {
+    font-size: 14px;
+  }
+  body.platform-ui #workspace .context-map-header h2 {
+    font-size: 16px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  body.platform-ui #workspace *,
+  body.platform-ui #workspace *::before,
+  body.platform-ui #workspace *::after {
+    scroll-behavior: auto;
+    animation-duration: 0.01ms;
+    animation-iteration-count: 1;
+    transition-duration: 0.01ms;
+  }
+}
+body.platform-ui .platform-status[data-state='loading']::before {
+  background: var(--ui-warning);
+}
+body.platform-ui .platform-status[data-state='empty']::before {
+  background: var(--ui-subtle);
+}
+body.platform-ui .platform-status[data-state='error']::before {
+  background: var(--ui-danger);
+}
+body.platform-ui #workspace .stack-plate-row {
+  display: grid;
+  grid-template-columns: 28px 20px minmax(0, 1fr);
+  align-items: center;
+  gap: 6px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--ui-border);
+}
+body.platform-ui #workspace .stack-plate-row input[type='text'] {
+  min-width: 0;
+  width: 100%;
+}
+body.platform-ui #workspace .stack-plate-row button {
+  padding: 4px;
+  min-width: 30px;
+}
+body.platform-ui #workspace .stack-setting {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 0;
+  font-size: 13px;
+}
+body.platform-ui #workspace .stack-setting input[type='number'] {
+  width: 72px;
+}
+body.platform-ui #workspace .stack-hidden-list {
+  display: grid;
+  gap: 10px;
+  padding: 12px 0;
+}
+body.platform-ui #workspace .stack-hidden-list label,
+body.platform-ui #workspace .stack-all {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+}
+body.platform-ui #workspace #map-stack-stage:focus-visible {
+  outline: 2px solid var(--ui-brand);
+  outline-offset: -3px;
+}
+body.platform-ui #workspace .stack-panel-header {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--ui-border);
+}
+body.platform-ui #workspace .stack-panel-header h2 {
+  margin: 0;
+  font-size: 18px;
+  line-height: 1.3;
+}
+body.platform-ui #workspace .stack-panel-header p {
+  margin: 4px 0 0;
+  font-size: 12.5px;
+  line-height: 1.4;
+}
+body.platform-ui #workspace .stack-layer-list .stack-plate-row {
+  padding: 5px 0;
+}
+body.platform-ui #workspace .stack-layer-list .stack-plate-row input[type='text'] {
+  min-height: 30px;
+  padding: 4px 6px;
+}
+body.platform-ui #workspace .stack-layer-list .stack-plate-row button {
+  min-height: 28px;
+}
+body.platform-ui #workspace .stack-layer-list .stack-all {
+  min-height: 28px;
+}
+body.platform-ui #workspace .stack-layer-list details > summary {
+  padding: 8px 0;
+  cursor: pointer;
+  font-size: 12.5px;
+}
+body.platform-ui #workspace .stack-layer-list:focus-visible {
+  outline: 2px solid var(--ui-brand);
+  outline-offset: -2px;
+}
+body.platform-ui #workspace .stack-controls {
+  position: relative;
+  padding: 10px 12px 12px;
+  border-top: 1px solid var(--ui-border);
+  background: var(--ui-panel);
+}
+body.platform-ui #workspace .stack-controls h3 {
+  margin: 0 0 8px;
+  font-size: 13px;
+  line-height: 1.4;
+}
+body.platform-ui #workspace .stack-control-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px 12px;
+}
+body.platform-ui #workspace .stack-controls .stack-setting {
+  padding: 0;
+  margin: 0;
+  border: 0;
+  min-height: 24px;
+  font-size: 12.5px;
+  line-height: 1.3;
+  letter-spacing: 0;
+}
+body.platform-ui #workspace .stack-control-grid .stack-setting > span {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 12px;
+}
+body.platform-ui #workspace .stack-control-grid input[type='number'] {
+  width: 52px;
+  min-height: 30px;
+  padding: 4px 5px;
+  font-size: 13px;
+}
+body.platform-ui #workspace .stack-controls .reference-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: nowrap;
+  gap: 6px;
+  margin: 8px 0 0;
+}
+body.platform-ui #workspace .stack-controls .reference-actions button {
+  min-height: 30px;
+  padding: 5px 8px;
+  font-size: 12.5px;
+  white-space: nowrap;
+}
+body.platform-ui #workspace .stack-playback button:first-child {
+  flex: 1;
+}
+body.platform-ui #workspace .stack-playback button[data-stack-turn] {
+  width: 30px;
+  flex: 0 0 30px;
+  padding: 4px;
+}
+body.platform-ui #workspace .stack-toggle-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 4px 6px;
+  margin-top: 8px;
+}
+body.platform-ui #workspace .stack-toggle-grid .stack-setting {
+  justify-content: flex-start;
+  gap: 4px;
+  min-width: 0;
+  font-size: 12px;
+  cursor: pointer;
+}
+body.platform-ui #workspace .stack-toggle-grid input {
+  margin: 0;
+  flex-shrink: 0;
+}
+body.platform-ui #workspace .stack-footer-actions button {
+  flex: 1;
+}
+body.platform-ui #workspace .stack-help {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+body.platform-ui #workspace .comparison-start {
+  padding: 20px 0;
+  border-block: 1px solid var(--ui-border);
+  margin: 20px 0;
+}
+body.platform-ui #workspace .comparison-start h2 {
+  font-size: var(--ui-font-section);
+  margin: 8px 0;
+}
+body.platform-ui #workspace .comparison-start p {
+  margin: 8px 0 16px;
+  color: var(--ui-muted);
+}
+body.platform-ui #workspace .comparison-task-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 16px 0;
+}
+body.platform-ui #workspace .comparison-sites:empty {
+  display: none;
+}
+body.platform-ui #workspace .comparison-controls[hidden],
+body.platform-ui #workspace .comparison-chart[hidden],
+body.platform-ui #workspace .comparison-exports[hidden],
+body.platform-ui #workspace .comparison-task-actions button[hidden] {
+  display: none;
+}
+body.platform-ui #workspace .comparison-exports > summary,
+body.platform-ui #workspace .comparison-current-details > summary {
+  padding: 12px 0;
+  font-weight: 600;
+  cursor: pointer;
+}
+body.platform-ui #workspace .comparison-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+body.platform-ui #workspace .platform-prerequisite {
+  position: absolute;
+  top: calc(var(--header) + 24px);
+  left: 24px;
+  z-index: 20;
+  width: min(340px, calc(100% - 48px));
+  box-sizing: border-box;
+  padding: 24px;
+  background: var(--ui-panel);
+  border: 1px solid var(--ui-border);
+  border-radius: var(--ui-radius-lg);
+}
+body.platform-ui #workspace .platform-prerequisite[hidden] {
+  display: none;
+}
+body.platform-ui #workspace .platform-prerequisite h2 {
+  font-size: var(--ui-font-section);
+  line-height: 1.35;
+  margin: 0 0 12px;
+}
+body.platform-ui #workspace .platform-prerequisite p {
+  font-size: var(--ui-font-body);
+  color: var(--ui-muted);
+  margin: 0 0 16px;
+  line-height: 1.6;
+}
+@media (max-width: 820px) {
+  body.platform-ui #workspace .platform-status {
+    display: inline-flex;
+  }
+  body.platform-ui #workspace .platform-prerequisite {
+    left: 12px;
+    top: calc(var(--header) + 12px);
+    width: min(340px, calc(100% - 24px));
+    padding: 20px;
+  }
+}
+
+/* Layer order is manipulated from the left grip, leaving labels room to breathe. */
+body.platform-ui #workspace .stack-layer-list .stack-drag-handle {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  min-width: 28px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--ui-muted);
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+body.platform-ui #workspace .stack-layer-list .stack-drag-handle:hover {
+  background: var(--ui-hover);
+  color: var(--ui-text);
+}
+body.platform-ui #workspace .stack-layer-list .stack-drag-handle:focus-visible {
+  outline: 2px solid var(--ui-brand);
+  outline-offset: -2px;
+}
+body.platform-ui #workspace .stack-plate-row.is-dragging {
+  background: var(--ui-hover);
+  outline: 1px solid var(--ui-brand);
+  outline-offset: -1px;
+  box-shadow: 0 2px 8px #00000014;
+}
+body.platform-ui #workspace .stack-plate-row.is-dragging .stack-drag-handle {
+  cursor: grabbing;
+  color: var(--ui-brand);
+}
+/* Map gallery presentation is owned by designer-workspace.css. */
+body.platform-ui #workspace .platform-next {
+  font-weight: 750;
+  color: #ff5a5a;
+}
+body.platform-ui #workspace #map-stage,
+body.platform-ui #workspace #map {
+  background: #fff;
+}
+body.platform-ui #workspace .context-category-filter {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  gap: 9px;
+  border: 0;
+  background: transparent;
+  text-align: left;
+  padding: 7px 0;
+}
+body.platform-ui #workspace .context-category-filter b {
+  margin-left: auto;
+}
+body.platform-ui #workspace .context-category-filter[aria-pressed='true'] {
+  font-weight: 750;
+  color: #ff5a5a;
+}
+
+.analysis-chart-detail {
+  width: min(1100px, 94vw);
+  max-width: 94vw;
+  padding: 22px;
+  background: #fff;
+  color: #252a2c;
+}
+.analysis-chart-detail header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.analysis-chart-detail h2 {
+  font-size: 20px;
+  margin: 0 0 12px;
+}
+.chart-detail-viewport {
+  height: min(66vh, 650px);
+}
+.analysis-chart-detail svg text {
+  font-family: Arial, sans-serif;
+  fill: #4b5563;
+  font-size: 11px;
+}
+.analysis-chart-detail p {
+  font-size: 13px;
+  line-height: 1.6;
+}
+.coordinate-vector-map svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.context-scenario-note {
+  font-size: 13px;
+  line-height: 1.6;
+  border-left: 3px solid #ff5a5a;
+  padding: 10px 12px;
+  background: var(--ui-panel);
+}
+
+body.platform-ui #workspace .wind-flow-key {
+  background: linear-gradient(90deg, #26456e, #228dbc, #44c6b4, #a6d96a, #ffd166, #d84a3a);
+  border: 1px solid #59616a;
+}
+
+body.shade-mode.platform-ui .platform-status {
+  display: none;
+}
+body.platform-ui #shade-workspace .shade-content-head {
+  padding-top: 0;
+  margin-top: 0;
+}
+.shade-primary-controls {
+  display: grid;
+  gap: 12px;
+  margin: 16px 0 20px;
+}
+.shade-primary-controls .shade-field {
+  margin: 0;
+}
+.route-graph-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  align-items: start;
+}
+.route-graph svg {
+  width: 100%;
+  height: 330px;
+  display: block;
+}
+@media (max-width: 820px) {
+  .route-graph-pair {
+    grid-template-columns: 1fr;
+  }
+  .route-graph svg {
+    height: auto;
+  }
+}
+
+/* Pale reference colours remain readable in Form Statistics. */
+body.platform-ui #workspace .ratio-key {
+  border: 1px solid #dbdbda;
+}
+body.platform-ui #workspace .ratio-pie {
+  background: #f2f3f0;
+  border-radius: 50%;
+}
+
+/* Compact category keys: no inherited large button height or row margins. */
+body.platform-ui #workspace .context-category-key {
+  margin: 0;
+  padding: 5px 0;
+  min-height: 30px;
+  line-height: 1.3;
+  gap: 8px;
+}
+body.platform-ui #workspace .context-category-filter {
+  min-height: 30px;
+  padding: 5px 0;
+}
+body.platform-ui #workspace .context-category-key i {
+  width: 10px;
+  height: 10px;
+  flex: 0 0 10px;
+}
+
+body.platform-ui #workspace #context-workspace .context-legend {
+  padding: 6px 0 10px;
+}
+
+/* Compact shared composition: preserve type and touch targets, reclaim viewport space. */
+:root {
+  --ui-header-height: 48px;
+  --ui-tabs-height: 40px;
+  --ui-context-height: 36px;
+  --ui-space-5: 16px;
+  --ui-space-6: 20px;
+  --ui-space-8: 24px;
+}
+body.platform-ui #workspace {
+  line-height: 1.45;
+}
+body.platform-ui #workspace .setup-layers,
+body.platform-ui #workspace .info-panel {
+  padding: 14px;
+}
+body.platform-ui #workspace .site-console {
+  gap: 12px;
+}
+body.platform-ui #workspace .info-section {
+  margin-block: 12px;
+}
+body.platform-ui #workspace .reference-card {
+  padding: 12px;
+  margin-block: 10px;
+}
+body.platform-ui #workspace .diagram-map-grid {
+  gap: 10px;
+}
+body.platform-ui #workspace .editorial-drawer {
+  padding: 16px;
+}
+body.platform-ui #workspace .comparison-start {
+  padding: 10px 0;
+  margin: 10px 0;
+}
+body.platform-ui #workspace .comparison-start p {
+  margin: 6px 0 10px;
+}
+body.platform-ui #workspace .street-content,
+body.platform-ui #workspace #shade-workspace .shade-content {
+  padding: 12px 16px;
+}
+body.platform-ui #workspace #shade-workspace .shade-content-head {
+  margin-bottom: 8px;
+  gap: 10px;
+}
+body.platform-ui #workspace #shade-workspace .shade-content-head h2 {
+  font-size: 22px;
+}
+body.platform-ui #workspace #shade-workspace .shade-content-head .shade-eyebrow {
+  display: none;
+}
+body.platform-ui #workspace #shade-workspace .shade-kpis {
+  margin-bottom: 10px;
+  gap: 8px 12px;
+}
+body.platform-ui #workspace #shade-workspace .shade-kpis > div {
+  padding: 8px 0;
+  gap: 3px;
+}
+body.platform-ui #workspace #shade-workspace .shade-kpis > .shade-source-comparison {
+  padding: 6px 0;
+}
+body.platform-ui #workspace #shade-workspace .shade-settings,
+body.platform-ui #workspace #context-workspace .context-tools,
+body.platform-ui #workspace #context-workspace .context-result {
+  padding: 14px;
+}
+body.platform-ui #workspace #shade-workspace .shade-settings h1 {
+  margin-bottom: 12px !important;
+}
+body.platform-ui #workspace #shade-workspace .shade-primary-controls {
+  margin: 10px 0 12px;
+  gap: 8px;
+}
+body.platform-ui #workspace #shade-workspace .shade-views {
+  gap: 10px;
+}
+body.platform-ui #workspace #shade-workspace .shade-view-title {
+  padding: 8px 12px;
+}
+body.platform-ui #workspace #shade-workspace .shade-placeholder {
+  min-height: 200px;
+  padding: 16px;
+}
+body.platform-ui #workspace #context-workspace .context-options {
+  margin-top: 12px;
+  padding-top: 12px;
+}
+body.platform-ui #workspace #context-workspace .context-field {
+  margin-block: 8px;
+  gap: 5px;
+}
+body.platform-ui #workspace #context-workspace .context-back {
+  margin-bottom: 12px;
+}
+body.platform-ui #workspace #context-workspace .context-map-header {
+  padding: 8px 12px;
+}
+body.platform-ui #workspace #context-workspace .context-tool-list {
+  gap: 3px;
+}
+body.platform-ui #workspace #context-workspace .context-tool-list button {
+  min-height: 34px;
+  padding: 6px 9px;
+}
+body.platform-ui #workspace #context-workspace .context-stats {
+  gap: 10px;
+}
+body.platform-ui #workspace #context-workspace .context-stats > div {
+  padding-block: 8px;
+}
+body.platform-ui #workspace #context-workspace .context-takeaway {
+  padding: 12px;
+  margin: 8px 0 12px;
+}
+body.platform-ui #workspace #context-workspace .context-takeaway p {
+  line-height: 1.45;
+}
+body.platform-ui #workspace #context-workspace .context-simulation-controls {
+  padding: 8px 10px;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+body.platform-ui #workspace #context-workspace .wind-trail-control {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: 1 1 180px;
+  font-size: 13px;
+  white-space: nowrap;
+}
+body.platform-ui #workspace #context-workspace .wind-trail-control input {
+  min-width: 60px;
+  width: 100%;
+}
+body.platform-ui #workspace #context-workspace .wind-trail-control output {
+  min-width: 40px;
+  text-align: right;
+}
+body.platform-ui #workspace .route-graph svg {
+  height: 270px;
+}
+@media (pointer: coarse) {
+  body.platform-ui #workspace {
+    --ui-control: 44px;
+  }
+  body.platform-ui #workspace #context-workspace .context-tool-list button {
+    min-height: 44px;
+  }
+}
+@media (max-width: 820px) {
+  :root {
+    --ui-header-height: 96px;
+    --ui-tabs-height: 44px;
+    --ui-context-height: 40px;
+  }
+  body.platform-ui #workspace .route-graph svg {
+    height: auto;
+  }
+}
+
+body.platform-ui #workspace #info-content .reference-total {
+  margin: 6px 0 8px;
+  padding: 5px 0;
+}
+/* "Total" label floats left; keep a gap before the value ("Total 12,557 m²", not "Total12,557"). */
+body.platform-ui #workspace #info-content .reference-total > span {
+  margin-right: 6px;
+}
+body.platform-ui #workspace #info-content .reference-ratio {
+  margin: 8px 0;
+}
+body.platform-ui #workspace .reference-card .method-note {
+  margin: 6px 0 2px;
+  line-height: 1.45 !important;
+}

@@ -1,0 +1,28 @@
+{
+  "name": "urban-morphos",
+  "version": "4.2.2",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/*.test.js",
+    "dev": "node scripts/build-runtime.mjs && node scripts/serve.mjs",
+    "build": "node scripts/build-runtime.mjs && node scripts/build-worker.mjs",
+    "format": "npx --yes prettier@3.6.2 --write \"web/**/*.{js,css,html}\" \"backend/**/*.js\" \"worker/**/*.js\" \"scripts/**/*.mjs\" \"tests/**/*.js\" \"package.json\" \".prettierrc.json\"",
+    "format:check": "npx --yes prettier@3.6.2 --check \"web/**/*.{js,css,html}\" \"backend/**/*.js\" \"worker/**/*.js\" \"scripts/**/*.mjs\" \"tests/**/*.js\" \"package.json\" \".prettierrc.json\"",
+    "check:source": "node scripts/source-audit.mjs",
+    "desktop:build": "electron-builder --config desktop/builder.json --win"
+  },
+  "devDependencies": {
+    "electron": "^45.4.1",
+    "electron-builder": "^26.18.0",
+    "esbuild": "^0.28.2",
+    "wrangler": "^4.173.1"
+  },
+  "main": "desktop/main.cjs",
+  "description": "Free and open-source street shade analysis for outdoor activity",
+  "license": "MIT",
+  "author": "Urban Morphos",
+  "allowScripts": {
+    "workerd@1.20261208.1": true
+  }
+}

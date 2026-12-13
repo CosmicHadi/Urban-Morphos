@@ -1,0 +1,55 @@
+{
+  "appId": "org.urbanmorphos.desktop",
+  "productName": "Urban Morphos",
+  "directories": {
+    "output": "desktop/release"
+  },
+  "asar": true,
+  "files": [
+    "desktop/main.cjs",
+    "package.json",
+    "web/**/*",
+    "backend/**/*",
+    "scripts/server.mjs",
+    "scripts/access.mjs",
+    "scripts/project-store.mjs",
+    "scripts/research-store.mjs"
+  ],
+  "extraResources": [
+    {
+      "from": "desktop/icon.ico",
+      "to": "icon.ico"
+    },
+    {
+      "from": "desktop/INSTALLATION.md",
+      "to": "INSTALLATION.md"
+    },
+    {
+      "from": "desktop/seed",
+      "to": "seed"
+    }
+  ],
+  "win": {
+    "target": [
+      {
+        "target": "nsis",
+        "arch": ["x64"]
+      }
+    ],
+    "icon": "desktop/icon.ico",
+    "signAndEditExecutable": false
+  },
+  "nsis": {
+    "oneClick": false,
+    "perMachine": false,
+    "allowToChangeInstallationDirectory": true,
+    "createDesktopShortcut": true,
+    "createStartMenuShortcut": true,
+    "deleteAppDataOnUninstall": false,
+    "installerIcon": "desktop/icon.ico",
+    "uninstallerIcon": "desktop/icon.ico",
+    "include": "desktop/installer.nsh"
+  },
+  "artifactName": "Urban-Morphos-${version}-Setup.${ext}",
+  "electronDist": "node_modules/electron/dist"
+}

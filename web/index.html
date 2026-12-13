@@ -1,0 +1,534 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#111211" />
+    <title>Urban Morphos — Urban Analysis</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='8' fill='none' stroke='%23ff5a5a' stroke-width='2'/%3E%3Cpath d='M16 1v9m0 12v9M1 16h9m12 0h9' stroke='%23ff5a5a' stroke-width='2'/%3E%3C/svg%3E"
+    />
+    <script src="theme.js"></script>
+    <link rel="stylesheet" href="urban.css" />
+    <link rel="stylesheet" href="reference-fidelity.css" />
+    <link rel="stylesheet" href="design-system.css" />
+    <link rel="stylesheet" href="designer-workspace.css" />
+  </head>
+  <body>
+    <div id="entry" class="entry-screen">
+      <div class="entry-grid" aria-hidden="true"></div>
+      <div class="entry-orbit" aria-hidden="true"></div>
+      <header class="entry-header">
+        <a class="wordmark" href="/" aria-label="Urban Morphos home"
+          ><span class="brand-mark"
+            ><svg viewBox="0 0 32 32" aria-hidden="true">
+              <path
+                d="M5 7v15q0 5 5 5h3V14h8v13h6V7M20 7h7v7"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.5"
+              /></svg
+          ></span>
+          urban morphos<span class="wordmark-dot">®</span></a
+        >
+        <div class="entry-header-right">
+          <span class="micro">PRIVATE WORKSPACE <i class="live-dot"></i></span>
+          <div class="mini-segment entry-modes" aria-label="Colour mode">
+            <button data-theme-mode="light" aria-label="Light mode">☀</button
+            ><button data-theme-mode="dark" aria-label="Dark mode">☾</button>
+          </div>
+        </div>
+      </header>
+      <div class="entry-body">
+        <section id="login-view" class="entry-content">
+          <div class="eyebrow reveal">PRIVATE WORKSPACE</div>
+          <h1 class="hello reveal">
+            Urban<br /><span>Morphos</span><span class="heading-period">.</span>
+          </h1>
+          <p class="entry-copy reveal">
+            Understand urban form, pedestrian shade and street conditions in one workspace.
+          </p>
+          <form id="login-form" class="login-form reveal">
+            <label class="sr-only" for="password">Password</label>
+            <div class="password-wrap">
+              <input
+                id="password"
+                name="password"
+                type="password"
+                placeholder="Your password"
+                autocomplete="current-password"
+                required
+                maxlength="120"
+              /><button
+                type="button"
+                id="show-password"
+                aria-label="Show password"
+                aria-pressed="false"
+              >
+                Show
+              </button>
+            </div>
+            <button class="entry-submit" id="sign-in" aria-label="Enter workspace">
+              <svg class="arrow-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M5 19 19 5M5 5h14v14" />
+              </svg>
+            </button>
+            <p id="login-status" class="form-message" role="status" aria-live="polite"></p>
+          </form>
+        </section>
+        <figure
+          class="login-study login-city login-sequence"
+          aria-label="Urban form, shade and airflow, then spatial access: a continuously repeating illustration"
+        >
+          <svg viewBox="0 0 640 470" role="img" aria-labelledby="login-city-title">
+            <title id="login-city-title">
+              Urban form rises, sun and street airflow move, then routes connect the district
+            </title>
+            <defs>
+              <clipPath id="login-city-ground-clip">
+                <polygon points="49.4,250 320,118 590.6,250 320,382" />
+              </clipPath>
+            </defs>
+            <polygon class="login-city-base" points="49.4,250 320,118 590.6,250 320,382" />
+            <g data-city-ground clip-path="url(#login-city-ground-clip)"></g>
+            <g data-city-buildings></g>
+            <g data-city-sky></g>
+            <g class="login-city-labels">
+              <text data-stage-label="0" x="48" y="414">URBAN FORM</text>
+              <text data-stage-label="1" x="320" y="414" text-anchor="middle">SHADE & AIRFLOW</text>
+              <text data-stage-label="2" x="592" y="414" text-anchor="end">SPATIAL ACCESS</text>
+            </g>
+          </svg>
+          <figcaption>Urban form. Changing conditions. Connected places.</figcaption>
+        </figure>
+      </div>
+      <section id="welcome-view" class="entry-content workspace-start" hidden>
+        <h1>Opening workspace</h1>
+        <p id="workspace-start-status" role="status"></p>
+        <button id="start" type="button">Try again</button>
+      </section>
+      <div class="entry-location" aria-hidden="true">
+        <span class="crosshair">+</span
+        ><span>DUBAI, UAE<br /><b>25.2215° N &nbsp; 55.3335° E</b></span>
+      </div>
+      <footer class="entry-footer">
+        <span>URBAN MORPHOS</span><span>FORM / EXPOSURE / COMPARISON</span
+        ><span>URBAN ANALYSIS</span>
+      </footer>
+    </div>
+    <div id="workspace" role="main" hidden>
+      <header class="map-topbar">
+        <a href="/" class="map-brand" aria-label="Urban Morphos home"
+          ><svg viewBox="0 0 32 32" aria-hidden="true">
+            <path d="M5 7v15q0 5 5 5h3V14h8v13h6V7M20 7h7v7" /></svg
+          ><b>Urban Morphos</b></a
+        >
+        <button
+          id="menu-toggle"
+          class="top-menu-toggle"
+          aria-label="Open menu"
+          aria-expanded="false"
+          aria-controls="top-menus"
+        >
+          ☰
+        </button>
+        <nav id="top-menus" class="top-menus" hidden aria-hidden="true"></nav>
+        <div class="top-right">
+          <button id="logout" class="workspace-lock" title="Lock this workspace">Lock</button>
+          <div class="mini-segment theme-switch" role="group" aria-label="Colour mode">
+            <button id="theme-light" aria-label="Light mode" title="Light mode">☀</button
+            ><button id="theme-dark" aria-label="Dark mode" title="Dark mode">☾</button>
+          </div>
+          <div class="mini-segment" role="group" aria-label="Map dimension" hidden>
+            <button id="view-2d" class="on">2D</button><button id="view-3d">3D</button>
+          </div>
+          <div id="projection-controls" class="mini-segment projections" hidden>
+            <button
+              data-projection="perspective"
+              class="on"
+              title="Perspective"
+              aria-label="Perspective"
+            >
+              ◇</button
+            ><button data-projection="axonometric" title="Axonometric" aria-label="Axonometric">
+              ▱</button
+            ><button
+              data-projection="two"
+              title="Two-point perspective"
+              aria-label="Two-point perspective"
+            >
+              ⌑</button
+            ><button
+              data-projection="one"
+              title="One-point perspective"
+              aria-label="One-point perspective"
+            >
+              ▣
+            </button>
+          </div>
+          <button
+            id="upload-project"
+            class="top-upload"
+            aria-label="Import geometry"
+            title="Import GeoJSON geometry"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 16V4m-4 4 4-4 4 4M5 14v6h14v-6" />
+            </svg>
+          </button>
+        </div>
+      </header>
+      <section id="city-onboarding" class="city-onboarding" aria-labelledby="city-start-title">
+        <div class="city-start-card">
+          <h1 id="city-start-title">Select a city</h1>
+          <p>Choose a city to get started.</p>
+          <div id="city-choice-slot"></div>
+          <button id="city-start-next" type="button" disabled>Next →</button>
+          <p id="city-start-status" role="status" aria-live="polite">Preparing city selection…</p>
+        </div>
+      </section>
+      <div id="map-stage">
+        <div id="map" aria-label="Interactive site map"></div>
+        <canvas id="map-labels" aria-hidden="true"></canvas>
+        <div id="grid-overlay" hidden aria-hidden="true"></div>
+        <div id="night-overlay" hidden aria-hidden="true"></div>
+        <div id="map-message" class="map-message" role="status" hidden></div>
+        <div id="map-coordinates" class="map-coordinates"></div>
+        <div id="legend-box" class="legend-box" hidden></div>
+        <button id="compass" class="compass" title="Reset north" aria-label="Reset north">
+          <svg viewBox="0 0 32 32" aria-hidden="true">
+            <path d="m16 3 8 24-8-5-8 5Z" />
+            <path d="M16 3v19" /></svg
+          ><span>N</span></button
+        ><button
+          id="palette-dock"
+          class="palette-dock"
+          title="Colourgram"
+          aria-label="Open colour palette"
+        >
+          <i></i><i></i><i></i><i></i><i></i><i></i>
+        </button>
+      </div>
+      <button
+        id="left-toggle"
+        class="panel-toggle left-toggle"
+        aria-label="Collapse layer panel"
+        aria-expanded="true"
+      >
+        ‹
+      </button>
+      <aside id="sidebar" class="map-sidebar">
+        <label class="city-picker"
+          >STUDY CITY<select id="study-city" aria-label="Study city"></select
+        ></label>
+        <form id="search-form" class="sidebar-search">
+          <button aria-label="Search location">
+            <svg viewBox="0 0 24 24">
+              <circle cx="10" cy="10" r="6" />
+              <path d="m15 15 5 5" />
+            </svg></button
+          ><input
+            id="search"
+            autocomplete="off"
+            placeholder="Search a place, e.g. Al Jaddaf"
+            aria-label="Search a place or latitude, longitude"
+          />
+        </form>
+        <div id="search-results" class="search-results" hidden></div>
+        <section class="side-card area-card">
+          <h2>AREA</h2>
+          <div class="area-shapes">
+            <button data-draw="circle" aria-pressed="false">
+              <svg viewBox="0 0 28 28" aria-hidden="true">
+                <circle cx="14" cy="14" r="9" />
+                <circle cx="14" cy="14" r="1.5" fill="currentColor" />
+              </svg>
+              <span>Circle</span></button
+            ><button data-draw="rectangle" aria-pressed="false">
+              <svg viewBox="0 0 28 28" aria-hidden="true">
+                <rect x="5" y="7" width="18" height="14" />
+                <circle cx="14" cy="14" r="1.5" fill="currentColor" />
+              </svg>
+              <span>Rectangle</span></button
+            ><button data-draw="polygon" aria-pressed="false">
+              <svg viewBox="0 0 28 28" aria-hidden="true">
+                <path d="m14 4 10 8-4 12H8L4 12Z" />
+                <circle cx="14" cy="14" r="1.5" fill="currentColor" />
+              </svg>
+              <span>Polygon</span>
+            </button>
+          </div>
+          <div id="area-details" class="area-details" hidden>
+            <span id="area-readout"></span
+            ><label id="radius-wrap" hidden
+              >Diameter
+              <input
+                id="radius"
+                type="number"
+                min="1000"
+                max="4000"
+                step="10"
+                aria-label="Diameter in metres"
+              />
+              m</label
+            >
+          </div>
+          <p id="draw-instruction" class="draw-instruction" hidden></p>
+          <div class="area-actions">
+            <button id="load-info" class="primary" disabled>Load info</button
+            ><button id="cancel-area">Cancel</button>
+          </div>
+          <div class="area-source">
+            <span id="area-status"
+              >Choose a city, then select a site up to 4 km across (2 km radius).</span
+            ><button
+              id="refresh-info"
+              title="Refresh live OSM data"
+              aria-label="Refresh live data"
+              disabled
+            >
+              ↻
+            </button>
+          </div>
+        </section>
+        <section class="side-card date-card" hidden aria-hidden="true">
+          <h2>
+            <button id="date-fold" aria-expanded="true">DATE · TIME <span>⌃</span></button>
+          </h2>
+          <div id="date-controls">
+            <div class="control-row">
+              <label>Period</label>
+              <div class="mini-segment">
+                <button data-period="annual">Annual</button
+                ><button data-period="monthly">Monthly</button
+                ><button data-period="daily" class="on">Daily</button>
+              </div>
+            </div>
+            <div class="control-row season-row">
+              <label>Season</label>
+              <div class="season-buttons">
+                <button data-season="spring" title="Spring equinox">Spring equinox</button
+                ><button data-season="summer" title="Summer solstice">Summer solstice</button
+                ><button data-season="autumn" title="Autumn equinox">Autumn equinox</button
+                ><button data-season="winter" title="Winter solstice">Winter solstice</button>
+              </div>
+            </div>
+            <div class="control-row">
+              <label for="study-date">Date</label
+              ><input id="study-date" type="date" value="2026-10-28" hidden />
+              <div class="date-selects">
+                <select id="study-month" aria-label="Study month"></select
+                ><select id="study-day" aria-label="Study day"></select>
+              </div>
+            </div>
+            <div class="control-row">
+              <label for="study-hour">Time (solar)</label><output id="hour-value">12:00</output
+              ><button id="play-time" aria-label="Play solar time">▶</button>
+            </div>
+            <input
+              id="study-hour"
+              type="range"
+              min="0"
+              max="23.983333"
+              step=".0166666667"
+              value="12"
+            />
+            <div class="control-row">
+              <label>Day / night</label>
+              <div class="mini-segment">
+                <button id="day-off" class="on">Off</button><button id="day-on">On</button>
+              </div>
+            </div>
+          </div>
+        </section>
+        <section class="side-card layer-card">
+          <h2>
+            <span>Layers</span
+            ><span class="layer-tools" hidden
+              ><button id="large-text" title="Large text">A</button
+              ><button id="normal-text" class="on" title="Normal text">a</button
+              ><button
+                id="reset-style"
+                title="Reset layer styling"
+                aria-label="Reset layer styling"
+              >
+                ↺
+              </button></span
+            >
+          </h2>
+          <div id="layer-tree" class="layer-tree"></div>
+        </section>
+      </aside>
+      <button
+        id="right-toggle"
+        class="panel-toggle right-toggle"
+        aria-label="Collapse info panel"
+        aria-expanded="true"
+        hidden
+      >
+        ›
+      </button>
+      <aside id="info-panel" class="info-panel" hidden>
+        <nav id="info-tabs" class="info-tabs" aria-label="Map tools">
+          <button data-info="diagram" class="on"><span>▧</span>Diagram</button
+          ><button data-info="explode"><span>▱</span>Explode</button
+          ><button data-info="ratios"><span>◴</span>Ratios</button
+          ><button data-info="analysis"><span>◎</span>Analysis</button
+          ><button data-info="section"><span>⌁</span>Section</button
+          ><button data-info="compare"><span>↔</span>Compare</button>
+        </nav>
+        <div id="info-content"></div>
+      </aside>
+      <div id="layer-editor" class="layer-editor" hidden>
+        <div class="popover-title">
+          <b id="editor-title">LAYER STYLE</b
+          ><button id="close-layer-editor" aria-label="Close layer editor">×</button>
+        </div>
+        <label>Fill <input id="layer-fill" type="color" /></label
+        ><label>Line <input id="layer-stroke" type="color" /></label
+        ><label>Line width <input id="layer-width" type="range" min=".2" max="8" step=".2" /></label
+        ><label>Opacity <input id="layer-opacity" type="range" min="0" max="100" step="5" /></label
+        ><label
+          >Pattern
+          <select id="layer-pattern">
+            <option value="solid">Solid</option>
+            <option value="dash">Dashed line</option>
+            <option value="dot">Dotted line</option>
+          </select></label
+        >
+        <p>Double-click a layer name to rename it. Drag rows to reorder.</p>
+      </div>
+      <div id="palette-panel" class="palette-panel" hidden>
+        <div class="popover-title">
+          <b>COLOURGRAM</b><button id="close-palette" aria-label="Close colour palette">×</button>
+        </div>
+        <div id="palette-options"></div>
+        <button id="save-palette">Save my palette</button>
+      </div>
+      <nav class="mobile-tabs" aria-label="Map panels">
+        <button data-sheet="area">⌖ <span>Area</span></button
+        ><button data-sheet="layer">▱ <span>Layer</span></button
+        ><button data-sheet="info">▤ <span>Info</span></button>
+      </nav>
+      <input id="project-file" type="file" accept=".json,.geojson" hidden />
+    </div>
+    <dialog id="style-dialog" class="workspace-dialog">
+      <div class="dialog-title">
+        <h2>STYLE</h2>
+        <button data-close aria-label="Close styles">×</button>
+      </div>
+      <div id="style-options" class="style-options"></div>
+      <div class="dialog-actions">
+        <button id="save-style-file">Export style</button
+        ><button id="load-style-file">Load style</button>
+      </div>
+    </dialog>
+    <dialog id="source-dialog" class="workspace-dialog source-dialog">
+      <div class="dialog-title">
+        <h2>SOURCE</h2>
+        <button data-close aria-label="Close sources">×</button>
+      </div>
+      <div class="source-layout">
+        <div class="source-geography">
+          <div id="source-map" aria-label="Data coverage country map"></div>
+          <p>Choose a country. Availability depends on the selected dataset and location.</p>
+        </div>
+        <div class="source-details">
+          <div class="source-category-tabs">
+            <button data-source-category="buildings" class="on">BUILDINGS</button
+            ><button data-source-category="geography">GEOGRAPHY</button
+            ><button data-source-category="environment">ENVIRONMENT</button>
+          </div>
+          <h3 id="source-country">United Arab Emirates</h3>
+          <div id="source-content"></div>
+          <button id="download-register">Download source register</button>
+        </div>
+      </div>
+    </dialog>
+    <dialog id="settings-dialog" class="workspace-dialog narrow-dialog">
+      <div class="dialog-title">
+        <h2>SETTINGS</h2>
+        <button data-close aria-label="Close settings">×</button>
+      </div>
+      <label class="setting-row"
+        >Appearance<select id="appearance">
+          <option value="dark">Dark mode</option>
+          <option value="light">Light mode</option>
+        </select></label
+      ><label class="setting-row"
+        >Language<select id="language">
+          <option value="en">English</option>
+        </select></label
+      ><label class="setting-row"
+        >Units<select id="units">
+          <option value="metric">Metres / metric</option>
+          <option value="imperial">Feet / imperial</option>
+        </select></label
+      >
+    </dialog>
+    <dialog id="review-dialog" class="workspace-dialog narrow-dialog">
+      <div class="dialog-title">
+        <h2>REVIEW</h2>
+        <button data-close aria-label="Close review">×</button>
+      </div>
+      <p>Keep a note about this study in your browser.</p>
+      <label for="review-text">Study note</label
+      ><textarea
+        id="review-text"
+        rows="6"
+        placeholder="What would you like to remember about this site?"
+      ></textarea
+      ><button id="save-review">Save note</button>
+      <p id="review-status" role="status"></p>
+    </dialog>
+    <dialog id="export-dialog" class="map-export-dialog">
+      <div class="dialog-title">
+        <h2 id="export-dialog-title">EXPORT PREVIEW</h2>
+        <button id="close-export" aria-label="Close export">×</button>
+      </div>
+      <div class="export-field">
+        <label>FORMAT</label>
+        <div class="export-format-grid">
+          <button data-export-format="png" class="selected">
+            <span class="format-icon">PNG</span>PNG</button
+          ><button data-export-format="pdf"><span class="format-icon">PDF</span>PDF</button>
+        </div>
+      </div>
+      <div class="export-field">
+        <label>SCOPE</label>
+        <div class="export-choice-row">
+          <button data-export-scope="view">Current view</button
+          ><button data-export-scope="area" class="selected">Inside area</button>
+        </div>
+      </div>
+      <div id="png-export-options">
+        <div class="export-field">
+          <label>OUTPUT</label>
+          <div class="export-choice-row">
+            <button data-export-method="merged" class="selected">One image</button
+            ><button data-export-method="split">One PNG per layer</button>
+          </div>
+        </div>
+        <div class="export-field">
+          <label>RESOLUTION</label>
+          <div class="export-choice-row">
+            <button data-export-quality="1">Low · 2K</button
+            ><button data-export-quality="2">Medium · 4K</button
+            ><button data-export-quality="3" class="selected">High · 8K</button>
+          </div>
+        </div>
+      </div>
+      <details class="export-inspect">
+        <summary>Preview</summary>
+        <div id="export-preview"></div>
+      </details>
+      <p id="export-status" class="export-status" role="status"></p>
+      <div class="export-dialog-actions">
+        <button id="cancel-export">Cancel</button
+        ><button id="download-export" class="primary">Export</button>
+      </div>
+    </dialog>
+    <script type="module" src="entrance.js"></script>
+  </body>
+</html>

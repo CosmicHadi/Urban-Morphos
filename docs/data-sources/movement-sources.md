@@ -1,0 +1,75 @@
+# Movement data and calculated space syntax — source assessment
+
+Checked 29 October 2026. Research only; no new provider has been integrated by this report. SOURCE = directly readable publisher/repository evidence. PARTIAL = documented route whose live data payload, permission, freshness or coverage is not established. PROPOSAL = independent implementation recommendation, not an assertion about the reference application.
+
+## 1. Space syntax is a calculation, not a downloadable street attribute
+
+SOURCE: [depthmapX calculation documentation](https://raw.githubusercontent.com/SpaceGroupUCL/depthmapX/master/docs/howdoi.md) specifies angular segment analysis before normalisation:
+
+- NACH = log(Angular Choice + 1) / log(Angular Total Depth + 3).
+- NAIN = Node Count^1.2 / Angular Total Depth.
+
+The corresponding [Hillier, Yang and Turner 2012 paper deposited by UCL](https://discovery.ucl.ac.uk/id/eprint/1389938/1/Normalising%20least%20angle%20choice.pdf) is the primary academic reference. Search/index resolved it, but the 13.5 MB PDF exceeded this research browser's content limit; full paper was not independently read here. The formulas above were verified in the project's own documentation, not inferred from that inaccessible PDF.
+
+OSM supplies geometry and connectivity. It does not supply NAIN/NACH. Metric closeness or sampled metric betweenness cannot be relabelled as these angular measures. Normalisation requires the matching angular-depth/choice convention, graph representation, radius, origin coverage and treatment of ties; dividing an arbitrary routing index by these equations does not establish equivalence.
+
+### Actual reusable implementations
+
+| Implementation | Verified licence/access | What it supplies | Practical route |
+|---|---|---|---|
+| [SpaceGroupUCL/depthmapX](https://github.com/SpaceGroupUCL/depthmapX), [README licence statement](https://raw.githubusercontent.com/SpaceGroupUCL/depthmapX/master/README.md), [CLI documentation](https://github.com/SpaceGroupUCL/depthmapX/blob/master/docs/commandline.md) | SOURCE: public repository, README explicitly GPLv3; no account to read. Do not mistake failed guesses at a root LICENSE filename for absence of a licence. | Angular segment calculations and established reference outputs. | Use licensed native CLI as an offline validation oracle or separate worker service. A browser/WASM port is additional engineering; no official ready-to-drop browser package was verified. Preserve applicable source/licence obligations if distributing a port. |
+| [cityseer official start/licence](https://cityseer.benchmarkurbanism.com/start/), [angular centrality documentation](https://cityseer.benchmarkurbanism.com/guide/centrality/), [dual graph workflow](https://cityseer.benchmarkurbanism.com/examples/centrality/) | SOURCE: official docs explicitly AGPLv3; documentation is publicly readable without sign-in. | Rust-backed Python metric/angular centralities, dual graph construction and network cleaning. Its documented Hillier angular normalisation is not automatically identical to the NAIN exponent above. | Good independent validation/server option. No browser-worker binding was established; Python API is not a browser API. Do not silently ship an AGPL dependency as permissively licensed. |
+
+PROPOSAL: implement an independent Web Worker calculator, then verify on small fixtures against depthmapX. Required steps: retain shared OSM node IDs, split at genuine connected junctions, respect bridge/tunnel/layer separation; consolidate unnecessary degree-two vertices without deleting curvature; form directed segment/turn states; compute turn angles in local metres; calculate least-angular paths and reachable counts/depth at explicit metric radii; distribute choice over equal-cost alternatives; apply published normalisations with zero-depth/unreachable values explicit. Angular optimisation with a metric radius can require nondominated angle/distance labels rather than one scalar shortest-path label. Sampling must be disclosed; sampled output should not be presented as exact all-origin NACH. Use a surrounding network buffer and clip displayed results to the site, rather than making the study boundary an artificial network dead end. This is feasible for bounded networks, but correctness and a cancellation/performance budget are prerequisites.
+
+## 2. No-account global/UAE base data
+
+SOURCE: [OSM copyright/licence](https://www.openstreetmap.org/copyright) identifies ODbL for the database. Attribute OpenStreetMap contributors and retain relevant database obligations; a basemap provider's tile terms are separate.
+
+| Need | Actual fields/endpoint | Access and verified permission | What remains unknown |
+|---|---|---|---|
+| Walk network / sidewalks | [Overpass interpreter](https://overpass-api.de/api/interpreter); highway ways plus shared nodes, access/foot/oneway:foot, crossings, steps, kerbs, wheelchair, incline; [sidewalk tags](https://wiki.openstreetmap.org/wiki/Key:sidewalk) and separate highway=footway + footway=sidewalk geometry | SOURCE: public query protocol and no-token browser fetch documented by [Overpass](https://wiki.openstreetmap.org/wiki/Overpass_API); OSM ODbL. PARTIAL: this environment's direct request failed; no live Dubai feature count is claimed. | Missing sidewalk tag is unknown, not proof of no pavement. A road centreline is not a surveyed sidewalk; parallel sidewalks and crossings need explicit topology. |
+| Cycling | Same OSM query, highway=cycleway plus cycleway, cycleway:left/right/both, width, bicycle, oneway:bicycle; [official community tagging documentation](https://wiki.openstreetmap.org/wiki/Key:cycleway) | SOURCE: OSM schema and ODbL; same no-auth acquisition path. | Infrastructure presence does not establish safety, comfort, traffic stress or current condition. |
+| Parking | amenity=parking/parking_space/bicycle_parking, capacity, access, fee, opening_hours; [parking:left/right/both](https://wiki.openstreetmap.org/wiki/Key:parking:both) road tags | SOURCE: current street-parking schema; ODbL. Retain legacy parking:lane tags on import, but [that schema is deprecated](https://wiki.openstreetmap.org/wiki/Key:parking:lane). | Capacity, occupancy, prices and live availability commonly absent. Geometry-to-space count is an assumption, not an observation. |
+| Stops / mapped routes | OSM public_transport, highway=bus_stop, railway station/platform/entrance; route relations with ordered members | SOURCE: same no-auth OSM source. | No timetable, service frequency or actual passenger flows implied by a stop or route relation. |
+| Bulk fallback including UAE | [Geofabrik GCC download index](https://download.geofabrik.de/asia/gcc-states.html), [actual PBF](https://download.geofabrik.de/asia/gcc-states-latest.osm.pbf) | SOURCE: public index lists PBF, SHP and GPKG without login; index currently reports data through 2026-10-28T21:21:02Z and PBF about 244 MB. Same OSM licence. Full binary was deliberately not downloaded. | PBF needs server/offline extraction; free SHP/GPKG schemas may omit relevant tags/topology. Not an independent confirmation of OSM omissions. |
+
+No-auth fallback: one bounded Overpass query per selected site, cache by extent/source timestamp, retain complete way nodes and turn restrictions, retry with backoff. For persistent/bulk failures use a periodically prepared GCC PBF extract on the application's own storage. Public Overpass is shared infrastructure, not an unlimited production SLA; its documentation advises small requests and caching. Do not fan out concurrent duplicate queries. A worker should clip display geometry after preserving routing connections in the buffer.
+
+## 3. Official UAE alternatives: useful, but permission and payload gates remain
+
+SOURCE: [Abu Dhabi ADSDI OpenData transportation metadata](https://arcgis.sdi.abudhabi.ae/agspublish/rest/services/OpenData/ADSDI_OpenData/MapServer/54?f=pjson) was readable as JSON through the research browser without a token. It lists actual sublayers: Bus Stops 801, RoadCenterline 101, Path 93, PedestrianArea 94, Parking 91, Parking Machine 92, FootBridge 77 and CurbStone 334. Group metadata advertises Map/Query, JSON/GeoJSON/PBF and includes `Copyright @ DGE-2024`.
+
+PARTIAL: this proves public metadata, not an unrestricted reuse licence, a successful feature query, current feature-level coverage, or a GTFS timetable. Attempts to read /801?f=pjson and /801/query?where=1%3D1&returnCountOnly=true&f=pjson did not resolve through the research tool. Shell HTTP requests also failed in this environment. Keep this as a specific official candidate pending a successful bounded query and explicit publication/reuse terms. Do not enable it merely because its service path contains OpenData.
+
+SOURCE: [RTA's official open-data page](https://rta.ae/wps/portal/rta/ae/home/open-data) directs consumers to Dubai Pulse and published reports, and asks users to request missing statistics. It does not itself establish a free street-by-street live traffic-count API.
+
+PARTIAL Dubai GTFS: catalogue investigations point to [RTA GTFS dataset](https://www.dubaipulse.gov.ae/data/rta-public-transports/rta_gtfs-open) and this concrete resource:
+`https://www.dubaipulse.gov.ae/dataset/73765e8f-e8c4-443c-9687-288072ed9d12/resource/11515bd3-bdba-466f-ab65-f057bd123ab5/download/gtfs.7z`.
+The dataset request timed out; the resource could not be verified by this tool. Current feed dates, licence text, successful anonymous download and archive validity are NOT established. Do not deploy a stale historical archive as current service, and do not treat a catalogue entry as permission. A server adapter may support a lawfully obtained user-provided GTFS archive now; automatic Dubai feed fetch must wait for those checks.
+
+SOURCE: Dubai's published [2019 traffic-count sale resolution](https://dlp.dubai.gov.ae/Legislation%20Reference/2019/Administrative%20Resolution%20No.%20%28740%29%20of%202019%20Concerning%20Requirements%20and%20Procedures%20for%20Sale%20of%20Traffic%20Count%20Data.html) describes paid/private-sector supply and use restrictions. This is evidence against assuming every RTA count dataset is freely redistributable; it is not a claim that no later free dataset can exist. No current no-auth, openly licensed UAE site-level hourly count endpoint was established here. Citywide annual reports cannot calibrate a particular street automatically.
+
+## 4. Global transit and observed traffic alternatives
+
+| Source | Verified route/access/licence | Appropriate application behaviour |
+|---|---|---|
+| [Mobility Database FAQ](https://mobilitydatabase.org/faq), [OAuth API specification](https://mobilitydata.github.io/mobility-feed-api/SwaggerUI/index.html), [terms](https://mobilitydatabase.org/terms-and-conditions) | SOURCE: free browsing, API requires an account and bearer token; not a no-auth API. Generated metadata is CC0; feed contents retain publisher-specific licences. | Discover a city's feed, then verify that publisher's actual download, licence and service calendar. Catalogue/code licence never grants rights to every transit feed. |
+| [MTA official developer feed links](https://www.mta.info/developers), [regular subway ZIP](https://rrgtfsfeeds.s3.amazonaws.com/gtfs_subway.zip), [MTA feed terms](https://www.mta.info/developers/terms-and-conditions) | SOURCE: official static GTFS links; research fetch resolved ZIP content type without login, but binary not parsed. Terms allow no-charge access with conditions, require serving users from a non-MTA server, and prohibit implying endorsement/guaranteed accuracy. | Real example of an available city-specific no-key feed, not UAE coverage. Cache on app server and inspect licence/brand conditions. Never substitute NYC service for a Dubai site. |
+| [UK DfT official API documentation](https://roadtraffic.dft.gov.uk/api-documentation), [downloads](https://roadtraffic.dft.gov.uk/downloads), [quality/licence page](https://roadtraffic.dft.gov.uk/about) | SOURCE: API explicitly unauthenticated: /api/count-points, /api/raw-counts, /api/average-annual-daily-flow. OGLv3 footer. Documentation includes count coordinates, dates/hours, classes and annual estimates. PARTIAL: shell/tool probe of the JSON endpoint could not complete in this environment. | Applicable in Great Britain only. Retain raw hourly counts separately from annual daily estimates and their estimation_method; do not divide AADF by 24 and label it measured hourly traffic. Nearby counters require spatial/directional matching and date provenance. |
+
+SOURCE: [GTFS schedule specification](https://gtfs.org/documentation/schedule/reference/) defines stops/routes/trips/stop_times/calendar/calendar_dates, with optional shapes and other files. Use service dates and agency timezone. GTFS supports scheduled availability and transfers, not measured occupancy, punctuality or observed passenger counts.
+
+PROPOSAL: walking access needs no commercial routing API: calculate directed Dijkstra/isochrones locally from legitimate OSM topology, ≤150 m labelled snap connectors, explicit speed and accessible paths. Actual reachable edges should replace Euclidean circles. Timetable-aware transit requires a separate time-dependent routing layer over a valid feed; nearest-stop distance is not service accessibility.
+
+## 5. Implementation order and honest gaps
+
+1. Keep OSM source topology/tags, raw provenance, timestamps and observed/missing distinctions. Add sidewalk/parking schema support where acquisition currently drops it.
+2. Add angular segment state/worker and validate straight, elbow, T-junction, loop, tied-route, bridge-separation and radius fixtures against licensed depthmapX outputs before exposing NAIN/NACH.
+3. Use country/city adapters only where actual source access and licence are verified. Add licensed file import for GTFS and observed traffic counts; validate time/unit/location.
+4. For cities without counts, retain explicitly modelled trips/hour with editable origin demand/time/car-share assumptions and full routed animation. Do not fill missing traffic observations with OSM road class.
+5. Show genuine absence: sidewalk mapping completeness, measured pedestrian volume, current parking occupancy, UAE timetable download/redistribution permission, local speed profiles, signal delays and calibrated origin–destination matrices remain gaps until acquired. Open data cannot eliminate these by renaming a proxy.
+
+## Verification limitations
+
+Direct unauthenticated Node fetch probes for the GitHub licence endpoint, DfT JSON, Overpass Dubai count, Dubai GTFS HEAD and ADSDI metadata all returned `fetch failed` in this environment. Browser research could read the primary documents and ADSDI group metadata listed above; other failed tool URLs are recorded explicitly. No HTTP 200, CORS permission, authenticated API access or live-site feature coverage is fabricated from those failures. All operational candidates must receive a final bounded server-side fetch/schema/date/licence check before activation.

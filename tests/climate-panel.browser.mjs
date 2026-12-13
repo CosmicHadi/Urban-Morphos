@@ -1,0 +1,31 @@
+// Manual browser integration check: node tests/climate-panel.browser.mjs
+import assert from 'node:assert/strict';
+import fs from 'node:fs/promises';
+import path from 'node:path';
+import {fileURLToPath} from 'node:url';
+import {createServer} from 'node:http';
+import {loadPlaywright,launchChromium} from '../../recon/tooling/ditto/scripts/lib/playwright-loader.mjs';
+const root=fileURLToPath(new URL('../web/',import.meta.url));
+const server=createServer(async(req,res)=>{try{const p=new URL(req.url,'http://localhost').pathname;if(p==='/'){res.writeHead(200,{'content-type':'text/html'});res.end('<main id="panel"></main>');return;}const file=path.resolve(root,'.'+decodeURIComponent(p));if(!file.startsWith(root))throw Error();res.writeHead(200,{'content-type':'text/javascript'});res.end(await fs.readFile(file));}catch{res.writeHead(404);res.end();}});
+await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
+const browser=await launchChromium(loadPlaywright().chromium);
+try{const page=await browser.newPage();let requests=0,held=null;const makeData=temp=>({latitude:1,longitude:2,utc_offset_seconds:0,hourly:{time:['2025-01-01T00:00','2025-01-01T01:00'],temperature_2m:[temp,temp],relative_humidity_2m:[50,60],wind_speed_10m:[2,3],wind_direction_10m:[0,45],shortwave_radiation:[0,0],direct_normal_irradiance:[0,0],diffuse_radiation:[0,0],precipitation:[0,0],snowfall:[0,0]}});
+ await page.route('https://archive-api.open-meteo.com/**',async route=>{requests++;if(requests===1){held=route;return;}await route.fulfill({json:makeData(25)});});
+ await page.goto('http://127.0.0.1:'+server.address().port+'/');
+ await page.evaluate(async()=>{const {setupAnalysisPanel}=await import('/analysis-panel.js');window.s={study:{id:'test-a',name:'Test A',center:[10,40],tz:0},date:'2025-06-21',revision:0,info:'analysis',loaded:true,units:'imperial',boundary:[[10,40],[10.001,40],[10.001,40.001],[10,40.001],[10,40]],data:{features:[]},groups:[{id:'environment',leaves:[]}]};window.exports=[];window.panel=setupAnalysisPanel({state:window.s,scene:()=>window.s,tell:()=>{},safeExport:x=>window.exports.push(x),ensureLayer:async()=>{},renderMap:()=>{},renderTree:()=>{}});});
+ assert.equal(requests,0,'Setup must not request data before Analysis is rendered');
+ await page.evaluate(()=>window.panel.render(document.querySelector('#panel')));
+ await page.waitForFunction(()=>document.body.textContent.includes('Loading weather'));
+ for(let i=0;i<100&&!held;i++)await new Promise(resolve=>setTimeout(resolve,10));assert.ok(held,'Expected initial site request');
+ await page.evaluate(()=>{window.s.study={id:'test-b',name:'Test B',center:[20,50],tz:0};window.s.revision++;window.panel.render(document.querySelector('#panel'));});
+ await page.waitForFunction(()=>window.s.climate?.requestedCenter?.[0]===20);
+ await held.fulfill({json:makeData(5)});
+ await page.waitForFunction(()=>document.body.textContent.includes('Annual hourly mean'));
+ assert.deepEqual(await page.evaluate(()=>window.s.climate.requestedCenter),[20,50]);
+ assert.equal(await page.evaluate(()=>window.s.climate.meanTemperature),25,'Stale response cannot overwrite new site');
+ assert.ok((await page.locator('#panel').innerText()).includes('0 / 0'),'String count metric must remain visible');
+ assert.ok((await page.locator('#panel').innerText()).includes('SI units'),'Imperial map settings must not silently relabel SI data');
+ await page.locator('#analysis-panel-export').click();
+ const svg=await page.evaluate(()=>window.exports[0].svg);assert.match(svg,/<svg/);assert.doesNotMatch(svg,/NaN|Infinity/);assert.match(svg,/ERA5/);
+ console.log('Climate panel browser integration passed: lazy loading, stale-site guard, metric display, SI labels and vector export.');
+}finally{await browser.close();await new Promise(resolve=>server.close(resolve));}

@@ -1,0 +1,2 @@
+Country boundaries: Natural Earth, public domain. Converted from world-atlas@2.0.2 countries-110m.json. Cartographic context; not authoritative political or cadastral boundaries.
+https://www.naturalearthdata.com/about/terms-of-use/

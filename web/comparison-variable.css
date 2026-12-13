@@ -1,0 +1,38 @@
+body.comparison-mode.platform-ui #workspace #info-panel { width:calc(100vw - 40px) !important; max-width:none; }
+body.comparison-mode.platform-ui #workspace #right-toggle { right:calc(100vw - 40px) !important; }
+body.comparison-mode #workspace .designer-map-toolbar { display:none !important; }
+.comparison-mode #workspace .comparison-panel { max-width:1480px; }
+.comparison-mode #workspace .comparison-panel > .research-kicker,
+.comparison-mode #workspace .comparison-panel > h1,
+.comparison-mode #workspace .comparison-panel > h1 + p.method-note { display:none; }
+.comparison-variable { margin: 18px 0 22px; color: var(--ui-text, #26313d); }
+.comparison-variable > header { display:flex; align-items:end; justify-content:space-between; margin-bottom:14px; }
+.comparison-variable h2 { margin:4px 0 !important; font-size:24px !important; }
+.comparison-variable > header p,.comparison-variable-card > p { margin:4px 0 10px; color:var(--ui-muted, #617080); font-size:13px; }
+.comparison-variable nav { display:flex; flex-wrap:wrap; gap:7px; margin:12px 0; }
+.comparison-variable nav button { border:1px solid var(--ui-border, #d9dfe5); background:var(--ui-surface, #fff); color:var(--ui-text, #26313d); border-radius:6px; padding:9px 16px; font-weight:650; cursor:pointer; }
+.comparison-variable nav button[aria-current='page'] { border-color:var(--accent, #ff5a5a) !important; background:var(--accent, #ff5a5a) !important; color:#111 !important; }
+.comparison-variable-period { border:1px solid var(--ui-border, #d9dfe5); background:var(--ui-surface, #fff); border-radius:6px; padding:9px 12px; font-size:13px; }
+.comparison-variable-warning { border-left:3px solid var(--accent, #ff5a5a); padding:8px 12px; font-weight:600; }
+.comparison-variable-card { border:1px solid var(--ui-border, #d9dfe5); background:var(--ui-surface, #fff); border-radius:8px; padding:14px 18px; margin-top:12px; }
+.comparison-variable-card h3 { margin:0 0 8px; font-size:16px; }
+.comparison-variable-card svg { display:block; width:100%; max-height:390px; fill:var(--ui-muted, #617080); font-size:13px; }
+.comparison-variable-grid { stroke:var(--ui-border, #d9dfe5); stroke-width:1; fill:none; }
+.comparison-variable-box { fill-opacity:.57; stroke:var(--ui-text, #26313d); stroke-width:1.4; }
+.comparison-variable-legend { display:flex; flex-wrap:wrap; gap:8px 18px; margin-top:6px; font-size:13px; }
+.comparison-variable-legend span,.comparison-variable-table-scroll th i { display:inline-flex; align-items:center; gap:6px; }
+.comparison-variable-legend i,.comparison-variable-table-scroll th i { width:11px; height:11px; flex:none; border-radius:50%; display:inline-block; margin-right:6px; }
+.comparison-variable-table-scroll { overflow-x:auto; }
+.comparison-variable table { border-collapse:collapse; width:100%; min-width:790px; font-size:13px; }
+.comparison-variable th,.comparison-variable td { text-align:left; border-bottom:1px solid var(--ui-border, #d9dfe5); padding:9px 8px !important; vertical-align:top; }
+.comparison-variable th small { display:block; margin:4px 0 0 17px; font-weight:400; color:var(--ui-muted, #617080); }
+.comparison-variable-card details { margin-top:8px !important; }
+.comparison-condition-controls { display:flex; flex-wrap:wrap; align-items:end; gap:10px 18px; margin:12px 0; }
+.comparison-condition-controls label { display:grid; gap:5px; font-size:13px; font-weight:600; }
+.comparison-condition-controls select { min-width:155px; border:1px solid var(--ui-border); border-radius:6px; padding:8px 28px 8px 10px; background:var(--ui-surface); color:var(--ui-text); }
+.comparison-other-analyses { margin:14px 0; }
+.comparison-other-analyses > summary { font-weight:650; cursor:pointer; }
+@media (max-width:800px) { .comparison-variable-card { padding:12px; } .comparison-variable nav button { flex:1 1 auto; } }
+@media (max-width:800px) { body.comparison-mode.platform-ui #workspace #info-panel { width:100vw !important; } body.comparison-mode.platform-ui #workspace #right-toggle { right:0 !important; } }
+
+.comparison-condition-figures svg { width: 100%; height: auto; display: block; margin-top: 12px; }

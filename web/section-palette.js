@@ -1,0 +1,25 @@
+export const SECTION_PALETTE = {
+  paper: '#ffffff',
+  carbon: '#1c2220',
+  ink: '#252923',
+  muted: '#6c7871',
+  darkInk: '#f0f2e9',
+  darkMuted: '#b8c5bc',
+  windGround: '#263e36',
+  windTrace: '#506b5e',
+  windHalo: '#506b5e',
+  building: '#e4e6e0',
+  opening: '#b8c8b8',
+  slab: '#657b6d',
+  edge: '#f4f3e9',
+  shadeLight: '#edf0e9',
+  shadeDark: '#343c36',
+};
+export const WIND_SPEED_COLOURS = [
+  '#31584c',
+  '#477c68',
+  '#6ca486',
+  '#a6c6a0',
+  '#d8d49a',
+  '#f1dfad',
+];

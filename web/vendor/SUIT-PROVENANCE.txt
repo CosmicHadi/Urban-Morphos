@@ -1,0 +1,6 @@
+SUIT Variable
+Official repository: https://github.com/sun-typeface/SUIT
+Package: @sun-typeface/suit@2.0.5
+Registry artifact integrity: sha512-NJ0hxmQgDjDBFkocQ7rxx3wPahJbj3uATfXudN3oj6hh/rAedElhdYBbsSwz4qJsdjac6aW6cqK6R1bpsNGOaQ==
+Licence: SIL Open Font License 1.1 (see SUIT-LICENSE.txt)
+Unmodified variable WOFF2 from the official package.
