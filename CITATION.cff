@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "Urban Morphos: street-segment shade analysis for outdoor activity"
+type: software
+authors:
+  - name: "Hadithya.C"
+year: 2026
+repository-code: "https://github.com/CosmicHadi/Urban-Morphos"
+license: MIT
+abstract: "Free and open-source tool that calculates building shade on both sidewalks of street segments at fixed dates and hours, and compares street direction, height-to-width ratio and building coverage across neighbourhoods."

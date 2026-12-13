@@ -1,0 +1,645 @@
+#context-workspace {
+  position: fixed;
+  inset: var(--header) 0 0;
+  z-index: 18;
+  pointer-events: none;
+  color: var(--text);
+  font-family: var(--font);
+}
+#context-workspace[hidden] {
+  display: none;
+}
+.context-mode #sidebar,
+.context-mode #info-panel,
+.context-mode .panel-toggle,
+.context-mode #legend-box,
+.context-mode #palette-dock,
+.context-mode #map-labels,
+.context-mode .mobile-tabs {
+  visibility: hidden;
+}
+.context-mode #projection-controls,
+.context-mode #view-2d,
+.context-mode #view-3d {
+  display: none !important;
+}
+.context-tools,
+.context-result {
+  pointer-events: auto;
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  background: var(--panel);
+  padding: var(--space-5);
+  border-color: var(--border);
+  border-style: solid;
+}
+.context-tools {
+  left: 0;
+  width: 280px;
+  border-width: 0 1px 0 0;
+}
+.context-result {
+  right: 0;
+  width: 320px;
+  border-width: 0 0 0 1px;
+}
+.context-back {
+  border: 0;
+  background: none;
+  padding: 0;
+  margin-bottom: var(--space-5);
+  font-size: var(--type-small);
+  color: var(--muted);
+}
+.context-eyebrow {
+  font-size: 12px;
+  letter-spacing: 1.2px;
+  color: var(--muted);
+  display: block;
+  margin-bottom: var(--space-2);
+}
+.context-tools h1 {
+  font-size: 24px;
+  letter-spacing: -0.7px;
+  font-weight: 550;
+  margin: 0 0 var(--space-3);
+}
+.context-note {
+  font-size: var(--type-small);
+  line-height: 1.65;
+  color: var(--muted);
+}
+.context-categories {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-2);
+  margin: var(--space-5) 0 var(--space-4);
+}
+.context-categories button {
+  font-size: 12.5px;
+  padding: var(--space-2);
+  min-height: 36px;
+  background: var(--card);
+}
+.context-categories .on,
+.context-tool-list .on {
+  background: var(--selected);
+  border-color: var(--muted);
+  font-weight: 600;
+}
+.context-tool-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+.context-tool-list button {
+  display: flex;
+  justify-content: space-between;
+  text-align: left;
+  min-height: 36px;
+  font-size: 13px;
+  background: transparent;
+  border-color: transparent;
+  padding: var(--space-2) var(--space-3);
+}
+.context-tool-list button.on {
+  border-color: var(--border);
+  background: var(--selected);
+}
+.context-tool-list button span {
+  color: var(--muted);
+}
+.context-options {
+  border-top: 1px solid var(--border);
+  padding-top: var(--space-3);
+  margin-top: var(--space-4);
+}
+.context-field {
+  display: grid;
+  gap: var(--space-2);
+  font-size: var(--type-small);
+  color: var(--muted);
+  margin: var(--space-3) 0;
+}
+.context-field input,
+.context-field select {
+  width: 100%;
+  font-size: 13px;
+  min-height: 34px;
+}
+.context-check {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: 13px;
+  margin: var(--space-3) 0;
+  line-height: 1.5;
+}
+.context-check input {
+  flex-shrink: 0;
+}
+.context-tools > button.primary {
+  width: 100%;
+  margin-top: var(--space-4);
+}
+.context-dataset {
+  margin-top: var(--space-5);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--border);
+}
+.context-dataset > span {
+  font-size: 12px;
+  letter-spacing: 0.7px;
+  color: var(--muted);
+}
+.context-dataset p,
+.context-dataset small {
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+.context-map-header {
+  position: absolute;
+  top: var(--space-4);
+  left: 300px;
+  right: 340px;
+  padding: var(--space-3) var(--space-4);
+  background: color-mix(in srgb, var(--card) 94%, transparent);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  pointer-events: none;
+}
+.context-map-header h2 {
+  font-size: 18px;
+  letter-spacing: -0.4px;
+  font-weight: 550;
+  margin: 0;
+}
+.context-map-header .context-eyebrow {
+  margin-bottom: var(--space-1);
+}
+.context-badge {
+  font-size: 12px;
+  padding: 5px 8px;
+  background: var(--selected);
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  text-transform: capitalize;
+}
+.context-export {
+  display: flex;
+  gap: var(--space-2);
+  margin-bottom: var(--space-3);
+}
+.context-export button:first-child {
+  flex: 1;
+}
+.context-export button {
+  font-size: 12.5px;
+}
+.context-status {
+  font-size: 12.5px;
+  color: var(--muted);
+  line-height: 1.6;
+  min-height: 18px;
+}
+.context-result h3 {
+  font-size: 15px;
+  font-weight: 550;
+  line-height: 1.5;
+  margin: var(--space-4) 0;
+}
+.context-legend {
+  padding: var(--space-3) 0 var(--space-5);
+}
+.context-ramp {
+  height: 9px;
+  background: linear-gradient(90deg, #e5d994, #a8c9bd, #508ab1, #535a96);
+}
+.context-range {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12.5px;
+  color: var(--muted);
+  margin-top: var(--space-2);
+}
+.context-range b {
+  font-weight: 400;
+}
+.context-stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-3);
+}
+.context-stats > div {
+  padding: var(--space-3);
+  border: 1px solid var(--border);
+  background: var(--card);
+  border-radius: var(--radius);
+  min-width: 0;
+}
+.context-stats span {
+  font-size: 12px;
+  color: var(--muted);
+  display: block;
+  line-height: 1.5;
+}
+.context-stats strong {
+  font-size: 19px;
+  display: block;
+  font-weight: 550;
+  margin-top: var(--space-2);
+  overflow-wrap: anywhere;
+}
+.context-stats strong small {
+  font-size: 12px;
+  color: var(--muted);
+  font-weight: 400;
+}
+.context-results-table {
+  margin-top: var(--space-4);
+  border-top: 1px solid var(--border);
+}
+.context-results-table > div {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-2) 0;
+  font-size: 12.5px;
+  border-bottom: 1px solid var(--border);
+}
+.context-results-table b {
+  text-align: right;
+  font-weight: 500;
+}
+.context-method {
+  margin: var(--space-5) 0;
+}
+.context-method summary {
+  font-size: 13px;
+  cursor: pointer;
+}
+.context-method p {
+  font-size: 12.5px;
+  line-height: 1.7;
+  color: var(--muted);
+}
+.context-origin {
+  margin-top: var(--space-4);
+  border-top: 1px solid var(--border);
+  padding-top: var(--space-3);
+}
+.context-origin b {
+  font-size: 13px;
+}
+.context-origin p {
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+.context-origin button,
+.context-link {
+  font-size: 12.5px;
+  margin-top: var(--space-2);
+}
+.context-empty p {
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--muted);
+}
+.context-empty h2 {
+  font-size: 20px;
+}
+.context-empty-state .context-map-header {
+  display: none;
+}
+.context-mobile {
+  display: none;
+}
+@media (max-width: 1100px) {
+  .context-tools {
+    width: 250px;
+    padding: var(--space-4);
+  }
+  .context-result {
+    width: 275px;
+    padding: var(--space-4);
+  }
+  .context-map-header {
+    left: 266px;
+    right: 291px;
+  }
+  .context-map-header h2 {
+    font-size: 15px;
+  }
+  .context-badge {
+    display: none;
+  }
+}
+@media (max-width: 820px) {
+  .context-tools,
+  .context-result {
+    top: 0;
+    bottom: 48px;
+    width: min(340px, 92vw);
+    padding: var(--space-4);
+  }
+  .context-tools {
+    left: 0;
+  }
+  .context-result {
+    right: 0;
+  }
+  .context-map-header {
+    left: var(--space-3);
+    right: var(--space-3);
+    top: var(--space-3);
+  }
+  .context-mobile {
+    display: flex;
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 48px;
+    pointer-events: auto;
+    background: var(--panel);
+    border-top: 1px solid var(--border);
+    padding: 6px;
+    gap: 6px;
+  }
+  .context-mobile button {
+    flex: 1;
+    font-size: 12.5px;
+  }
+  .context-tools,
+  .context-result {
+    display: none;
+  }
+  #context-workspace[data-drawer='tools'] .context-tools {
+    display: block;
+  }
+  #context-workspace[data-drawer='results'] .context-result {
+    display: block;
+  }
+  #context-workspace[data-drawer='tools'] .context-map-header,
+  #context-workspace[data-drawer='results'] .context-map-header {
+    display: none;
+  }
+  .context-mode #top-menus {
+    display: none !important;
+  }
+}
+
+.context-category-key {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  font-size: 12.5px;
+  line-height: 1.5;
+  margin-top: 8px;
+}
+.context-category-key i {
+  width: 12px;
+  height: 12px;
+  border: 1px solid var(--border);
+  flex-shrink: 0;
+}
+.context-mode .context-map-note {
+  left: calc(280px + 12px) !important;
+  right: 332px;
+  max-width: 360px !important;
+  border-radius: var(--radius) !important;
+}
+@media (max-width: 1100px) {
+  .context-mode .context-map-note {
+    left: 262px !important;
+    right: 287px;
+  }
+}
+@media (max-width: 820px) {
+  .context-mode .context-map-note {
+    left: 12px !important;
+    right: 12px;
+    bottom: 70px !important;
+    max-width: calc(100% - 24px) !important;
+  }
+}
+.context-simulation-controls {
+  pointer-events: auto;
+  position: absolute;
+  bottom: 26px;
+  left: 300px;
+  right: 340px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--panel);
+  font-size: 13px;
+}
+.context-simulation-controls input {
+  flex: 1;
+  min-width: 60px;
+}
+.context-simulation-controls span {
+  flex: 1;
+}
+.context-simulation-controls output {
+  white-space: nowrap;
+}
+.context-simulation-controls small {
+  color: var(--muted);
+  font-size: 12px;
+}
+.context-tool-list {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5px;
+}
+.context-tool-list button {
+  font-size: 12.5px;
+  line-height: 1.3;
+  min-height: 40px;
+  border: 1px solid var(--border);
+  padding: 8px;
+  background: var(--card);
+}
+.context-tool-list button span {
+  display: none;
+}
+.context-stats strong {
+  font-size: 22px;
+}
+.context-ramp {
+  height: 12px;
+}
+.context-mode .context-map-note {
+  bottom: 92px !important;
+}
+@media (max-width: 1100px) {
+  .context-simulation-controls {
+    left: 266px;
+    right: 291px;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .context-simulation-controls small {
+    display: none;
+  }
+}
+@media (max-width: 820px) {
+  .context-simulation-controls {
+    left: 12px;
+    right: 12px;
+    bottom: 58px;
+    gap: 8px;
+  }
+  #context-workspace[data-drawer='tools'] .context-simulation-controls,
+  #context-workspace[data-drawer='results'] .context-simulation-controls {
+    display: none;
+  }
+  .context-simulation-controls span {
+    font-size: 12px;
+  }
+  .context-mode .context-map-note {
+    bottom: 128px !important;
+  }
+}
+
+.context-takeaway {
+  padding: 16px;
+  border: 1px solid var(--border);
+  background: var(--card);
+  margin: 12px 0 20px;
+  border-radius: var(--radius);
+}
+.context-takeaway h3 {
+  margin: 0 0 10px;
+  font-size: 13px;
+}
+.context-takeaway p {
+  font-size: 13px;
+  line-height: 1.65;
+  margin: 6px 0;
+}
+.context-takeaway p:last-child {
+  color: var(--muted);
+}
+
+.context-on-map {
+  position: absolute;
+  top: 102px;
+  left: 300px;
+  width: min(285px, calc(100vw - 680px));
+  padding: 12px;
+  background: color-mix(in srgb, var(--card) 95%, transparent);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  pointer-events: none;
+  font-size: 12.5px;
+}
+.context-on-map > b {
+  display: block;
+  margin-bottom: 10px;
+}
+.context-on-map p {
+  font-size: 12px;
+  line-height: 1.8;
+  color: var(--muted);
+  margin-bottom: 0;
+}
+.context-on-map strong {
+  color: var(--text);
+  font-weight: 550;
+}
+.context-on-map .context-category-key {
+  font-size: 12px;
+  margin-top: 4px;
+}
+.context-on-map .context-category-key:nth-child(n + 5) {
+  display: none;
+}
+@media (max-width: 1100px) {
+  .context-on-map {
+    left: 266px;
+    width: min(250px, calc(100vw - 575px));
+  }
+}
+@media (max-width: 820px) {
+  .context-on-map {
+    left: 12px;
+    top: 94px;
+    width: 220px;
+  }
+  #context-workspace[data-drawer='tools'] .context-on-map,
+  #context-workspace[data-drawer='results'] .context-on-map {
+    display: none;
+  }
+}
+.context-palette {
+  margin-top: 20px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+}
+.context-palette .context-field {
+  margin-bottom: 9px;
+}
+.context-palette-preview {
+  height: 10px;
+  border-radius: 3px;
+  border: 1px solid color-mix(in srgb, var(--border) 70%, transparent);
+}
+.context-palette select {
+  background: var(--card);
+  border-color: var(--border);
+}
+.context-ramp {
+  height: 12px;
+  border-radius: 3px;
+  border: 1px solid color-mix(in srgb, var(--border) 60%, transparent);
+}
+.context-category-key {
+  gap: 10px;
+}
+.context-category-key i {
+  width: 14px;
+  height: 14px;
+  border-radius: 2px;
+}
+.context-on-map > b {
+  font-size: 13px;
+  font-weight: 550;
+}
+.context-on-map .context-range {
+  font-size: 12.5px;
+}
+.context-on-map {
+  box-shadow: 0 3px 18px #00000005;
+}
+.context-on-map .context-category-key:nth-child(n + 5) {
+  display: flex;
+}
+.context-value-tooltip {
+  border-radius: var(--radius);
+  box-shadow: 0 3px 18px #0000000a;
+}
+.context-tools,
+.context-result {
+  scrollbar-gutter: stable;
+}
+.context-field select:focus-visible,
+.context-tool-list button:focus-visible {
+  outline: 2px solid var(--muted);
+  outline-offset: 2px;
+}

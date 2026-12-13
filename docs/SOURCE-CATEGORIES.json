@@ -1,0 +1,1510 @@
+{
+  "categories": [
+    {
+      "id": "entry",
+      "name": "Application entry and site policy"
+    },
+    {
+      "id": "shell",
+      "name": "Application shell and navigation"
+    },
+    {
+      "id": "data",
+      "name": "Source acquisition and provenance"
+    },
+    {
+      "id": "spatial",
+      "name": "Shared spatial mathematics and indexing"
+    },
+    {
+      "id": "analysis",
+      "name": "Analytical engines and contracts"
+    },
+    {
+      "id": "workflow",
+      "name": "Analysis workflows and controllers"
+    },
+    {
+      "id": "render",
+      "name": "Map, chart, section and interface rendering"
+    },
+    {
+      "id": "export",
+      "name": "Exports, reports and model formats"
+    },
+    {
+      "id": "server",
+      "name": "Authentication and server adapters"
+    },
+    {
+      "id": "tooling",
+      "name": "Build and developer tooling"
+    },
+    {
+      "id": "test",
+      "name": "Automated verification"
+    }
+  ],
+  "files": [
+    {
+      "path": ".editorconfig",
+      "category": "tooling"
+    },
+    {
+      "path": ".prettierrc.json",
+      "category": "tooling"
+    },
+    {
+      "path": "Start Local Website.cmd",
+      "category": "tooling"
+    },
+    {
+      "path": "backend/building-data.js",
+      "category": "server"
+    },
+    {
+      "path": "backend/day-wind.js",
+      "category": "server"
+    },
+    {
+      "path": "backend/projects.js",
+      "category": "server"
+    },
+    {
+      "path": "backend/public-access.js",
+      "category": "server"
+    },
+    {
+      "path": "backend/public-data.js",
+      "category": "server"
+    },
+    {
+      "path": "backend/research-records.js",
+      "category": "server"
+    },
+    {
+      "path": "database/schema.sql",
+      "category": "tooling"
+    },
+    {
+      "path": "package.json",
+      "category": "tooling"
+    },
+    {
+      "path": "scripts/access.mjs",
+      "category": "tooling"
+    },
+    {
+      "path": "scripts/al-jaddaf-layout-test.mjs",
+      "category": "tooling"
+    },
+    {
+      "path": "scripts/build-icon.mjs",
+      "category": "tooling"
+    },
+    {
+      "path": "scripts/build-runtime.mjs",
+      "category": "tooling"
+    },
+    {
+      "path": "scripts/build-worker.mjs",
+      "category": "tooling"
+    },
+    {
+      "path": "scripts/export-thesis-figures.mjs",
+      "category": "tooling"
+    },
+    {
+      "path": "scripts/prepare-desktop.mjs",
+      "category": "tooling"
+    },
+    {
+      "path": "scripts/project-store.mjs",
+      "category": "tooling"
+    },
+    {
+      "path": "scripts/rebuild-reference-study.mjs",
+      "category": "tooling"
+    },
+    {
+      "path": "scripts/research-store.mjs",
+      "category": "tooling"
+    },
+    {
+      "path": "scripts/serve.mjs",
+      "category": "tooling"
+    },
+    {
+      "path": "scripts/server.mjs",
+      "category": "tooling"
+    },
+    {
+      "path": "scripts/shade-map-cache.mjs",
+      "category": "tooling"
+    },
+    {
+      "path": "scripts/source-audit.mjs",
+      "category": "tooling"
+    },
+    {
+      "path": "scripts/start-local.mjs",
+      "category": "tooling"
+    },
+    {
+      "path": "tests/ab-route.test.js",
+      "category": "test"
+    },
+    {
+      "path": "tests/academic-methods.test.js",
+      "category": "test"
+    },
+    {
+      "path": "tests/access.test.js",
+      "category": "test"
+    },
+    {
+      "path": "tests/analysis-graphics.test.js",
+      "category": "test"
+    },
+    {
+      "path": "tests/analysis-semantics.test.js",
+      "category": "test"
+    },
+    {
+      "path": "tests/analysis.test.js",
+      "category": "test"
+    },
+    {
+      "path": "tests/area-shade-feedback.test.js",
+      "category": "test"
+    },
+    {
+      "path": "tests/basemap-health.test.js",
+      "category": "test"
+    },
+    {
+      "path": "tests/basemap-reference.test.js",
+      "category": "test"
+    },
+    {
+      "path": "tests/basemap-url.test.js",
+      "category": "test"
+    },
+    {
+      "path": "tests/boundary.test.js",
+      "category": "test"
+    },
+    {
+      "path": "tests/building-enrichment.test.js",
+      "category": "test"
+    },
+    {
+      "path": "tests/building-opacity.test.js",
+      "category": "test"
+    },
+    {
+      "path": "tests/building-use-layer.test.js",
+      "category": "test"
+    },
+    {
+      "path": "tests/climate-data.test.js",
+      "category": "test"
+    },
+    {
+      "path": "tests/climate-panel.browser.mjs",
+      "category": "test"
+    },
+    {
+      "path": "tests/cluster-profiles.test.js",
+      "category": "test"
+    },
+    {
+      "path": "tests/comparison-presentation.test.js",
+      "category": "test"
+    },
+    {
+      "path": "tests/comparison-variable.test.js",
+      "category": "test"
+    },
+    {
+      "path": "tests/comparison.test.js",
+      "category": "test"
+    },
+    {
+      "path": "tests/condition-research.test.js",
+      "category": "test"
+    },
+    {
+      "path": "tests/context-audit-v13.test.js",
+      "category": "test"
+    },
+    {
+      "path": "tests/context-environment.test.js",
+      "category": "test"
+    },
+    {
+      "path": "tests/context-interpretation.test.js",
+      "category": "test"
+    },
+    {
+      "path": "tests/context-map.test.js",
+      "category": "test"
+    },
+    {
+      "path": "tests/context-network-v11.test.js",
+      "category": "test"
+    },
+    {
+      "path": "tests/context-network.test.js",
+      "category": "test"
+    },
+    {
+      "path": "tests/context-people.test.js",
+      "category": "test"
+    },
+    {
+      "path": "tests/context-rain.test.js",
+      "category": "test"
+    },
+    {
+      "path": "tests/context-syntax.test.js",
+      "category": "test"
+    },
+    {
+      "path": "tests/context-wind.test.js",
+      "category": "test"
+    },
+    {
+      "path": "tests/daily-wind.test.js",
+      "category": "test"
+    },
+    {
+      "path": "tests/day-wind-adapter.test.js",
+      "category": "test"
+    },
+    {
+      "path": "tests/design.test.js",
+      "category": "test"
+    },
+    {
+      "path": "tests/designer-palette.test.js",
+      "category": "test"
+    },
+    {
+      "path": "tests/diagram-geometry.test.js",
+      "category": "test"
+    },
+    {
+      "path": "tests/diagram-stack.test.js",
+      "category": "test"
+    },
+    {
+      "path": "tests/editorial-workspace.test.js",
+      "category": "test"
+    },
+    {
+      "path": "tests/environment-scenario.test.js",
+      "category": "test"
+    },
+    {
+      "path": "tests/epw-export.test.js",
+      "category": "test"
+    },
+    {
+      "path": "tests/flat-site-section.test.js",
+      "category": "test"
+    },
+    {
+      "path": "tests/heights.test.js",
+      "category": "test"
+    },
+    {
+      "path": "tests/legend-complexity.test.js",
+      "category": "test"
+    },
+    {
+      "path": "tests/login-city.test.js",
+      "category": "test"
+    },
+    {
+      "path": "tests/map-feedback.test.js",
+      "category": "test"
+    },
+    {
+      "path": "tests/map-followups.test.js",
+      "category": "test"
+    },
+    {
+      "path": "tests/map-refinements.test.js",
+      "category": "test"
+    },
+    {
+      "path": "tests/map-replacement.test.js",
+      "category": "test"
+    },
+    {
+      "path": "tests/map-stack.test.js",
+      "category": "test"
+    },
+    {
+      "path": "tests/network-display.test.js",
+      "category": "test"
+    },
+    {
+      "path": "tests/orientation-batch.test.js",
+      "category": "test"
+    },
+    {
+      "path": "tests/orientation-variables.test.js",
+      "category": "test"
+    },
+    {
+      "path": "tests/osm.test.js",
+      "category": "test"
+    },
+    {
+      "path": "tests/pedestrian-svf.test.js",
+      "category": "test"
+    },
+    {
+      "path": "tests/platform-state.test.js",
+      "category": "test"
+    },
+    {
+      "path": "tests/playback.test.js",
+      "category": "test"
+    },
+    {
+      "path": "tests/presentation-refinement.test.js",
+      "category": "test"
+    },
+    {
+      "path": "tests/project-load-performance.test.js",
+      "category": "test"
+    },
+    {
+      "path": "tests/public-access.test.js",
+      "category": "test"
+    },
+    {
+      "path": "tests/public-data.test.js",
+      "category": "test"
+    },
+    {
+      "path": "tests/radiant-exposure.test.js",
+      "category": "test"
+    },
+    {
+      "path": "tests/render-audit-v13.test.js",
+      "category": "test"
+    },
+    {
+      "path": "tests/research-artifacts.test.js",
+      "category": "test"
+    },
+    {
+      "path": "tests/research-data.test.js",
+      "category": "test"
+    },
+    {
+      "path": "tests/research-navigation.test.js",
+      "category": "test"
+    },
+    {
+      "path": "tests/research-provenance.test.js",
+      "category": "test"
+    },
+    {
+      "path": "tests/research-v3.test.js",
+      "category": "test"
+    },
+    {
+      "path": "tests/route-continuity.test.js",
+      "category": "test"
+    },
+    {
+      "path": "tests/route-exposure.test.js",
+      "category": "test"
+    },
+    {
+      "path": "tests/saved-projects.test.js",
+      "category": "test"
+    },
+    {
+      "path": "tests/scene-index.test.js",
+      "category": "test"
+    },
+    {
+      "path": "tests/section-flow-advection.test.js",
+      "category": "test"
+    },
+    {
+      "path": "tests/section-profile.test.js",
+      "category": "test"
+    },
+    {
+      "path": "tests/section-shadow-volume.test.js",
+      "category": "test"
+    },
+    {
+      "path": "tests/section-sim-drawing.test.js",
+      "category": "test"
+    },
+    {
+      "path": "tests/section-sim-engine.test.js",
+      "category": "test"
+    },
+    {
+      "path": "tests/section-sim-workspace.test.js",
+      "category": "test"
+    },
+    {
+      "path": "tests/section-streetscape.test.js",
+      "category": "test"
+    },
+    {
+      "path": "tests/section-study-layout.test.js",
+      "category": "test"
+    },
+    {
+      "path": "tests/shade-display-extent.test.js",
+      "category": "test"
+    },
+    {
+      "path": "tests/shade-engine.test.js",
+      "category": "test"
+    },
+    {
+      "path": "tests/shade-map-cache.test.js",
+      "category": "test"
+    },
+    {
+      "path": "tests/shade-performance.test.js",
+      "category": "test"
+    },
+    {
+      "path": "tests/shade-source-comparison.test.js",
+      "category": "test"
+    },
+    {
+      "path": "tests/shade-times-clean.test.js",
+      "category": "test"
+    },
+    {
+      "path": "tests/sidewalk-statistics.test.js",
+      "category": "test"
+    },
+    {
+      "path": "tests/site-insights.test.js",
+      "category": "test"
+    },
+    {
+      "path": "tests/site-policy.test.js",
+      "category": "test"
+    },
+    {
+      "path": "tests/site-report.test.js",
+      "category": "test"
+    },
+    {
+      "path": "tests/source-catalogue.test.js",
+      "category": "test"
+    },
+    {
+      "path": "tests/stack-building-projection.test.js",
+      "category": "test"
+    },
+    {
+      "path": "tests/street-history.test.js",
+      "category": "test"
+    },
+    {
+      "path": "tests/street-refinements.test.js",
+      "category": "test"
+    },
+    {
+      "path": "tests/street-survey.test.js",
+      "category": "test"
+    },
+    {
+      "path": "tests/study-archive.test.js",
+      "category": "test"
+    },
+    {
+      "path": "tests/terrain-contours.test.js",
+      "category": "test"
+    },
+    {
+      "path": "tests/thermal-research.test.js",
+      "category": "test"
+    },
+    {
+      "path": "tests/tool-lifecycle.test.js",
+      "category": "test"
+    },
+    {
+      "path": "tests/transport-ratios.test.js",
+      "category": "test"
+    },
+    {
+      "path": "tests/v11-controls-wind.test.js",
+      "category": "test"
+    },
+    {
+      "path": "tests/visual-heights.test.js",
+      "category": "test"
+    },
+    {
+      "path": "tests/worker-bundle.test.js",
+      "category": "test"
+    },
+    {
+      "path": "tests/worker-pool.test.js",
+      "category": "test"
+    },
+    {
+      "path": "tests/worker.test.js",
+      "category": "test"
+    },
+    {
+      "path": "tests/workflow-model.test.js",
+      "category": "test"
+    },
+    {
+      "path": "tests/working-defaults.test.js",
+      "category": "test"
+    },
+    {
+      "path": "web/ab-route-controller.js",
+      "category": "render"
+    },
+    {
+      "path": "web/ab-route-model.js",
+      "category": "render"
+    },
+    {
+      "path": "web/ab-route-worker.js",
+      "category": "render"
+    },
+    {
+      "path": "web/academic-plate.js",
+      "category": "export"
+    },
+    {
+      "path": "web/academic-protocol.js",
+      "category": "analysis"
+    },
+    {
+      "path": "web/academic-sandbox.js",
+      "category": "analysis"
+    },
+    {
+      "path": "web/academic-symbology.js",
+      "category": "analysis"
+    },
+    {
+      "path": "web/academic-worker.js",
+      "category": "analysis"
+    },
+    {
+      "path": "web/academic-workspace-ui.js",
+      "category": "workflow"
+    },
+    {
+      "path": "web/access-shade-diagnostic.js",
+      "category": "render"
+    },
+    {
+      "path": "web/analysis-context.js",
+      "category": "render"
+    },
+    {
+      "path": "web/analysis-graphics.js",
+      "category": "render"
+    },
+    {
+      "path": "web/analysis-palettes.js",
+      "category": "render"
+    },
+    {
+      "path": "web/analysis-panel.js",
+      "category": "workflow"
+    },
+    {
+      "path": "web/analysis-semantics.js",
+      "category": "analysis"
+    },
+    {
+      "path": "web/analysis-worker.js",
+      "category": "render"
+    },
+    {
+      "path": "web/analysis-workspace.js",
+      "category": "workflow"
+    },
+    {
+      "path": "web/area-shade-graphs.js",
+      "category": "render"
+    },
+    {
+      "path": "web/assessment-exposure.js",
+      "category": "render"
+    },
+    {
+      "path": "web/assessment-results.js",
+      "category": "render"
+    },
+    {
+      "path": "web/basemap-health.js",
+      "category": "render"
+    },
+    {
+      "path": "web/basemap-palette.js",
+      "category": "render"
+    },
+    {
+      "path": "web/basemap-url.js",
+      "category": "render"
+    },
+    {
+      "path": "web/boundary.js",
+      "category": "spatial"
+    },
+    {
+      "path": "web/box-plot.js",
+      "category": "render"
+    },
+    {
+      "path": "web/building-enrichment.js",
+      "category": "data"
+    },
+    {
+      "path": "web/building-use-layer.js",
+      "category": "render"
+    },
+    {
+      "path": "web/building-use-worker.js",
+      "category": "render"
+    },
+    {
+      "path": "web/chart-detail.js",
+      "category": "render"
+    },
+    {
+      "path": "web/chart-tools.js",
+      "category": "render"
+    },
+    {
+      "path": "web/cities.js",
+      "category": "entry"
+    },
+    {
+      "path": "web/classification.js",
+      "category": "render"
+    },
+    {
+      "path": "web/climate-data.js",
+      "category": "data"
+    },
+    {
+      "path": "web/comparison-engine.js",
+      "category": "analysis"
+    },
+    {
+      "path": "web/comparison-graphics.js",
+      "category": "render"
+    },
+    {
+      "path": "web/comparison-panel.js",
+      "category": "workflow"
+    },
+    {
+      "path": "web/comparison-presentation.js",
+      "category": "shell"
+    },
+    {
+      "path": "web/comparison-variable.css",
+      "category": "render"
+    },
+    {
+      "path": "web/comparison-variable.js",
+      "category": "render"
+    },
+    {
+      "path": "web/comparison-worker.js",
+      "category": "render"
+    },
+    {
+      "path": "web/condition-comparison.js",
+      "category": "render"
+    },
+    {
+      "path": "web/condition-figures.js",
+      "category": "render"
+    },
+    {
+      "path": "web/condition-statistics.js",
+      "category": "spatial"
+    },
+    {
+      "path": "web/context-animation.js",
+      "category": "render"
+    },
+    {
+      "path": "web/context-catalogue.js",
+      "category": "render"
+    },
+    {
+      "path": "web/context-core.js",
+      "category": "analysis"
+    },
+    {
+      "path": "web/context-data.js",
+      "category": "data"
+    },
+    {
+      "path": "web/context-environment.js",
+      "category": "analysis"
+    },
+    {
+      "path": "web/context-interpretation.js",
+      "category": "render"
+    },
+    {
+      "path": "web/context-map.js",
+      "category": "render"
+    },
+    {
+      "path": "web/context-network.js",
+      "category": "analysis"
+    },
+    {
+      "path": "web/context-people.js",
+      "category": "analysis"
+    },
+    {
+      "path": "web/context-rain.js",
+      "category": "render"
+    },
+    {
+      "path": "web/context-syntax.js",
+      "category": "analysis"
+    },
+    {
+      "path": "web/context-wind.js",
+      "category": "analysis"
+    },
+    {
+      "path": "web/context-worker.js",
+      "category": "render"
+    },
+    {
+      "path": "web/context-workspace.css",
+      "category": "workflow"
+    },
+    {
+      "path": "web/context-workspace.js",
+      "category": "workflow"
+    },
+    {
+      "path": "web/coverage-shade-plot.js",
+      "category": "render"
+    },
+    {
+      "path": "web/daily-wind.js",
+      "category": "render"
+    },
+    {
+      "path": "web/data.js",
+      "category": "render"
+    },
+    {
+      "path": "web/design-engine.js",
+      "category": "analysis"
+    },
+    {
+      "path": "web/design-system.css",
+      "category": "render"
+    },
+    {
+      "path": "web/design-test-panel.js",
+      "category": "workflow"
+    },
+    {
+      "path": "web/designer-workspace.css",
+      "category": "workflow"
+    },
+    {
+      "path": "web/designer-workspace.js",
+      "category": "workflow"
+    },
+    {
+      "path": "web/diagram-geometry.js",
+      "category": "spatial"
+    },
+    {
+      "path": "web/diagram-preview-worker.js",
+      "category": "render"
+    },
+    {
+      "path": "web/diagram-stack.js",
+      "category": "render"
+    },
+    {
+      "path": "web/english-names.js",
+      "category": "render"
+    },
+    {
+      "path": "web/entrance.js",
+      "category": "entry"
+    },
+    {
+      "path": "web/environment-assumptions.js",
+      "category": "render"
+    },
+    {
+      "path": "web/epw.js",
+      "category": "data"
+    },
+    {
+      "path": "web/evidence-bundle.js",
+      "category": "export"
+    },
+    {
+      "path": "web/evidence-record-panel.js",
+      "category": "workflow"
+    },
+    {
+      "path": "web/export-apparatus.js",
+      "category": "export"
+    },
+    {
+      "path": "web/geocode.js",
+      "category": "data"
+    },
+    {
+      "path": "web/geometry.js",
+      "category": "spatial"
+    },
+    {
+      "path": "web/gpu-preview-worker.js",
+      "category": "render"
+    },
+    {
+      "path": "web/gpu-shadow-preview.js",
+      "category": "render"
+    },
+    {
+      "path": "web/heights.js",
+      "category": "spatial"
+    },
+    {
+      "path": "web/index.html",
+      "category": "entry"
+    },
+    {
+      "path": "web/jobs.js",
+      "category": "render"
+    },
+    {
+      "path": "web/key-maps.js",
+      "category": "render"
+    },
+    {
+      "path": "web/legends.js",
+      "category": "render"
+    },
+    {
+      "path": "web/line-exposure.js",
+      "category": "spatial"
+    },
+    {
+      "path": "web/local-studies.js",
+      "category": "render"
+    },
+    {
+      "path": "web/login-city.js",
+      "category": "entry"
+    },
+    {
+      "path": "web/map-academic-overlays.js",
+      "category": "analysis"
+    },
+    {
+      "path": "web/map-environment.js",
+      "category": "render"
+    },
+    {
+      "path": "web/map-export-drawing.js",
+      "category": "export"
+    },
+    {
+      "path": "web/map-export-ui.js",
+      "category": "export"
+    },
+    {
+      "path": "web/map-layers.js",
+      "category": "render"
+    },
+    {
+      "path": "web/map-model.js",
+      "category": "render"
+    },
+    {
+      "path": "web/map-output.js",
+      "category": "render"
+    },
+    {
+      "path": "web/map-stack-workspace.js",
+      "category": "workflow"
+    },
+    {
+      "path": "web/map-visibility.js",
+      "category": "render"
+    },
+    {
+      "path": "web/ml.js",
+      "category": "render"
+    },
+    {
+      "path": "web/model-formats.js",
+      "category": "export"
+    },
+    {
+      "path": "web/movement-calibration.js",
+      "category": "analysis"
+    },
+    {
+      "path": "web/network.js",
+      "category": "spatial"
+    },
+    {
+      "path": "web/orientation-batch.js",
+      "category": "render"
+    },
+    {
+      "path": "web/orientation-charts.js",
+      "category": "render"
+    },
+    {
+      "path": "web/orientation-excel.js",
+      "category": "render"
+    },
+    {
+      "path": "web/orientation-geometry-worker.js",
+      "category": "spatial"
+    },
+    {
+      "path": "web/orientation-geometry.js",
+      "category": "spatial"
+    },
+    {
+      "path": "web/orientation-graphics.js",
+      "category": "render"
+    },
+    {
+      "path": "web/orientation-maps.js",
+      "category": "render"
+    },
+    {
+      "path": "web/orientation-model.js",
+      "category": "render"
+    },
+    {
+      "path": "web/orientation-results.js",
+      "category": "render"
+    },
+    {
+      "path": "web/orientation-worker.js",
+      "category": "render"
+    },
+    {
+      "path": "web/orientation-workspace.css",
+      "category": "workflow"
+    },
+    {
+      "path": "web/orientation-workspace.js",
+      "category": "workflow"
+    },
+    {
+      "path": "web/osm.js",
+      "category": "data"
+    },
+    {
+      "path": "web/pdf-portable.js",
+      "category": "export"
+    },
+    {
+      "path": "web/pedestrian-svf.js",
+      "category": "render"
+    },
+    {
+      "path": "web/plate-climate-graphics.js",
+      "category": "export"
+    },
+    {
+      "path": "web/plate-datasets.js",
+      "category": "export"
+    },
+    {
+      "path": "web/plate-evidence-graphics.js",
+      "category": "export"
+    },
+    {
+      "path": "web/plates.js",
+      "category": "export"
+    },
+    {
+      "path": "web/platform-layout.css",
+      "category": "shell"
+    },
+    {
+      "path": "web/platform-shell.js",
+      "category": "shell"
+    },
+    {
+      "path": "web/platform-state.js",
+      "category": "shell"
+    },
+    {
+      "path": "web/platform-system.css",
+      "category": "shell"
+    },
+    {
+      "path": "web/playback.js",
+      "category": "render"
+    },
+    {
+      "path": "web/png-resolution.js",
+      "category": "render"
+    },
+    {
+      "path": "web/polygon-query.js",
+      "category": "render"
+    },
+    {
+      "path": "web/presentation-controls.js",
+      "category": "shell"
+    },
+    {
+      "path": "web/print-layout.js",
+      "category": "export"
+    },
+    {
+      "path": "web/project-codec-worker.js",
+      "category": "render"
+    },
+    {
+      "path": "web/protocol-io.js",
+      "category": "export"
+    },
+    {
+      "path": "web/radiant-exposure.js",
+      "category": "render"
+    },
+    {
+      "path": "web/reference-fidelity.css",
+      "category": "render"
+    },
+    {
+      "path": "web/relationship-panel.js",
+      "category": "workflow"
+    },
+    {
+      "path": "web/research-artifacts.js",
+      "category": "render"
+    },
+    {
+      "path": "web/research-benchmark.js",
+      "category": "analysis"
+    },
+    {
+      "path": "web/research-bundle.js",
+      "category": "export"
+    },
+    {
+      "path": "web/research-contract.js",
+      "category": "analysis"
+    },
+    {
+      "path": "web/research-data.js",
+      "category": "render"
+    },
+    {
+      "path": "web/research-navigation.js",
+      "category": "shell"
+    },
+    {
+      "path": "web/research-statistics.js",
+      "category": "spatial"
+    },
+    {
+      "path": "web/research-v3.css",
+      "category": "render"
+    },
+    {
+      "path": "web/research-worker-pool.js",
+      "category": "workflow"
+    },
+    {
+      "path": "web/research.js",
+      "category": "entry"
+    },
+    {
+      "path": "web/road-styling.js",
+      "category": "render"
+    },
+    {
+      "path": "web/route-continuity.js",
+      "category": "render"
+    },
+    {
+      "path": "web/route-exposure-panel.js",
+      "category": "workflow"
+    },
+    {
+      "path": "web/route-exposure.js",
+      "category": "render"
+    },
+    {
+      "path": "web/route-proposal-worker.js",
+      "category": "render"
+    },
+    {
+      "path": "web/route-proposal.js",
+      "category": "render"
+    },
+    {
+      "path": "web/route-study.css",
+      "category": "render"
+    },
+    {
+      "path": "web/sample-selection.js",
+      "category": "render"
+    },
+    {
+      "path": "web/saved-project-codec.js",
+      "category": "render"
+    },
+    {
+      "path": "web/saved-project-data.js",
+      "category": "render"
+    },
+    {
+      "path": "web/saved-projects.js",
+      "category": "render"
+    },
+    {
+      "path": "web/scene-index-worker.js",
+      "category": "spatial"
+    },
+    {
+      "path": "web/scene-index.js",
+      "category": "spatial"
+    },
+    {
+      "path": "web/scene-preparation.js",
+      "category": "workflow"
+    },
+    {
+      "path": "web/scientific-colour.js",
+      "category": "render"
+    },
+    {
+      "path": "web/section-architecture.js",
+      "category": "render"
+    },
+    {
+      "path": "web/section-context.js",
+      "category": "render"
+    },
+    {
+      "path": "web/section-flow-advection.js",
+      "category": "render"
+    },
+    {
+      "path": "web/section-flow-player.js",
+      "category": "render"
+    },
+    {
+      "path": "web/section-location-map.js",
+      "category": "render"
+    },
+    {
+      "path": "web/section-palette.js",
+      "category": "render"
+    },
+    {
+      "path": "web/section-profile.js",
+      "category": "render"
+    },
+    {
+      "path": "web/section-shadow-volume.js",
+      "category": "render"
+    },
+    {
+      "path": "web/section-sim-drawing.js",
+      "category": "render"
+    },
+    {
+      "path": "web/section-sim-engine.js",
+      "category": "analysis"
+    },
+    {
+      "path": "web/section-sim-wind.js",
+      "category": "render"
+    },
+    {
+      "path": "web/section-sim-worker.js",
+      "category": "render"
+    },
+    {
+      "path": "web/section-sim-workspace.css",
+      "category": "workflow"
+    },
+    {
+      "path": "web/section-sim-workspace.js",
+      "category": "workflow"
+    },
+    {
+      "path": "web/section-site-plan.js",
+      "category": "render"
+    },
+    {
+      "path": "web/section-streetscape.js",
+      "category": "render"
+    },
+    {
+      "path": "web/section-survey-layout.js",
+      "category": "render"
+    },
+    {
+      "path": "web/section-workspace.js",
+      "category": "workflow"
+    },
+    {
+      "path": "web/setup-console.js",
+      "category": "shell"
+    },
+    {
+      "path": "web/shade-core-worker.js",
+      "category": "analysis"
+    },
+    {
+      "path": "web/shade-coverage-union.js",
+      "category": "render"
+    },
+    {
+      "path": "web/shade-drawing.js",
+      "category": "render"
+    },
+    {
+      "path": "web/shade-endpoints.js",
+      "category": "render"
+    },
+    {
+      "path": "web/shade-engine.js",
+      "category": "analysis"
+    },
+    {
+      "path": "web/shade-objects.js",
+      "category": "render"
+    },
+    {
+      "path": "web/shade-render-worker.js",
+      "category": "render"
+    },
+    {
+      "path": "web/shade-research.js",
+      "category": "render"
+    },
+    {
+      "path": "web/shade-skeleton.js",
+      "category": "render"
+    },
+    {
+      "path": "web/shade-source-comparison.js",
+      "category": "data"
+    },
+    {
+      "path": "web/shade-view-renderer.js",
+      "category": "render"
+    },
+    {
+      "path": "web/shade-worker.js",
+      "category": "render"
+    },
+    {
+      "path": "web/shade-workspace.css",
+      "category": "workflow"
+    },
+    {
+      "path": "web/shade-workspace.js",
+      "category": "workflow"
+    },
+    {
+      "path": "web/sidewalk-line.js",
+      "category": "render"
+    },
+    {
+      "path": "web/site-data.js",
+      "category": "render"
+    },
+    {
+      "path": "web/site-insights.js",
+      "category": "render"
+    },
+    {
+      "path": "web/site-policy.js",
+      "category": "entry"
+    },
+    {
+      "path": "web/site-report.js",
+      "category": "export"
+    },
+    {
+      "path": "web/solar-ruler.js",
+      "category": "spatial"
+    },
+    {
+      "path": "web/solar-time.js",
+      "category": "spatial"
+    },
+    {
+      "path": "web/solar.js",
+      "category": "spatial"
+    },
+    {
+      "path": "web/source-catalogue.js",
+      "category": "data"
+    },
+    {
+      "path": "web/sources.js",
+      "category": "data"
+    },
+    {
+      "path": "web/stack-motion.js",
+      "category": "render"
+    },
+    {
+      "path": "web/statistics-map.js",
+      "category": "spatial"
+    },
+    {
+      "path": "web/street-dimensions.js",
+      "category": "render"
+    },
+    {
+      "path": "web/street-history.js",
+      "category": "render"
+    },
+    {
+      "path": "web/street-hourly-graph.js",
+      "category": "render"
+    },
+    {
+      "path": "web/street-survey.js",
+      "category": "render"
+    },
+    {
+      "path": "web/street.js",
+      "category": "render"
+    },
+    {
+      "path": "web/studio-workspace.css",
+      "category": "workflow"
+    },
+    {
+      "path": "web/studio-workspace.js",
+      "category": "workflow"
+    },
+    {
+      "path": "web/study-archive.js",
+      "category": "render"
+    },
+    {
+      "path": "web/study-link.js",
+      "category": "render"
+    },
+    {
+      "path": "web/study-setup.js",
+      "category": "shell"
+    },
+    {
+      "path": "web/terrain-contours.js",
+      "category": "data"
+    },
+    {
+      "path": "web/terrain.js",
+      "category": "data"
+    },
+    {
+      "path": "web/theme.js",
+      "category": "entry"
+    },
+    {
+      "path": "web/thermal-exposure.js",
+      "category": "render"
+    },
+    {
+      "path": "web/thermal-research.js",
+      "category": "render"
+    },
+    {
+      "path": "web/travel-origin.js",
+      "category": "render"
+    },
+    {
+      "path": "web/urban.css",
+      "category": "render"
+    },
+    {
+      "path": "web/variable-results.js",
+      "category": "render"
+    },
+    {
+      "path": "web/vector-contours.js",
+      "category": "render"
+    },
+    {
+      "path": "web/vector-export.js",
+      "category": "export"
+    },
+    {
+      "path": "web/visual-tokens.js",
+      "category": "render"
+    },
+    {
+      "path": "web/wind-evidence.js",
+      "category": "render"
+    },
+    {
+      "path": "web/wind-trails-3d.js",
+      "category": "render"
+    },
+    {
+      "path": "web/workflow-model.js",
+      "category": "render"
+    },
+    {
+      "path": "web/workflow-run-worker.js",
+      "category": "render"
+    },
+    {
+      "path": "web/workflow-workspace.css",
+      "category": "workflow"
+    },
+    {
+      "path": "web/workflow-workspace.js",
+      "category": "workflow"
+    },
+    {
+      "path": "web/workspace-refinement.css",
+      "category": "workflow"
+    },
+    {
+      "path": "worker/handler.js",
+      "category": "server"
+    }
+  ]
+}

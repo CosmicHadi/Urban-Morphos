@@ -1,0 +1,10 @@
+CREATE EXTENSION IF NOT EXISTS postgis;
+CREATE TYPE evidence_status AS ENUM ('Measured','Detected','Inferred','No Data');
+CREATE TABLE study_area (id text PRIMARY KEY, name text NOT NULL, utc_offset numeric NOT NULL, boundary geometry(Polygon,4326));
+CREATE TABLE source (id bigserial PRIMARY KEY, title text NOT NULL, uri text, source_date timestamptz, acquired_at timestamptz NOT NULL DEFAULT now(), license text, sha256 text);
+CREATE TABLE feature (id text PRIMARY KEY, area_id text REFERENCES study_area(id), source_id bigint REFERENCES source(id), kind text NOT NULL, geom geometry(Geometry,4326) NOT NULL, tags jsonb NOT NULL DEFAULT '{}', audited boolean NOT NULL DEFAULT false);
+CREATE INDEX feature_geom_idx ON feature USING gist(geom);
+CREATE TABLE analysis_run (id bigserial PRIMARY KEY, algorithm text NOT NULL, version text NOT NULL, settings jsonb NOT NULL, created_at timestamptz NOT NULL DEFAULT now());
+CREATE TABLE observation (id bigserial PRIMARY KEY, feature_id text REFERENCES feature(id), run_id bigint REFERENCES analysis_run(id), metric text NOT NULL, value double precision, unit text, status evidence_status NOT NULL, civil_time timestamp, uncertainty jsonb, CHECK ((status='No Data')=(value IS NULL)));
+CREATE TABLE evidence (id bigserial PRIMARY KEY, observation_id bigint REFERENCES observation(id), method text NOT NULL, interpretation text, validation_status text NOT NULL DEFAULT 'Not independently audited');
+CREATE TABLE model_run (id bigserial PRIMARY KEY, run_id bigint REFERENCES analysis_run(id), model_type text, spatial_groups jsonb NOT NULL, metrics jsonb, validation text, stable boolean);

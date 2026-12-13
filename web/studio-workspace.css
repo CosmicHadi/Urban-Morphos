@@ -1,0 +1,568 @@
+/* Drawing-sheet perimeter; landing portal styling remains untouched. */
+.editorial-studio #workspace {
+  --header: 136px;
+  --left: 280px;
+  --right: 420px;
+}
+:root[data-theme='light'] .editorial-studio #workspace {
+  --bg: #f8f7f4;
+  --panel: #f8f7f4;
+  --card: #f8f7f4;
+  --text: #18181b;
+  --muted: #626562;
+  --border: #e2dfd7;
+}
+:root[data-theme='dark'] .editorial-studio #workspace {
+  --bg: #141619;
+  --panel: #141619;
+  --card: #1e2025;
+  --text: #f3f4f6;
+  --muted: #b2b5b8;
+  --border: #383b3e;
+}
+.editorial-studio #workspace .map-topbar {
+  height: 48px;
+  background: var(--panel);
+  box-shadow: none;
+  border-bottom: 1px solid var(--border);
+}
+.editorial-studio #workspace #research-tool-nav {
+  top: 48px;
+  height: 40px;
+  background: var(--panel);
+}
+.editorial-studio #workspace .research-section-nav {
+  gap: 0;
+}
+.editorial-studio #workspace .research-section-nav button {
+  font-size: 12.5px;
+  min-height: 48px;
+  padding: 0 12px;
+  border-radius: 0;
+}
+.editorial-studio #workspace .research-section-nav button small {
+  font-size: 11px;
+  letter-spacing: 0.4px;
+}
+.editorial-studio #workspace .research-section-nav button.on {
+  border-bottom: 2px solid #ff5a5a;
+}
+.case-passport {
+  position: absolute;
+  top: 88px;
+  left: 0;
+  right: 0;
+  height: 48px;
+  display: grid;
+  grid-template-columns: minmax(190px, 1.4fr) repeat(5, minmax(0, 1fr));
+  background: var(--panel);
+  border-bottom: 1px solid var(--border);
+  z-index: 22;
+}
+.case-passport[hidden] {
+  display: none;
+}
+.passport-id,
+.case-passport button {
+  border: 0;
+  border-right: 1px solid var(--border);
+  border-radius: 0;
+  padding: 7px 12px;
+  background: var(--panel);
+  text-align: left;
+  min-width: 0;
+  box-shadow: none;
+}
+.passport-id > span,
+.case-passport small {
+  display: block;
+  font-size: 11px;
+  letter-spacing: 0.4px;
+  color: var(--muted);
+  text-transform: uppercase;
+  margin-bottom: 3px;
+}
+.passport-id strong,
+.case-passport button > span {
+  display: block;
+  font-size: 12px;
+  line-height: 1.4;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--text);
+}
+.research-progress {
+  position: absolute;
+  top: 136px;
+  left: 0;
+  right: 0;
+  z-index: 25;
+  font-size: 12px;
+  padding: 4px 12px;
+  color: var(--text);
+  background: var(--panel);
+  border-bottom: 1px solid var(--border);
+}
+.research-progress:after {
+  content: '';
+  display: block;
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: var(--progress, 0);
+  height: 2px;
+  background: #ff5a5a;
+  transition: width 0.2s;
+}
+.research-progress[hidden] {
+  display: none;
+}
+.editorial-studio #info-panel {
+  width: 420px;
+  background: var(--panel);
+  box-shadow: none;
+  border-left: 1px solid var(--border);
+}
+.editorial-studio .comparison-mode #info-panel,
+.editorial-studio.comparison-mode #info-panel {
+  width: 50vw;
+}
+.editorial-studio #sidebar {
+  width: 280px;
+  box-shadow: none;
+  border-right: 1px solid var(--border);
+  background: var(--panel);
+}
+.editorial-studio #context-workspace .context-result {
+  width: 420px;
+  background: var(--panel);
+}
+.editorial-studio #context-workspace .context-tools {
+  width: 280px;
+  background: var(--panel);
+}
+.editorial-studio #context-workspace .context-map-header {
+  right: 444px;
+  background: var(--panel);
+}
+.ledger-history {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 12px 0;
+  border-block: 1px solid var(--border);
+  margin: 12px 0;
+}
+.ledger-history b {
+  font-size: 11px;
+  letter-spacing: 0.6px;
+  margin-right: auto;
+}
+.ledger-history button {
+  min-width: 30px;
+}
+.editorial-drawer {
+  position: fixed;
+  inset: var(--header, 136px) 0 0 auto;
+  width: 420px;
+  max-width: 100vw;
+  padding: 24px;
+  background: var(--panel);
+  color: var(--text);
+  z-index: 45;
+  overflow: auto;
+  border: 0;
+  border-left: 1px solid var(--border);
+  box-shadow: none;
+  margin: 0;
+}
+.editorial-drawer:not([open]) {
+  display: none;
+}
+.editorial-drawer h2 {
+  font-size: 18px;
+}
+.editorial-drawer .source-layout {
+  display: block;
+}
+.editorial-drawer .source-geography {
+  display: none;
+}
+.editorial-drawer .style-options {
+  display: block;
+}
+.editorial-studio .layer-row .variable-tier {
+  font-size: 11px;
+  border: 1px solid var(--border);
+  padding: 2px;
+}
+.editorial-studio .layer-row[data-variable-tier='3'] {
+  display: none;
+}
+.editorial-studio .layer-move {
+  min-width: 22px;
+  min-height: 26px !important;
+  padding: 2px;
+  border: 0;
+  background: none;
+}
+@media (max-width: 1350px) {
+  .case-passport {
+    grid-template-columns: 190px repeat(5, minmax(0, 1fr));
+  }
+  .editorial-studio #workspace .research-section-nav button {
+    padding: 0 7px;
+    font-size: 12px;
+  }
+  .case-passport button > span {
+    font-size: 11px;
+  }
+}
+@media (max-width: 1000px) {
+  .case-passport {
+    grid-template-columns: 180px repeat(5, 160px);
+    overflow-x: auto;
+  }
+  .editorial-studio #workspace .research-section-nav {
+    max-width: 55vw;
+    overflow: auto;
+  }
+  .editorial-studio #workspace #research-tool-nav .research-purpose {
+    display: none;
+  }
+  .editorial-studio #info-panel {
+    width: min(420px, 50vw);
+  }
+  .editorial-studio #context-workspace .context-result {
+    width: 320px;
+  }
+  .editorial-studio #context-workspace .context-map-header {
+    right: 344px;
+  }
+}
+@media (max-width: 760px) {
+  .editorial-studio #workspace {
+    --header: 172px;
+  }
+  .editorial-studio #workspace .map-topbar {
+    height: 84px;
+  }
+  .editorial-studio #workspace #research-tool-nav {
+    top: 84px;
+  }
+  .case-passport {
+    top: 124px;
+  }
+  .research-progress {
+    top: 172px;
+  }
+  .editorial-studio #info-panel,
+  .editorial-studio.comparison-mode #info-panel {
+    width: 100%;
+  }
+  .editorial-studio #context-workspace .context-map-header {
+    right: 16px;
+  }
+  .editorial-drawer {
+    inset: 172px 0 0 0;
+    width: 100%;
+  }
+}
+
+.editorial-studio .layer-group[data-group='environment'] {
+  display: none;
+}
+.editorial-studio [data-brush-street].brushed {
+  stroke: #ff5a5a;
+  stroke-width: 2.5;
+}
+.solar-horology {
+  position: absolute;
+  bottom: 0;
+  left: 280px;
+  right: 420px;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 16px;
+  border-top: 1px solid var(--border);
+  background: var(--panel);
+  height: 64px;
+}
+.solar-horology[hidden] {
+  display: none;
+}
+.solar-presets {
+  display: flex;
+  gap: 4px;
+}
+.solar-presets button {
+  font-size: 11px !important;
+  padding: 4px;
+  min-height: 28px !important;
+}
+.solar-presets button.on {
+  border-bottom: 2px solid #ff5a5a;
+}
+.solar-horology output {
+  font-size: 12px;
+  white-space: nowrap;
+}
+.solar-ruler-track {
+  position: relative;
+  flex: 1;
+  height: 34px;
+  min-width: 80px;
+}
+.solar-ruler-track svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0.65;
+}
+.solar-ruler-track input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background: transparent;
+  accent-color: #ff5a5a;
+}
+.solar-horology > span {
+  font-size: 11px;
+}
+@media (max-width: 1200px) {
+  .solar-horology {
+    left: 0;
+    right: 0;
+  }
+  .solar-presets {
+    display: none;
+  }
+}
+@media (max-width: 760px) {
+  .solar-horology output {
+    font-size: 11px;
+  }
+}
+.boundary-dimension-tip {
+  position: absolute;
+  z-index: 24;
+  pointer-events: none;
+  padding: 8px 12px;
+  border: 1px solid var(--border);
+  background: var(--panel);
+  color: var(--text);
+  font-size: 12.5px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.precise-area {
+  margin: 14px 20px;
+  font-size: 12.5px;
+}
+.precise-area summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+.precise-area label {
+  display: grid;
+  gap: 4px;
+  margin-top: 8px;
+}
+.precise-area button {
+  margin-top: 12px;
+}
+.editorial-studio .layer-row.leaf {
+  grid-template-columns: 16px 12px 18px 18px 18px minmax(0, 1fr) 20px 20px !important;
+  gap: 2px !important;
+}
+
+/* Restore the familiar two-level workspace. Evidence lives in Study Setup. */
+.editorial-studio #workspace {
+  --header: 104px;
+  --left: 280px;
+  --right: 380px;
+}
+.editorial-studio #workspace .map-topbar {
+  height: 56px;
+}
+.editorial-studio #workspace #research-tool-nav {
+  top: 56px;
+  height: 48px;
+}
+.editorial-studio .case-passport,
+.editorial-studio .solar-horology {
+  display: none !important;
+}
+.editorial-studio .research-progress {
+  top: 104px;
+}
+.editorial-studio #workspace .research-section-nav {
+  gap: 4px;
+  overflow-x: auto;
+}
+.editorial-studio #workspace .research-section-nav button {
+  font-size: 13px;
+  min-height: 56px;
+  padding: 0 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.editorial-studio #workspace .research-section-nav button::after {
+  display: none;
+}
+.editorial-studio #workspace .research-section-nav button small {
+  font-size: 12px;
+  margin-right: 4px;
+}
+.editorial-studio #research-tool-nav .research-purpose {
+  display: none;
+}
+.editorial-studio #research-tool-nav > div {
+  justify-content: center;
+}
+.editorial-studio #info-panel {
+  width: 380px;
+}
+.editorial-studio .editorial-drawer {
+  top: 104px;
+}
+.thermal-research svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 16px 0;
+  color: var(--text);
+}
+.thermal-research h3 {
+  font-size: 13px;
+  line-height: 1.5;
+  margin: 24px 0 8px;
+}
+.thermal-research p {
+  font-size: 13px;
+  line-height: 1.75;
+}
+.thermal-research table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12.5px;
+  line-height: 1.65;
+}
+.thermal-research th,
+.thermal-research td {
+  padding: 10px 6px;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+  vertical-align: top;
+}
+.thermal-threshold {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 13px;
+  margin-top: 16px;
+}
+.thermal-threshold select {
+  width: 100px;
+}
+.wind-empty-state {
+  position: absolute;
+  left: 12%;
+  right: 12%;
+  top: 35%;
+  padding: 18px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--text);
+  z-index: 5;
+}
+.wind-empty-state[hidden] {
+  display: none;
+}
+.street-figure-viewport {
+  position: relative;
+}
+@media (max-width: 1200px) {
+  .editorial-studio #workspace .research-section-nav button {
+    padding: 0 7px;
+    font-size: 12.5px;
+  }
+  .editorial-studio #workspace .research-section-nav {
+    max-width: 65vw;
+  }
+}
+@media (max-width: 760px) {
+  .editorial-studio #workspace {
+    --header: 148px;
+  }
+  .editorial-studio #workspace .map-topbar {
+    height: 100px;
+  }
+  .editorial-studio #workspace #research-tool-nav {
+    top: 100px;
+  }
+  .editorial-studio .research-progress {
+    top: 148px;
+  }
+  .editorial-studio .editorial-drawer {
+    top: 148px;
+  }
+  .editorial-studio #workspace .research-section-nav {
+    max-width: 100%;
+    width: 100%;
+    justify-content: flex-start;
+  }
+  .editorial-studio #workspace .research-section-nav button {
+    min-height: 44px;
+  }
+  .editorial-studio #info-panel {
+    width: 100%;
+  }
+  .editorial-studio #research-tool-nav > div {
+    justify-content: flex-start;
+  }
+  .thermal-research table {
+    font-size: 12px;
+  }
+}
+
+.shade-research {
+  padding: 20px 0;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 24px;
+}
+.shade-research svg {
+  display: block;
+  width: 100%;
+  max-width: 850px;
+  margin: 24px 0;
+  color: var(--text);
+}
+.shade-research p {
+  font-size: 13px;
+  line-height: 1.75;
+  max-width: 85ch;
+}
+.shade-research h3 {
+  font-size: 18px;
+  margin: 0 0 12px;
+}
+.shade-research table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+.shade-research td,
+.shade-research th {
+  padding: 10px;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+}

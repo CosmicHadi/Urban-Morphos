@@ -1,0 +1,22 @@
+__pycache__/
+.venv/
+.env
+*.tar.gz
+.sites-runtime/
+data/reference-*.html
+
+# Local browser/GPU diagnostic output
+debug.log
+
+.local/
+
+# Development tools are not application source
+node_modules/
+web/research.bundle.js*
+web/runtime/
+desktop/release/
+desktop/seed/
+
+# Generated build output
+dist/
+.wrangler/
