@@ -53,6 +53,12 @@ export function createServer(config = process.env) {
     res.setHeader('X-Content-Type-Options', 'nosniff');
     res.setHeader('Referrer-Policy', 'same-origin');
     res.setHeader('X-Frame-Options', 'DENY');
+    res.setHeader(
+      'Content-Security-Policy',
+      "frame-ancestors 'none'; base-uri 'self'; object-src 'none'; form-action 'self'",
+    );
+    res.setHeader('Permissions-Policy', 'camera=(), microphone=(), payment=(), usb=()');
+    res.setHeader('Cross-Origin-Opener-Policy', 'same-origin');
     try {
       const path = decodeURIComponent(new URL(req.url, 'http://localhost').pathname);
       if (await access.route(req, res, path)) return;
