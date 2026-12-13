@@ -72,22 +72,26 @@ export function orientationFigure(input, { legend = [], colour, title = 'Orienta
 }
 export function hwFigure(input, { title = 'Daily shade by H/W band and date', colour = null } = {}) {
   const rows = validRows(input).filter(r => DATES.every(d => dailyAt(r, d) !== null)), scale = colourScale(colour || '#cf6730'), fills = [12, 30, 50, 72, 95].map(scale), dotc = colour ? scale(110) : '#7a3413';
-  const pw = 220, gap = 20, x0 = 70, top = 46, ph = 300, sy = v => top + ph - v / 100 * ph, slot = pw / 5; let s = '';
+  const pw = 220, gap = 20, x0 = 70, top = 96, ph = 300, sy = v => top + ph - v / 100 * ph, slot = pw / 5; let s = '';
   DATES.forEach((date, di) => {
     const px = x0 + di * (pw + gap);
     s += text(px + pw / 2, 26, DATE_LABELS[di], 18, { anchor: 'middle', weight: 700 });
     for (const v of [0, 25, 50, 75, 100]) { s += `<path d="M${px} ${sy(v)}h${pw}" stroke="${GRID}"/>`; if (!di) s += text(px - 8, sy(v) + 5, `${v}%`, 14, { anchor: 'end', fill: MUTED }); }
+    const groups = [];
     HW_LABELS.forEach((label, i) => {
       const cx = px + slot * (i + .5), v = rows.filter(r => byBand(r) === i).map(r => dailyAt(r, date));
+      if (v.length) { const b = whiskerRange(v); groups.push({ x: cx, half: 10, n: v.length, median: b.median, low: Math.min(b.low, ...v), high: Math.max(b.high, ...v), name: `H/W ${['< 0.25', '0.25\u20130.5', '0.5\u20131', '1\u20132', '\u2265 2'][i]}` }); }
       s += text(cx, top + ph + 18, ['<0.25', '0.25', '0.5', '1', '≥2'][i], 13, { anchor: 'middle', fill: MUTED }) + text(cx, top + ph + 34, `${v.length}`, 11, { anchor: 'middle', fill: MUTED });
       if (!v.length) return;
       if (v.length < MIN_GROUP) { v.forEach(p => { s += `<circle cx="${cx}" cy="${sy(p).toFixed(1)}" r="2.8" fill="${dotc}" fill-opacity=".8"/>`; }); return; }
       s += tukeyBox(cx, sy, v, { half: 10, fill: fills[i], dot: dotc }).svg;
     });
+    s += markShadiest(groups, sy, { left: px, right: px + pw, top, short: true });
   });
   s += text(22, top + ph / 2, 'Daily shaded sidewalk length (%)', 16, { anchor: 'middle', rotate: -90, fill: MUTED });
   let y = top + ph + 62;
   s += text(x0, y, 'H/W band, labelled by its lower limit; small number = segments.', 15) + outlierKey(x0 + 560, y);
+  y += 24; s += markKey(x0, y);
   y += 22; s += text(x0, y, BOX_NOTE, 13, { fill: MUTED }) + text(x0, y + 18, BOX_NOTE2, 13, { fill: MUTED });
   return wrap(x0 + 4 * pw + 3 * gap + 20, y + 32, s, title);
 }
@@ -404,27 +408,51 @@ function tukeyBox(x, sy, values, { half = 9, fill = '#fff', stroke = INK, sw = 1
   countDots(b.outliers).forEach(([v, c]) => { s += `<circle cx="${x}" cy="${sy(v).toFixed(1)}" r="2.8" fill="${dot}" fill-opacity=".8"/>`; if (c > 1) s += text(x + 5, sy(v) + 4, `×${c}`, 10, { fill: MUTED }); });
   return { svg: s, b, top: Math.max(b.high, b.q3, ...b.outliers) };
 }
+// Marks the box with the highest median in one panel (n >= 5, at least 10%) with a coral outline,
+// and a higher box from fewer than five segments with a dashed grey outline. A two-line note in the
+// band above the plot says what the marked box means, joined to it by a dotted leader.
+// groups: { x, half, n, median, low, high, name }; name says which group it is.
+function markShadiest(groups, sy, { left, right, top, short = false }) {
+  const best = groups.filter(g => g.n >= MIN_GROUP && g.median >= 10).reduce((a, g) => !a || g.median > a.median + 1e-9 || (Math.abs(g.median - a.median) <= 1e-9 && g.n > a.n) ? g : a, null);
+  const small = groups.filter(g => g.n < MIN_GROUP && g.median >= 10 && (!best || g.median > best.median)).reduce((a, g) => !a || g.median > a.median ? g : a, null);
+  const ring = (g, style) => `<rect x="${g.x - g.half - 5}" y="${sy(g.high) - 7}" width="${2 * g.half + 10}" height="${sy(g.low) - sy(g.high) + 14}" rx="4" fill="none" ${style}/>`;
+  const note = (g, lines, fill) => {
+    const size = short ? 12 : 13, w = Math.max(...lines.map(l => l.length)) * size * .53, half = w / 2;
+    const cx = Math.min(right - half, Math.max(left + half, g.x));
+    return `<path d="M${g.x} ${top - 22}V${sy(g.high) - 7}" stroke="${fill}" stroke-width="1.2" stroke-dasharray="3 3"/>` +
+      text(cx, top - 50, lines[0], size, { anchor: 'middle', weight: 700, fill }) + text(cx, top - 32, lines[1], size, { anchor: 'middle', fill });
+  };
+  const share = (g, words) => short ? `half have \u2265${g.median.toFixed(0)}% shaded` : `half its streets have \u2265${g.median.toFixed(0)}% of sidewalk in shade`;
+  let s = '';
+  if (best) s += ring(best, `stroke="${CORAL}" stroke-width="2.6"`) + note(best, [`Shadiest: ${best.name}`, share(best)], CORAL);
+  if (small) s += ring(small, 'stroke="#6b7682" stroke-width="1.8" stroke-dasharray="5 3"') + note(small, [`Shadier, under five streets: ${small.name}`, share(small)], '#6b7682');
+  return s;
+}
+const markKey = (x, y) => `<rect x="${x}" y="${y - 13}" width="16" height="16" rx="3" fill="none" stroke="${CORAL}" stroke-width="2.6"/>` + text(x + 22, y, 'highest median on that date (n \u22655), explained above it', 15);
 const outlierKey = (x, y) => `<circle cx="${x + 8}" cy="${y - 5}" r="3" fill="${INK}" fill-opacity=".75"/>` + text(x + 20, y, 'outlier beyond 1.5 × IQR (×n = n segments)', 15);
 export function hwSeasonBox(input, { colour = SAMPLE_NEUTRAL, title = 'Daily shade by H/W and date' } = {}) {
   const rows = validRows(input).filter(r => DATES.every(d => dailyAt(r, d) !== null)), tones = seasonTones(colour), deep = rows.filter(r => r.hw >= 1), shallow = rows.filter(r => r.hw < 1);
-  const pw = 1060, x0 = 70, top = 40, ph = 320, sy = v => top + ph - v / 100 * ph, slot = pw / 4;
+  const pw = 1060, x0 = 70, top = 94, ph = 320, sy = v => top + ph - v / 100 * ph, slot = pw / 4;
   let s = '';
   for (const v of [0, 25, 50, 75, 100]) s += `<path d="M${x0} ${sy(v)}h${pw}" stroke="${GRID}"/>` + text(x0 - 8, sy(v) + 5, `${v}%`, 14, { anchor: 'end', fill: MUTED });
   DATES.forEach((date, di) => {
-    const cx = x0 + slot * (di + .5);
+    const cx = x0 + slot * (di + .5), groups = [];
     [[deep, -1], [shallow, 1]].forEach(([set, side]) => {
       const v = set.map(r => dailyAt(r, date)), x = cx + side * 40, half = 24, filled = side < 0;
       if (!v.length) return;
+      { const b = whiskerRange(v); groups.push({ x, half, n: v.length, median: b.median, low: Math.min(b.low, ...v), high: Math.max(b.high, ...v), name: filled ? 'H/W \u2265 1' : 'H/W < 1' }); }
       s += text(x, top + ph + 18, `${v.length}`, 12, { anchor: 'middle', fill: MUTED });
       if (v.length < MIN_GROUP) { v.forEach(p => { s += `<circle cx="${x}" cy="${sy(p)}" r="3" fill="${tones[di]}" stroke="${INK}" stroke-width=".6"/>`; }); return; }
       s += tukeyBox(x, sy, v, { half, fill: filled ? tones[di] : '#fff', stroke: filled ? INK : tones[Math.min(3, di + 1)], sw: filled ? 1 : 2.4 }).svg;
     });
     s += text(cx, top + ph + 40, DATE_LABELS[di], 16, { anchor: 'middle', fill: MUTED, weight: 700 });
+    s += markShadiest(groups, sy, { left: x0 + slot * di + 6, right: x0 + slot * (di + 1) - 6, top, short: true });
   });
   s += text(22, top + ph / 2, 'Daily shaded sidewalk length (%)', 16, { anchor: 'middle', rotate: -90, fill: MUTED });
   let y = top + ph + 74;
   s += `<rect x="${x0}" y="${y - 13}" width="16" height="16" fill="${tones[2]}" stroke="${INK}"/>` + text(x0 + 22, y, `filled: H/W 1 or more (n = ${deep.length})`, 15) +
     `<rect x="${x0 + 290}" y="${y - 13}" width="16" height="16" fill="#fff" stroke="${tones[3]}" stroke-width="2.4"/>` + text(x0 + 312, y, `outline: H/W below 1 (n = ${shallow.length})`, 15) + outlierKey(x0 + 560, y);
+  y += 24; s += markKey(x0, y);
   y += 24; s += text(x0, y, 'Light to dark: March to December.', 13, { fill: MUTED });
   y += 20; s += text(x0, y, BOX_NOTE, 13, { fill: MUTED }) + text(x0, y + 18, BOX_NOTE2, 13, { fill: MUTED });
   return wrap(x0 + pw + 20, y + 32, s, title);
@@ -482,23 +510,27 @@ export function hwGainFigure(input, { title = 'How much shadier streets with an 
 export function hwSampleBox(input, { title = 'Daily shade on streets with an H/W of 1 or more and below 1, by sample' } = {}) {
   const rows = validRows(input).filter(r => DATES.every(d => dailyAt(r, d) !== null)), sites = Object.keys(SITE_COLOURS).filter(k => rows.some(r => r.site === k));
   const short = { 'dubai-marina': 'Marina', 'downtown-dubai': 'Downtown', 'business-bay': 'Bus. Bay', 'al-barsha': 'Al Barsha', 'al-fahidi': 'Al Fahidi' };
-  const pw = 330, gap = 24, x0 = 76, top = 64, ph = 300, sy = v => top + ph - v / 100 * ph, slot = pw / sites.length; let s = '';
+  const pw = 330, gap = 24, x0 = 76, top = 122, ph = 300, sy = v => top + ph - v / 100 * ph, slot = pw / sites.length; let s = '';
   DATES.forEach((date, di) => {
     const px = x0 + di * (pw + gap);
     s += text(px + pw / 2, 40, DATE_LABELS[di], 19, { anchor: 'middle', weight: 700 });
     for (const v of [0, 25, 50, 75, 100]) { s += `<path d="M${px} ${sy(v)}h${pw}" stroke="${GRID}"/>`; if (!di) s += text(px - 8, sy(v) + 5, `${v}%`, 14, { anchor: 'end', fill: MUTED }); }
+    const groups = [];
     sites.forEach((site, k) => {
       const own = rows.filter(r => r.site === site), cx = px + slot * (k + .5), col = SITE_COLOURS[site];
       [[own.filter(r => r.hw >= 1), -1], [own.filter(r => r.hw < 1), 1]].forEach(([set, side]) => {
         const v = set.map(r => dailyAt(r, date)), x = cx + side * 15, half = 11;
         if (!v.length) return;
         s += text(x, top + ph + 16, `${v.length}`, 11, { anchor: 'middle', fill: MUTED });
+        const b = whiskerRange(v);
+        groups.push({ x, half, n: v.length, median: b.median, low: Math.min(b.low, ...v), high: Math.max(b.high, ...v), name: SITE_LABELS[site], deep: side < 0 });
         if (v.length < MIN_GROUP) { v.forEach(p => { s += `<circle cx="${x}" cy="${sy(p)}" r="3" fill="${col}" stroke="${INK}" stroke-width=".6"/>`; }); return; }
         const filled = side < 0;
         s += tukeyBox(x, sy, v, { half, fill: filled ? col : '#fff', stroke: filled ? INK : col, sw: filled ? 1 : 2.6 }).svg;
       });
       s += text(cx, top + ph + 34, short[site], 12, { anchor: 'middle', fill: col, weight: 700 });
     });
+    s += markShadiest(groups.map(g => ({ ...g, name: `${g.name}, H/W ${g.deep ? '\u2265 1' : '< 1'}` })), sy, { left: px, right: px + pw, top });
   });
   s += text(22, top + ph / 2, 'Daily shaded sidewalk length (%)', 16, { anchor: 'middle', rotate: -90, fill: MUTED });
   let y = top + ph + 66, x = x0;
@@ -508,6 +540,9 @@ export function hwSampleBox(input, { title = 'Daily shade on streets with an H/W
   s += `<rect x="${x0}" y="${y - 13}" width="16" height="16" fill="#8a96a1" stroke="${INK}"/>` + text(x0 + 22, y, 'filled: H/W 1 or more', 15) +
     `<rect x="${x0 + 240}" y="${y - 13}" width="16" height="16" fill="#fff" stroke="#8a96a1" stroke-width="2.6"/>` + text(x0 + 262, y, 'outline: H/W below 1', 15) +
     text(x0 + 480, y, '(n with H/W 1 or more / below 1)', 15, { fill: MUTED }) + outlierKey(x0 + 800, y);
+  y += 26;
+  s += `<rect x="${x0}" y="${y - 13}" width="16" height="16" rx="3" fill="none" stroke="${CORAL}" stroke-width="2.6"/>` + text(x0 + 22, y, 'highest median on that date (n ≥5)', 15) +
+    `<rect x="${x0 + 330}" y="${y - 13}" width="16" height="16" rx="3" fill="none" stroke="#6b7682" stroke-width="1.8" stroke-dasharray="5 3"/>` + text(x0 + 352, y, 'higher median from fewer than five segments', 15);
   y += 26; s += text(x0, y, BOX_NOTE, 13, { fill: MUTED }) + text(x0, y + 18, BOX_NOTE2, 13, { fill: MUTED });
   return wrap(x0 + 4 * pw + 3 * gap + 10, y + 32, s, title);
 }
