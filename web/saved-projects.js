@@ -138,18 +138,21 @@ export function setupSavedProjects({ onLoad }) {
         });
         manifest = m;
         draw();
+        probe = null;
         status('Project 1 saved. The neighbourhoods and site context are available.');
       } catch (err) {
         status(err.message);
       }
     };
   }
+  let probe = null;
+  const loadManifest = async () => (await request('/api/projects/project-1')).json();
   async function open() {
     draw();
     dialog.showModal();
     status('Reading Project 1…');
     try {
-      manifest = await (await request('/api/projects/project-1')).json();
+      manifest = await (probe || (probe = loadManifest()));
       draw();
       status('Choose a saved neighbourhood or open Al Jaddaf site context.');
     } catch (err) {
@@ -166,5 +169,11 @@ export function setupSavedProjects({ onLoad }) {
   start.textContent = 'Or try the Dubai example (Project 1)';
   start.onclick = open;
   document.querySelector('.city-start-card').insertBefore(start, document.getElementById('city-start-status'));
+  // Hosted copies may run without the example project; hide its buttons there.
+  probe = loadManifest();
+  probe.catch(() => {
+    probe = null;
+    button.hidden = start.hidden = true;
+  });
   return { open };
 }

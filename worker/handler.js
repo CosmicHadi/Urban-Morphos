@@ -261,7 +261,10 @@ async function route(req, env, assets) {
 async function staticAsset(req, env, path) {
   const shell = path === '/' || path === '/index.html',
     target = new URL(shell ? '/index.html' : path, req.url);
-  const res = await env.ASSETS.fetch(new Request(target, { method: req.method }));
+  let res = await env.ASSETS.fetch(new Request(target, { method: req.method }));
+  // Cloudflare Pages serves index.html at "/" and redirects "/index.html" there.
+  if (shell && res.status >= 300 && res.status < 400)
+    res = await env.ASSETS.fetch(new Request(new URL('/', req.url), { method: req.method }));
   if (!res.ok || !shell || !publicAccess(env)) return res;
   const html = publicShell(await res.text());
   return new Response(req.method === 'HEAD' ? null : html, {

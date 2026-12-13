@@ -10,7 +10,8 @@
     "format": "npx --yes prettier@3.6.2 --write \"web/**/*.{js,css,html}\" \"backend/**/*.js\" \"worker/**/*.js\" \"scripts/**/*.mjs\" \"tests/**/*.js\" \"package.json\" \".prettierrc.json\"",
     "format:check": "npx --yes prettier@3.6.2 --check \"web/**/*.{js,css,html}\" \"backend/**/*.js\" \"worker/**/*.js\" \"scripts/**/*.mjs\" \"tests/**/*.js\" \"package.json\" \".prettierrc.json\"",
     "check:source": "node scripts/source-audit.mjs",
-    "desktop:build": "electron-builder --config desktop/builder.json --win"
+    "desktop:build": "electron-builder --config desktop/builder.json --win",
+    "deploy": "npm run build && wrangler pages deploy --branch main"
   },
   "devDependencies": {
     "electron": "^45.4.1",
@@ -44,7 +45,7 @@
   ],
   "license": "MIT",
   "author": "Hadithya.C",
-  "homepage": "https://github.com/CosmicHadi/Urban-Morphos",
+  "homepage": "https://urban-morphos.pages.dev",
   "repository": {
     "type": "git",
     "url": "https://github.com/CosmicHadi/Urban-Morphos.git"

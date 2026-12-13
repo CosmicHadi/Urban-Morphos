@@ -1,4 +1,4 @@
-import { readFile, readdir, mkdir, writeFile } from 'node:fs/promises';
+import { readFile, readdir, mkdir, writeFile, rm, cp } from 'node:fs/promises';
 import { extname, resolve } from 'node:path';
 
 // 1. Browser assets: package authored files and licensed vendored resources.
@@ -78,4 +78,8 @@ await writeFile(
 // (see wrangler.jsonc), so the script stays inside the Workers size limit.
 await mkdir('dist/cloudflare', { recursive: true });
 await writeFile('dist/cloudflare/index.js', handler + '\nexport default createHandler({});\n');
+// Cloudflare Pages: the web files plus the same server code as _worker.js.
+await rm('dist/pages', { recursive: true, force: true });
+await cp('web', 'dist/pages', { recursive: true });
+await writeFile('dist/pages/_worker.js', handler + '\nexport default createHandler({});\n');
 console.log('Built Worker with ' + Object.keys(assets).length + ' protected/public assets.');

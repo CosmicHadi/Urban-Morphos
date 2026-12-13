@@ -1,18 +1,7 @@
-// Cloudflare Workers deployment for the public Urban Morphos website.
-// Build first with `npm run build`, then deploy with `npx wrangler deploy`.
+// Cloudflare Pages deployment for the public Urban Morphos website
+// (https://urban-morphos.pages.dev). Publish with `npm run deploy`.
 {
   "name": "urban-morphos",
-  "main": "dist/cloudflare/index.js",
-  "compatibility_date": "2026-12-01",
-  "workers_dev": true,
-  "assets": {
-    "directory": "./web",
-    "binding": "ASSETS",
-    "run_worker_first": true,
-    "html_handling": "none",
-    "not_found_handling": "none"
-  },
-  "r2_buckets": [{ "binding": "BUCKET", "bucket_name": "urban-morphos-data" }],
-  "vars": { "URBAN_PUBLIC_ACCESS": "true" },
-  "observability": { "enabled": true }
+  "pages_build_output_dir": "./dist/pages",
+  "compatibility_date": "2026-12-01"
 }

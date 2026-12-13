@@ -6,10 +6,15 @@
 
 **Street-segment shade analysis for outdoor activity in hot cities**
 
+[![Website](https://img.shields.io/badge/website-urban--morphos.pages.dev-e85d4a.svg)](https://urban-morphos.pages.dev)
 [![Checks](https://github.com/CosmicHadi/Urban-Morphos/actions/workflows/checks.yml/badge.svg)](https://github.com/CosmicHadi/Urban-Morphos/actions/workflows/checks.yml)
 [![Licence: MIT](https://img.shields.io/badge/licence-MIT-blue.svg)](LICENSE)
 [![Node.js 22+](https://img.shields.io/badge/node-%3E%3D22-339933.svg)](https://nodejs.org)
 [![Map data: OpenStreetMap](https://img.shields.io/badge/map%20data-OpenStreetMap-7ebc6f.svg)](https://www.openstreetmap.org/copyright)
+
+### [Open the website: urban-morphos.pages.dev](https://urban-morphos.pages.dev)
+
+Free to use in any modern browser. No account or installation needed.
 
 [Features](#features) · [Screenshots](#screenshots) · [Getting started](#getting-started) · [Method](#method) · [Citation](#citation)
 
@@ -53,7 +58,7 @@ It was developed for research on street shade and outdoor activity in hot Gulf c
 
 ### Use the app
 
-1. Open the app and choose a city.
+1. Open [urban-morphos.pages.dev](https://urban-morphos.pages.dev), press **Enter workspace** and choose a city.
 2. Search for a place and draw a circle or shape around the study area.
 3. Press **Load info** to load open map data for the area.
 4. Work through the numbered steps: **Urban Form**, **Access & Activity**, **Environment** and **Compare**.
@@ -114,9 +119,10 @@ data/       study-area definitions and sample map data
 npm run build          # build the website and the server bundle
 npm run check:source   # check that every source file is registered
 npm test               # run the automated tests
+npm run deploy         # publish the website (maintainers only)
 ```
 
-The same checks run automatically on every change pushed to GitHub. The website can be hosted on Cloudflare Workers with the settings in `wrangler.jsonc`.
+The same checks run automatically on every change pushed to GitHub. The public website is hosted on Cloudflare Pages; `npm run deploy` builds and publishes it with the settings in `wrangler.jsonc`.
 
 Contributions are welcome. Please read [CONTRIBUTING.md](CONTRIBUTING.md) and the [code of conduct](CODE_OF_CONDUCT.md), and report security problems as described in [SECURITY.md](SECURITY.md).
 

@@ -847,3 +847,8 @@ body.platform-ui .maplibregl-ctrl-attrib { font-size: 11px; max-width: 60vw; }
 /* checkbox beside its label */
 body.platform-ui #workspace label.workflow-review { display: flex !important; flex-direction: row !important; align-items: center; gap: 8px; font-size: 13.5px; margin: 10px 0; }
 body.platform-ui #workspace label.workflow-review input[type='checkbox'] { width: 16px; height: 16px; margin: 0; flex: none; }
+
+/* Example project buttons are hidden where the example is not installed. */
+.saved-project-open[hidden] {
+  display: none !important;
+}
