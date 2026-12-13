@@ -34,6 +34,7 @@ import { project, unproject, measure, median } from './geometry.js';
 import { assignHeights, visualHeight } from './heights.js';
 import { geocode } from './geocode.js';
 import { setupChartTools } from './chart-tools.js';
+import { setupMotion, slidePanels, toast } from './motion.js';
 import {
   sourceCatalogue,
   sourceCategories,
@@ -3244,7 +3245,7 @@ export async function setupResearch() {
     const link = shareURL();
     try {
       await navigator.clipboard.writeText(link);
-      tell('Share link copied. Anyone with the link opens this city and study area.');
+      toast('Share link copied ✓');
     } catch {
       prompt('Copy this share link:', link);
     }
@@ -3281,15 +3282,14 @@ export async function setupResearch() {
   panelToggle.textContent = 'Hide panels';
   panelToggle.onclick = () => {
     const hidden = document.body.classList.toggle('panels-collapsed');
-    document
-      .querySelectorAll('#platform-left-pane, #platform-right-pane, .map-sidebar, #info-panel')
-      .forEach((el) =>
-        hidden ? el.style.setProperty('display', 'none', 'important') : el.style.removeProperty('display'),
-      );
+    const panels = [
+      ...document.querySelectorAll('#platform-left-pane, #platform-right-pane, .map-sidebar, #info-panel'),
+    ];
     panelToggle.textContent = hidden ? 'Show panels' : 'Hide panels';
-    map.resize();
+    slidePanels(panels, hidden, () => map.resize());
   };
   shareButton.after(panelToggle);
+  setupMotion();
   citySelect.disabled = false;
   $('city-start-status').textContent = '';
   try {

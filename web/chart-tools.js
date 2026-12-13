@@ -1,9 +1,13 @@
 // Adds "Download SVG" and "Download PNG" buttons above every chart in the result panels,
 // so any figure can be saved without the export dialog. Charts are SVG elements with role="img".
+import { toast } from './motion.js';
 const done = new WeakSet();
 
 function fileName(svg) {
-  const title = svg.querySelector('title')?.textContent || svg.getAttribute('aria-label') || 'urban-morphos-chart';
+  const title =
+    svg.querySelector('title')?.textContent ||
+    svg.getAttribute('aria-label') ||
+    'urban-morphos-chart';
   return (
     title
       .toLowerCase()
@@ -63,8 +67,14 @@ function attach(svg) {
   tools.className = 'chart-tools';
   tools.innerHTML =
     '<button type="button" data-chart-svg>Download SVG</button><button type="button" data-chart-png>Download PNG</button>';
-  tools.querySelector('[data-chart-svg]').onclick = () => downloadSVG(svg);
-  tools.querySelector('[data-chart-png]').onclick = () => downloadPNG(svg);
+  tools.querySelector('[data-chart-svg]').onclick = () => {
+    downloadSVG(svg);
+    toast('SVG saved ✓');
+  };
+  tools.querySelector('[data-chart-png]').onclick = () => {
+    downloadPNG(svg);
+    toast('PNG saved ✓');
+  };
   svg.before(tools);
 }
 
@@ -73,10 +83,21 @@ export function setupChartTools(root = document.body) {
     root
       .querySelectorAll('svg[role="img"]:not(button svg):not(.chart-tools svg)')
       .forEach((svg) => {
-        if (svg.closest('#map-stage, header, nav, .map-topbar, [class*="map"], [class*="locator"]')) return;
+        if (svg.closest('#map-stage, header, nav, .map-topbar, [class*="map"], [class*="locator"]'))
+          return;
         if (svg.querySelector('image')) return; // map tiles and pictures, not charts
-        if (svg.closest('.maplibregl-map') || svg.parentElement?.querySelector(':scope > canvas, .maplibregl-canvas')) return; // map overlays
-        if (/locat|map/i.test(svg.closest('section, article, figure, div')?.querySelector('h2, h3, h4, strong')?.textContent || '')) return; // locator maps
+        if (
+          svg.closest('.maplibregl-map') ||
+          svg.parentElement?.querySelector(':scope > canvas, .maplibregl-canvas')
+        )
+          return; // map overlays
+        if (
+          /locat|map/i.test(
+            svg.closest('section, article, figure, div')?.querySelector('h2, h3, h4, strong')
+              ?.textContent || '',
+          )
+        )
+          return; // locator maps
         attach(svg);
       });
   scan();

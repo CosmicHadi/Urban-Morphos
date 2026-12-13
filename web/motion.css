@@ -1,0 +1,370 @@
+/* Interface motion: short, calm transitions for navigation, panels, dialogs, loading and
+   feedback. Maps and charts are not animated here. Everything is switched off when the
+   operating system asks for reduced motion. Loaded last (see platform-shell.js). */
+:root {
+  --um-ease: cubic-bezier(0.2, 0, 0, 1);
+  --um-fast: 150ms;
+  --um-base: 220ms;
+  --um-slow: 300ms;
+}
+
+/* 1. Entering a step or tab: the content fades in and rises a little. */
+@keyframes um-rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+@keyframes um-fade {
+  from {
+    opacity: 0;
+  }
+}
+.um-enter {
+  animation: um-rise var(--um-base) var(--um-ease) backwards;
+}
+.um-stagger {
+  animation: um-rise var(--um-base) var(--um-ease) backwards;
+  animation-delay: calc(var(--um-i, 0) * 40ms);
+}
+
+/* Sliding indicator behind the selected step, tab or map view. The selected button keeps its
+   text colour; its own background and underline are drawn by the indicator instead. */
+.um-indicated {
+  position: relative;
+  isolation: isolate;
+}
+.um-indicated > .um-indicator {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 0;
+  box-sizing: border-box;
+  pointer-events: none;
+  border-style: solid;
+  border-color: transparent;
+  border-width: 0;
+}
+.um-indicated.um-animate > .um-indicator {
+  transition:
+    transform var(--um-base) var(--um-ease),
+    width var(--um-base) var(--um-ease),
+    height var(--um-base) var(--um-ease),
+    opacity var(--um-fast) ease;
+}
+.um-indicated > :is(button, a):not(.um-indicator) {
+  position: relative;
+  z-index: 1;
+}
+.um-indicated.um-ready > :is(.on, [aria-current='page'], [aria-pressed='true']) {
+  background-color: transparent !important;
+  box-shadow: none !important;
+  border-bottom-color: transparent !important;
+}
+
+.um-measure > * {
+  transition: none !important;
+}
+
+/* A completed step: the green tick pops in once. */
+@keyframes um-pop {
+  0% {
+    transform: scale(0.6);
+  }
+  60% {
+    transform: scale(1.18);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+.research-section-nav button.um-pop small {
+  display: inline-grid;
+  animation: um-pop 360ms var(--um-ease) both;
+}
+
+/* 2. Panels slide out to the sides and back. */
+@keyframes um-out-left {
+  to {
+    opacity: 0;
+    transform: translateX(-24px);
+  }
+}
+@keyframes um-out-right {
+  to {
+    opacity: 0;
+    transform: translateX(24px);
+  }
+}
+@keyframes um-in-left {
+  from {
+    opacity: 0;
+    transform: translateX(-24px);
+  }
+}
+@keyframes um-in-right {
+  from {
+    opacity: 0;
+    transform: translateX(24px);
+  }
+}
+.um-leave-left {
+  animation: um-out-left var(--um-base) var(--um-ease) both;
+}
+.um-leave-right {
+  animation: um-out-right var(--um-base) var(--um-ease) both;
+}
+.um-arrive-left {
+  animation: um-in-left var(--um-base) var(--um-ease) backwards;
+}
+.um-arrive-right {
+  animation: um-in-right var(--um-base) var(--um-ease) backwards;
+}
+
+/* Expandable sections ("How this is calculated", coordinate input, and others). */
+details {
+  interpolate-size: allow-keywords;
+}
+details::details-content {
+  block-size: 0;
+  opacity: 0;
+  overflow: clip;
+  transition:
+    block-size var(--um-base) var(--um-ease),
+    opacity var(--um-base) ease,
+    content-visibility var(--um-base) allow-discrete;
+}
+details[open]::details-content {
+  block-size: auto;
+  opacity: 1;
+}
+summary {
+  transition: color var(--um-fast) ease;
+}
+
+/* Resize handles highlight while hovered or dragged. */
+.platform-resize-handle {
+  transition: background-color var(--um-fast) ease;
+}
+
+/* 3. Loading: shimmering placeholders and a thin progress bar. */
+@keyframes um-shimmer {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: -100% 0;
+  }
+}
+:is(.analysis-pending, .orientation-map-loading) {
+  border-radius: 6px;
+  background-image: linear-gradient(
+    90deg,
+    transparent 0%,
+    color-mix(in srgb, currentColor 9%, transparent) 50%,
+    transparent 100%
+  );
+  background-size: 200% 100%;
+  animation: um-shimmer 1.4s linear infinite;
+}
+@keyframes um-progress {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(250%);
+  }
+}
+.um-progress {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 2147483000;
+  width: 100%;
+  height: 2px;
+  overflow: hidden;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity var(--um-slow) ease;
+}
+.um-progress.on {
+  opacity: 1;
+}
+.um-progress::before {
+  content: '';
+  display: block;
+  width: 40%;
+  height: 100%;
+  background: #ff5a5a;
+}
+.um-progress.on::before {
+  animation: um-progress 1.1s var(--um-ease) infinite;
+}
+
+/* 4. Dialogs fade and scale in over a softly blurred backdrop; they close a little faster. */
+dialog {
+  opacity: 0;
+  transform: scale(0.98);
+  transition:
+    opacity var(--um-fast) ease,
+    transform var(--um-fast) ease,
+    overlay var(--um-fast) allow-discrete,
+    display var(--um-fast) allow-discrete;
+}
+dialog[open] {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity var(--um-base) var(--um-ease),
+    transform var(--um-base) var(--um-ease),
+    overlay var(--um-base) allow-discrete,
+    display var(--um-base) allow-discrete;
+}
+@starting-style {
+  dialog[open] {
+    opacity: 0;
+    transform: scale(0.98);
+  }
+}
+dialog::backdrop {
+  background-color: rgb(15 23 32 / 0);
+  backdrop-filter: blur(0);
+  transition:
+    background-color var(--um-base) ease,
+    backdrop-filter var(--um-base) ease,
+    overlay var(--um-base) allow-discrete,
+    display var(--um-base) allow-discrete;
+}
+dialog[open]::backdrop {
+  background-color: rgb(15 23 32 / 0.35);
+  backdrop-filter: blur(3px);
+}
+@starting-style {
+  dialog[open]::backdrop {
+    background-color: rgb(15 23 32 / 0);
+    backdrop-filter: blur(0);
+  }
+}
+
+/* Short confirmation messages slide up from the bottom. */
+@keyframes um-toast-in {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 12px);
+  }
+}
+.um-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 28px;
+  z-index: 2147483001;
+  transform: translateX(-50%);
+  padding: 10px 16px;
+  border-radius: 8px;
+  background: #26313d;
+  color: #fff;
+  font: 500 13.5px/1.3 inherit;
+  box-shadow: 0 8px 24px rgb(15 23 32 / 0.22);
+  pointer-events: none;
+  animation: um-toast-in var(--um-base) var(--um-ease) backwards;
+  transition:
+    opacity var(--um-slow) ease,
+    transform var(--um-slow) ease;
+}
+.um-toast.out {
+  opacity: 0;
+  transform: translate(-50%, 8px);
+}
+.map-message:not([hidden]) {
+  animation: um-fade var(--um-base) var(--um-ease) backwards;
+}
+
+/* Buttons respond to presses; the main "Next" action lifts slightly on hover. */
+:is(
+  .research-section-nav button,
+  #research-tool-nav button,
+  .designer-map-toolbar button,
+  .platform-next,
+  .saved-project-open,
+  .share-link-button,
+  .um-panel-toggle,
+  .chart-tools button,
+  dialog button,
+  .city-start-card button,
+  #load-info,
+  #refresh-info
+) {
+  transition:
+    transform var(--um-fast) var(--um-ease),
+    background-color var(--um-fast) ease,
+    color var(--um-fast) ease,
+    border-color var(--um-fast) ease,
+    box-shadow var(--um-fast) ease;
+}
+:is(
+    .research-section-nav button,
+    #research-tool-nav button,
+    .designer-map-toolbar button,
+    .platform-next,
+    .saved-project-open,
+    .share-link-button,
+    .um-panel-toggle,
+    .chart-tools button,
+    dialog button,
+    .city-start-card button,
+    #load-info,
+    #refresh-info
+  ):active:not(:disabled) {
+  transform: scale(0.98);
+}
+.platform-next:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgb(255 90 90 / 0.28);
+}
+.platform-next:active:not(:disabled) {
+  transform: translateY(0) scale(0.98);
+}
+
+/* Day/night: the whole page cross-fades (view transition). */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 260ms;
+  animation-timing-function: ease;
+}
+
+/* The workspace fades in after the start page. */
+#workspace:not([hidden]) {
+  animation: um-fade var(--um-slow) var(--um-ease) backwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .um-enter,
+  .um-stagger,
+  .um-leave-left,
+  .um-leave-right,
+  .um-arrive-left,
+  .um-arrive-right,
+  .um-toast,
+  .map-message:not([hidden]),
+  #workspace:not([hidden]),
+  .research-section-nav button.um-pop small,
+  :is(.analysis-pending, .orientation-map-loading),
+  .um-progress::before {
+    animation: none !important;
+  }
+  .um-indicated.um-animate > .um-indicator,
+  details::details-content,
+  dialog,
+  dialog[open],
+  dialog::backdrop,
+  .um-toast {
+    transition: none !important;
+  }
+  :is(button):active {
+    transform: none !important;
+  }
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none !important;
+  }
+}

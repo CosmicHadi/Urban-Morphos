@@ -10,7 +10,7 @@ const $ = (s) => document.querySelector(s),
 export function setupPlatformShell({ state, map, navigate }) {
   const workspace = $('#workspace');
   document.body.classList.add('platform-ui');
-  const sheets = ['platform-system.css', 'platform-layout.css', 'designer-workspace.css'].map(
+  const sheets = ['platform-system.css', 'platform-layout.css', 'designer-workspace.css', 'motion.css'].map(
     (name) => {
       // A sheet already linked in index.html is moved last (keeps cascade order) instead of
       // being loaded a second time.

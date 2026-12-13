@@ -971,6 +971,14 @@
       "category": "export"
     },
     {
+      "path": "web/motion.css",
+      "category": "render"
+    },
+    {
+      "path": "web/motion.js",
+      "category": "render"
+    },
+    {
       "path": "web/movement-calibration.js",
       "category": "analysis"
     },
