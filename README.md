@@ -18,21 +18,56 @@ Supported cities: Dubai, Doha, Riyadh, Muscat and Manama. A study area can be up
 
 ## Screenshots
 
-**Shade maps.** Hourly building shadows (left) and the combined shade duration over the day (right), shown in 3D with north at the top-left.
+### Shadow maps
+
+Building shadows through the day on the four key dates, in the 3D view with north at the top-left. The orange line is the path of the sun.
+
+| Dubai Marina | Al Fahidi |
+|---|---|
+| ![Shadow map through the year, Dubai Marina](docs/images/shade-dubai-marina.gif) | ![Shadow map through the year, Al Fahidi](docs/images/shade-al-fahidi.gif) |
+
+![Shadow map through the year, Al Jaddaf](docs/images/shade-al-jaddaf.gif)
+
+The workspace shows the animated shadows and the combined shade duration side by side:
 
 ![Animated and combined shade maps for Dubai Marina](docs/images/shade-maps.jpg)
 
-**Shade through the year.** The same Al Jaddaf streets on the four key dates, from 08:00 to 15:00.
+### Charts
 
-![Shade on the four key dates in Al Jaddaf](docs/images/shade-four-dates.gif)
+**Box plots of sidewalk shade.** Daily shade of each street segment in five Dubai neighbourhoods on the four key dates, split into deeper streets (H/W 1 or more, filled) and shallower streets (H/W below 1, outline).
 
-**Street measures.** H/W ratio and number of segments for each street direction, with the values in a table below.
+![Box plots of daily sidewalk shade for five Dubai neighbourhoods](docs/images/chart-box-plots.png)
 
-![Street measures by street direction](docs/images/street-measures.jpg)
-
-**Comparing areas.** One dot per street segment for five Dubai neighbourhoods, with a trend line for each.
+**Comparing areas.** One dot per street segment, with a trend line for each neighbourhood.
 
 ![Comparison of five Dubai neighbourhoods](docs/images/compare-areas.jpg)
+
+**Testing layouts.** Five test layouts for Al Jaddaf with the same blocks and building height; only the street direction and the street width change.
+
+![Shade for five test layouts in Al Jaddaf](docs/images/chart-layout-test.png)
+
+### Tables
+
+**Shade by street direction.** Mean shaded sidewalk length for each street direction across the five Dubai neighbourhoods, at 09:00, 12:00 and 15:00 on each key date (n = number of segments).
+
+![Table of shade by street direction and hour](docs/images/table-shade-by-direction.png)
+
+The same results for the two solstices:
+
+| Street direction | Segments | 21 June 09:00 | 21 June 12:00 | 21 June 15:00 | 21 Dec 09:00 | 21 Dec 12:00 | 21 Dec 15:00 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| N–S | 50 | 68% | 8% | 61% | 82% | 30% | 68% |
+| NE–SW | 116 | 56% | 8% | 54% | 86% | 67% | 42% |
+| E–W | 121 | 16% | 0% | 14% | 77% | 45% | 65% |
+| NW–SE | 102 | 63% | 4% | 19% | 44% | 35% | 62% |
+
+**Shade by H/W band.** Dubai Marina, mean shade ± standard deviation for each H/W band.
+
+![Table of shade by H/W band for Dubai Marina](docs/images/table-hw-dubai-marina.png)
+
+**Street measures in the workspace.** H/W ratio and number of segments for each street direction, with the values in a table.
+
+![Street measures by street direction](docs/images/street-measures.jpg)
 
 ## How to use it
 
