@@ -14,7 +14,7 @@
     "deploy": "npm run build && wrangler pages deploy --branch main"
   },
   "devDependencies": {
-    "electron": "^45.4.1",
+    "electron": "^45.8.2",
     "electron-builder": "^26.18.0",
     "esbuild": "^0.28.2",
     "wrangler": "^4.173.1"
